@@ -7270,6 +7270,16 @@ static void InitMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *s
     // Match Dive's swimming animation to its new eight-frame step.
     if (speed == MOVE_SPEED_NORMAL && sprite->data[4] == MOVE_SPEED_FAST_1)
         speed = MOVE_SPEED_FAST_1;
+
+    // The Acro Bike's original FAST_2 action uses four-frame pedal poses.
+    // A four/five-frame accelerated tile can finish before the next pose
+    // is displayed, so use the existing two-frame pedaling animation.
+    // Select the animation only: the actual tile speed remains unchanged.
+    if (objectEvent->isPlayer && sprite->anims == sAnimTable_AcroBike
+     && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+     && (sprite->data[4] == MOVE_SPEED_PLAYER_ACRO_5 || sprite->data[4] == MOVE_SPEED_PLAYER_ACRO_4))
+        speed = MOVE_SPEED_FASTER;
+
     SetStepAnimHandleAlternation(objectEvent, sprite, functions[speed](objectEvent->facingDirection));
 }
 
