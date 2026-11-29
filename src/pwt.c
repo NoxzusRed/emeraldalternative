@@ -152,8 +152,8 @@ static const struct PwtChampion sPwtChampions[PWT_TRAINERS_COUNT] =
     [PWT_TRAINER_CYNTHIA] = { OBJ_EVENT_GFX_CYNTHIA, MUS_VS_CYNTHIA, TRAINER_PIC_CYNTHIA, _("Cynthia"), _("Let's give this battle our all."), _("What a wonderful battle."), _("You've grown remarkably strong.") },
     [PWT_TRAINER_ALDER] = { OBJ_EVENT_GFX_ALDER, MUS_VS_ALDER, TRAINER_PIC_ALDER, _("Alder"), _("Let's enjoy this battle together!"), _("Ha ha! What an exciting match!"), _("Well done! Cherish your Pokemon!") },
     [PWT_TRAINER_IRIS] = { OBJ_EVENT_GFX_IRIS, MUS_VS_IRIS, TRAINER_PIC_IRIS, _("Iris"), _("Come on! Show me your strength!"), _("That was so much fun!"), _("Wow! You're really strong!") },
-    [PWT_TRAINER_DIANTHA] = { OBJ_EVENT_GFX_DIANTHA, MUS_VS_CHAMPION, TRAINER_PIC_DIANTHA, _("Diantha"), _("Let's give them a fine performance."), _("A wonderful performance!"), _("That was simply beautiful.") },
-    [PWT_TRAINER_LEON] = { OBJ_EVENT_GFX_LEON, MUS_VS_CHAMPION, TRAINER_PIC_LEON, _("Leon"), _("Let's have a champion time!"), _("That was a champion time!"), _("You've put on a great show!") },
+    [PWT_TRAINER_DIANTHA] = { OBJ_EVENT_GFX_DIANTHA, MUS_VS_FRONTIER_BRAIN, TRAINER_PIC_DIANTHA, _("Diantha"), _("Let's give them a fine performance."), _("A wonderful performance!"), _("That was simply beautiful.") },
+    [PWT_TRAINER_LEON] = { OBJ_EVENT_GFX_LEON, MUS_VS_FRONTIER_BRAIN, TRAINER_PIC_LEON, _("Leon"), _("Let's have a champion time!"), _("That was a champion time!"), _("You've put on a great show!") },
 };
 
 struct PwtRun
@@ -449,7 +449,8 @@ u16 PwtCollectResult(void)
         u16 var = PwtIsDoubles() ? VAR_PWT_DOUBLES_WINS : VAR_PWT_SINGLES_WINS;
         u16 wins = VarGet(var);
         u16 oldPoints = gSaveBlock2Ptr->frontier.battlePoints;
-        u16 points = oldPoints >= MAX_BATTLE_FRONTIER_POINTS ? 0 : min(10, MAX_BATTLE_FRONTIER_POINTS - oldPoints);
+        u16 reward = PwtIsDoubles() ? 12 : 8;
+        u16 points = oldPoints >= MAX_BATTLE_FRONTIER_POINTS ? 0 : min(reward, MAX_BATTLE_FRONTIER_POINTS - oldPoints);
         VarSet(var, min(wins + 1, MAX_STREAK));
         gSaveBlock2Ptr->frontier.battlePoints += points;
         gSaveBlock2Ptr->frontier.cardBattlePoints = min((u32)gSaveBlock2Ptr->frontier.cardBattlePoints + points, 0xFFFF);

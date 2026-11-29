@@ -200,6 +200,7 @@ BattleFrontier_PWTLobby_Text_Rules:
 	.string "Your Pokemon and held items are\n"
 	.string "restored between matches.\p"
 	.string "A loss or forfeit ends the run.\n"
-	.string "A tournament victory earns 10 BP.\p"
+	.string "Singles wins award 8 BP.\p"
+	.string "Doubles wins award 12 BP.\p"
 	.string "No duplicate species or items.\n"
 	.string "Standard Frontier bans apply.$"
