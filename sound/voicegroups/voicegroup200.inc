@@ -8,7 +8,7 @@ voice_keysplit_all voicegroup198
 	voice_square_1 60, 0, 0, 2, 0, 2, 6, 1
 	voice_square_2 60, 0, 3, 0, 2, 4, 1
 	voice_square_1 60, 0, 0, 3, 0, 2, 4, 1
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 228, 112, 178  @ Iris program 8: expressive sampled harp, quicker release for PCM voice availability
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 255, 246, 112, 200  @ Iris old harp slot; natural nylon guitar as backup
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 248, 0, 244  @ Iris warm resonant harp, slower decay and longer release
 	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_atarigane, 255, 0, 255, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -24,7 +24,7 @@ voice_keysplit_all voicegroup198
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_accordion, 64, 188, 108, 165
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 128, 249, 25, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 255, 246, 112, 200  @ Iris acoustic nylon guitar lead on actual MIDI program 24
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 64, 216, 51, 224
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
