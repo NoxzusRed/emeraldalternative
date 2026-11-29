@@ -8,7 +8,7 @@ voice_keysplit_all voicegroup198
 	voice_square_1 60, 0, 0, 2, 0, 2, 6, 1
 	voice_square_2 60, 0, 3, 0, 2, 4, 1
 	voice_square_1 60, 0, 0, 3, 0, 2, 4, 1
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 248, 0, 244  @ Iris actual program 8: sampled harp, fixed one-slot offset
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 248, 0, 244  @ Iris warm resonant harp, slower decay and longer release
 	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_atarigane, 255, 0, 255, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
