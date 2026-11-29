@@ -3,6 +3,9 @@
 #include "battle.h"
 #include "battle_tower.h"
 #include "event_data.h"
+#include "fieldmap.h"
+#include "overworld.h"
+#include "save.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "string_util.h"
@@ -10,6 +13,7 @@
 #include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
 #include "constants/frontier_util.h"
+#include "constants/game_stat.h"
 #include "constants/songs.h"
 #include "random.h"
 #include "constants/abilities.h"
@@ -465,6 +469,18 @@ u16 PwtCollectResult(void)
         ConvertIntToDecimalStringN(gStringVar1, points, STR_CONV_MODE_LEFT_ALIGN, 2);
     }
     return result;
+}
+
+// The original party has already been restored, and the result and BP
+// have been recorded in the lobby. Never save a temporary battle party.
+u16 PwtSaveResult(void)
+{
+    if (sPwt.active || sPwt.inRound)
+        return FALSE;
+
+    SaveMapView();
+    IncrementGameStat(GAME_STAT_SAVED_GAME);
+    return TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK;
 }
 
 void PwtBufferWins(void)

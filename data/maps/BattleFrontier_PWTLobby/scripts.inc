@@ -23,10 +23,16 @@ BattleFrontier_PWTLobby_EventScript_Lost::
 	lockall
 	msgbox BattleFrontier_PWTLobby_Text_Lost, MSGBOX_DEFAULT
 BattleFrontier_PWTLobby_EventScript_SaveResult::
-	msgbox BattleFrontier_PWTLobby_Text_SaveResult, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, BattleFrontier_PWTLobby_EventScript_EndResult
-	closemessage
-	call Common_EventScript_SaveGame
+	message BattleFrontier_PWTLobby_Text_SaveResult
+	waitmessage
+	specialvar VAR_RESULT, PwtSaveResult
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_PWTLobby_EventScript_SaveFailed
+	playse SE_SAVE
+	waitse
+	goto BattleFrontier_PWTLobby_EventScript_EndResult
+
+BattleFrontier_PWTLobby_EventScript_SaveFailed::
+	msgbox BattleFrontier_PWTLobby_Text_SaveFailed, MSGBOX_DEFAULT
 BattleFrontier_PWTLobby_EventScript_EndResult::
 	msgbox BattleFrontier_PWTLobby_Text_Goodbye, MSGBOX_DEFAULT
 	releaseall
@@ -161,8 +167,12 @@ BattleFrontier_PWTLobby_Text_Lost:
 	.string "Your Pokemon have been restored.$"
 
 BattleFrontier_PWTLobby_Text_SaveResult:
-	.string "Would you like to save your\n"
-	.string "tournament results?$"
+	.string "Saving your tournament results...\n"
+	.string "Please do not turn off the power.$"
+
+BattleFrontier_PWTLobby_Text_SaveFailed:
+	.string "Your results could not be saved.\n"
+	.string "Please save your game manually.$"
 
 BattleFrontier_PWTLobby_Text_Goodbye:
 	.string "We look forward to seeing you\n"
