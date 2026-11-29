@@ -110,7 +110,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route111_East_EventScript_Hiker",
-      "flag": "0",
+      "flag": "FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER",
       "local_id": "LOCALID_ROUTE111_EAST_HIKER"
     }
   ],

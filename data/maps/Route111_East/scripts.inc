@@ -69,29 +69,43 @@ Route111_East_EventScript_Hiker::
     end
 
 Route111_East_EventScript_HikerRescued::
+    lockall
+    playse SE_PIN
+    applymovement LOCALID_ROUTE111_EAST_HIKER, Common_Movement_ExclamationMark
+    waitmovement LOCALID_ROUTE111_EAST_HIKER
+    applymovement LOCALID_ROUTE111_EAST_HIKER, Common_Movement_FacePlayer
+    waitmovement LOCALID_ROUTE111_EAST_HIKER
     msgbox Route111_East_Text_HikerThanks, MSGBOX_DEFAULT
-    release
+    closemessage
+    fadescreenswapbuffers FADE_TO_BLACK
+    setflag FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER
+    removeobject LOCALID_ROUTE111_EAST_HIKER
+    fadescreenswapbuffers FADE_FROM_BLACK
+    releaseall
     end
 
 Route111_East_EventScript_Krookodile::
-    lock
+    lockall
     faceplayer
     playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
     waitmoncry
     setwildbattle SPECIES_KROOKODILE, 40
+    setflag FLAG_BATTLE_NO_RUNNING
     dowildbattle
+    clearflag FLAG_BATTLE_NO_RUNNING
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route111_East_EventScript_KrookodileDefeated
     goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route111_East_EventScript_KrookodileDefeated
     applymovement LOCALID_ROUTE111_EAST_KROOKODILE, Common_Movement_FaceDown
     waitmovement LOCALID_ROUTE111_EAST_KROOKODILE
-    release
+    releaseall
     end
 
 Route111_East_EventScript_KrookodileDefeated::
     setvar VAR_ROUTE111_EAST_RESCUE_STATE, 2
     setflag FLAG_HIDE_ROUTE111_EAST_KROOKODILE
-    goto Common_EventScript_RemoveStaticPokemon
+    removeobject LOCALID_ROUTE111_EAST_KROOKODILE
+    goto Route111_East_EventScript_HikerRescued
     end
 
 Route111_East_Text_HikerCallForHelp:
@@ -104,4 +118,6 @@ Route111_East_Text_HikerNeedsHelp:
 
 Route111_East_Text_HikerThanks:
     .string "Thank you for saving me!\n"
-    .string "I thought I was done for!$"
+    .string "I thought I was done for!\p"
+    .string "Come see me in LAVARIDGE TOWN.\n"
+    .string "I'd like to reward you!$"
