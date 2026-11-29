@@ -1,5 +1,23 @@
 Route111_East_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, Route111_East_OnResume
 	.byte 0
+
+Route111_East_OnResume:
+    call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route111_East_EventScript_TryRemoveKrookodile
+    end
+
+@ Remove the defeated or caught Pokemon before the field becomes visible.
+Route111_East_EventScript_TryRemoveKrookodile::
+    goto_if_ne VAR_LAST_TALKED, LOCALID_ROUTE111_EAST_KROOKODILE, Common_EventScript_NopReturn
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route111_East_EventScript_RemoveKrookodileOnResume
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route111_East_EventScript_RemoveKrookodileOnResume
+    return
+
+Route111_East_EventScript_RemoveKrookodileOnResume::
+    setflag FLAG_HIDE_ROUTE111_EAST_KROOKODILE
+    removeobject LOCALID_ROUTE111_EAST_KROOKODILE
+    return
 
 Route111_East_EventScript_HexManiac::
     trainerbattle_single TRAINER_HEX_MANIAC_ROUTE111_EAST, Route111_East_Text_HexManiacIntro, Route111_East_Text_HexManiacDefeat
@@ -91,7 +109,9 @@ Route111_East_EventScript_Krookodile::
     waitmoncry
     setwildbattle SPECIES_KROOKODILE, 40
     setflag FLAG_BATTLE_NO_RUNNING
+    setflag FLAG_SYS_CTRL_OBJ_DELETE
     dowildbattle
+    clearflag FLAG_SYS_CTRL_OBJ_DELETE
     clearflag FLAG_BATTLE_NO_RUNNING
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route111_East_EventScript_KrookodileDefeated
