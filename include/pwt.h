@@ -34,7 +34,7 @@ enum PwtTeamVariant
 #define PWT_BATTLES_PER_TOURNAMENT 3
 
 // Temporary test mode: permit all species and duplicate held items/species.
-#define PWT_TEST_NO_RESTRICTIONS TRUE
+#define PWT_TEST_NO_RESTRICTIONS FALSE
 
 struct PwtTrainerParty
 {
