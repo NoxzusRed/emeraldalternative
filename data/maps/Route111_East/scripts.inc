@@ -13,10 +13,15 @@ Route111_East_Text_HexManiacIntro:
 Route111_East_Text_HexManiacDefeat:
     .string "The spirits have abandoned me...$"
 
-@ Rescue encounter. The three coordinate triggers share a persistent state.
 Route111_East_EventScript_RescueScene::
     lockall
     setvar VAR_ROUTE111_EAST_RESCUE_STATE, 1
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 5
+	special ShakeCamera
+	waitstate
     playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
     waitmoncry
     special SpawnCameraObject
@@ -28,6 +33,12 @@ Route111_East_EventScript_RescueScene::
     delay 16
     msgbox Route111_East_Text_HikerCallForHelp, MSGBOX_DEFAULT
     closemessage
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 5
+	special ShakeCamera
+	waitstate
     playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
     waitmoncry
     applymovement LOCALID_CAMERA, Route111_East_Movement_CameraReturn
@@ -39,13 +50,9 @@ Route111_East_EventScript_RescueScene::
 Route111_East_Movement_CameraToHiker:
     walk_down
     walk_down
-    walk_down
-    walk_down
     step_end
 
 Route111_East_Movement_CameraReturn:
-    walk_up
-    walk_up
     walk_up
     walk_up
     step_end
