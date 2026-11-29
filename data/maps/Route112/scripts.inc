@@ -59,7 +59,12 @@ Route112_EventScript_RouteSignLavaridge::
 	end
 
 Route112_EventScript_Hiker::
+	goto_if_set FLAG_ROUTE112_SHORTCUT_OPEN, Route112_EventScript_HikerShortcutOpen
 	msgbox Route112_Text_NotEasyToGetBackToLavaridge, MSGBOX_NPC
+	end
+
+Route112_EventScript_HikerShortcutOpen::
+	msgbox Route112_Text_ShortcutToLavaridge, MSGBOX_NPC
 	end
 
 Route112_EventScript_Brice::
@@ -128,6 +133,11 @@ Route112_Text_NotEasyToGetBackToLavaridge:
 	.string "Eh, I'd like to get to MAUVILLE, but if\n"
 	.string "I went down these ledges, it'd be no\l"
 	.string "easy matter to get back to LAVARIDGE.$"
+
+Route112_Text_ShortcutToLavaridge:
+	.string "Hey! Someone opened a shortcut!\n"
+	.string "Now I can get to MAUVILLE and\l"
+	.string "return to LAVARIDGE easily!$"
 
 Route112_Text_MtChimneyCableCarSign:
 	.string "MT. CHIMNEY CABLE CAR\n"
