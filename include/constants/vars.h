@@ -269,7 +269,7 @@
 #define VAR_PWT_SINGLES_WINS                             0x40F9 // PWT record
 #define VAR_PWT_DOUBLES_WINS                             0x40FA // PWT record
 #define VAR_PWT_LAST_RECORD                              0x40FB // PWT record
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+#define VAR_ROUTE111_EAST_RESCUE_STATE                  0x40FC // 0: unseen, 1: scene seen, 2: rescued
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var

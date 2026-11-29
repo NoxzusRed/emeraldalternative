@@ -12,3 +12,89 @@ Route111_East_Text_HexManiacIntro:
 
 Route111_East_Text_HexManiacDefeat:
     .string "The spirits have abandoned me...$"
+
+@ Rescue encounter. The three coordinate triggers share a persistent state.
+Route111_East_EventScript_RescueScene::
+    lockall
+    setvar VAR_ROUTE111_EAST_RESCUE_STATE, 1
+    playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+    waitmoncry
+    special SpawnCameraObject
+    applymovement LOCALID_CAMERA, Route111_East_Movement_CameraToHiker
+    waitmovement LOCALID_CAMERA
+    playse SE_PIN
+    applymovement LOCALID_ROUTE111_EAST_HIKER, Common_Movement_ExclamationMark
+    waitmovement LOCALID_ROUTE111_EAST_HIKER
+    delay 16
+    msgbox Route111_East_Text_HikerCallForHelp, MSGBOX_DEFAULT
+    closemessage
+    playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+    waitmoncry
+    applymovement LOCALID_CAMERA, Route111_East_Movement_CameraReturn
+    waitmovement LOCALID_CAMERA
+    special RemoveCameraObject
+    releaseall
+    end
+
+Route111_East_Movement_CameraToHiker:
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    step_end
+
+Route111_East_Movement_CameraReturn:
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    step_end
+
+Route111_East_EventScript_Hiker::
+    lock
+    faceplayer
+    goto_if_eq VAR_ROUTE111_EAST_RESCUE_STATE, 2, Route111_East_EventScript_HikerRescued
+    msgbox Route111_East_Text_HikerNeedsHelp, MSGBOX_DEFAULT
+    closemessage
+    applymovement LOCALID_ROUTE111_EAST_HIKER, Common_Movement_FaceUp
+    waitmovement LOCALID_ROUTE111_EAST_HIKER
+    release
+    end
+
+Route111_East_EventScript_HikerRescued::
+    msgbox Route111_East_Text_HikerThanks, MSGBOX_DEFAULT
+    release
+    end
+
+Route111_East_EventScript_Krookodile::
+    lock
+    faceplayer
+    playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+    waitmoncry
+    setwildbattle SPECIES_KROOKODILE, 40
+    dowildbattle
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route111_East_EventScript_KrookodileDefeated
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route111_East_EventScript_KrookodileDefeated
+    applymovement LOCALID_ROUTE111_EAST_KROOKODILE, Common_Movement_FaceDown
+    waitmovement LOCALID_ROUTE111_EAST_KROOKODILE
+    release
+    end
+
+Route111_East_EventScript_KrookodileDefeated::
+    setvar VAR_ROUTE111_EAST_RESCUE_STATE, 2
+    setflag FLAG_HIDE_ROUTE111_EAST_KROOKODILE
+    goto Common_EventScript_RemoveStaticPokemon
+    end
+
+Route111_East_Text_HikerCallForHelp:
+    .string "HELP! Somebody, help me!\n"
+    .string "This KROOKODILE has me cornered!$"
+
+Route111_East_Text_HikerNeedsHelp:
+    .string "Please, help me!\n"
+    .string "That KROOKODILE won't let me pass!$"
+
+Route111_East_Text_HikerThanks:
+    .string "Thank you for saving me!\n"
+    .string "I thought I was done for!$"
