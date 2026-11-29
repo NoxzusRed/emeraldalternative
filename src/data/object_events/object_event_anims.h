@@ -1400,6 +1400,44 @@ static const union AnimCmd *const sAnimTable_BrendanMayNormal[] = {
     [ANIM_RUN_ACCEL_EAST] = sAnim_RunAccelEast,
 };
 
+// Keep Acro Bike pedal poses visible while slightly extending the neutral poses.
+// Dedicated animations leave the Mach Bike and other movement animations unchanged.
+static const union AnimCmd sAnim_AcroPedalSouth[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_FRAME(0, 3),
+    ANIMCMD_FRAME(4, 2),
+    ANIMCMD_FRAME(0, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_AcroPedalNorth[] =
+{
+    ANIMCMD_FRAME(5, 2),
+    ANIMCMD_FRAME(1, 3),
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_FRAME(1, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_AcroPedalWest[] =
+{
+    ANIMCMD_FRAME(7, 2),
+    ANIMCMD_FRAME(2, 3),
+    ANIMCMD_FRAME(8, 2),
+    ANIMCMD_FRAME(2, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_AcroPedalEast[] =
+{
+    ANIMCMD_FRAME(7, 2, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 3, .hFlip = TRUE),
+    ANIMCMD_FRAME(8, 2, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 3, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
 static const union AnimCmd *const sAnimTable_AcroBike[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
@@ -1413,10 +1451,10 @@ static const union AnimCmd *const sAnimTable_AcroBike[] = {
     [ANIM_STD_GO_FAST_NORTH] = sAnim_GoFastNorth,
     [ANIM_STD_GO_FAST_WEST] = sAnim_GoFastWest,
     [ANIM_STD_GO_FAST_EAST] = sAnim_GoFastEast,
-    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_GoFasterSouth,
-    [ANIM_STD_GO_FASTER_NORTH] = sAnim_GoFasterNorth,
-    [ANIM_STD_GO_FASTER_WEST] = sAnim_GoFasterWest,
-    [ANIM_STD_GO_FASTER_EAST] = sAnim_GoFasterEast,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_AcroPedalSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_AcroPedalNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_AcroPedalWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_AcroPedalEast,
     [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_GoFastestSouth,
     [ANIM_STD_GO_FASTEST_NORTH] = sAnim_GoFastestNorth,
     [ANIM_STD_GO_FASTEST_WEST] = sAnim_GoFastestWest,
