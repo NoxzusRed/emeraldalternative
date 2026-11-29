@@ -1273,3 +1273,5 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/PetalburgCity_VarietyShop/scripts.inc"
 
 	.include "data/maps/BattleFrontier_OutsideNorth/scripts.inc"
+
+	.include "data/maps/BattleFrontier_Lounge10/scripts.inc"

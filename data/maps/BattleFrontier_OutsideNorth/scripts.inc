@@ -87,10 +87,10 @@ BattleFrontier_OutsideNorth_Text_Diantha:
 	.string "one, here at the tournament.$"
 
 BattleFrontier_OutsideNorth_Text_Gardevoir:
-	.string "Gardevoir: Garde!$"
+	.string "Garde!$"
 
 BattleFrontier_OutsideNorth_Text_Pikachu:
-	.string "Pikachu: Pika-pika!$"
+	.string "Pika-pika!$"
 
 BattleFrontier_OutsideNorth_Text_Alder:
 	.string "Ha ha! Look at all these young\n"
@@ -189,4 +189,4 @@ BattleFrontier_OutsideNorth_Text_PokefanF:
 	.string "tournament together!$"
 
 BattleFrontier_OutsideNorth_Text_Grovyle:
-	.string "Grovyle: Groo-vyle!$"
+	.string "Groo-vyle!$"

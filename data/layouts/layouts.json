@@ -4850,6 +4850,16 @@
       "secondary_tileset": "gTileset_BattleFrontierOutsideNorth",
       "border_filepath": "data/layouts/BattleFrontier_OutsideNorth/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_OutsideNorth/map.bin"
+    },
+    {
+      "id": "LAYOUT_BATTLE_FRONTIER_LOUNGE10",
+      "name": "BattleFrontier_Lounge10_Layout",
+      "width": 9,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleFrontier",
+      "border_filepath": "data/layouts/BattleFrontier_Lounge10/border.bin",
+      "blockdata_filepath": "data/layouts/BattleFrontier_Lounge10/map.bin"
     }
   ]
 }
