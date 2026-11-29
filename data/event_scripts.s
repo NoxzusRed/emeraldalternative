@@ -1277,3 +1277,5 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/BattleFrontier_Lounge10/scripts.inc"
 
 	.include "data/maps/BattleFrontier_PWTLobby/scripts.inc"
+
+	.include "data/maps/BattleFrontier_PWTBattleRoom/scripts.inc"

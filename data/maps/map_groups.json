@@ -628,7 +628,8 @@
     "TrainerHill_Elevator",
     "BattleFrontier_OutsideNorth",
     "BattleFrontier_Lounge10",
-    "BattleFrontier_PWTLobby"
+    "BattleFrontier_PWTLobby",
+    "BattleFrontier_PWTBattleRoom"
   ],
   "gMapGroup_IndoorRoute104Prototype": [
     "Route104_Prototype",
