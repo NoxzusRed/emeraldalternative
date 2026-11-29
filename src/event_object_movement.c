@@ -77,7 +77,17 @@ enum {
     MOVE_SPEED_FAST_2, // water current / acro bike
     MOVE_SPEED_FASTER, // mach bike's max speed
     MOVE_SPEED_FASTEST,
+    // Player-only accelerated steps. Each table still moves exactly 16 pixels.
+    MOVE_SPEED_PLAYER_WALK_13,
+    MOVE_SPEED_PLAYER_WALK_12,
+    MOVE_SPEED_PLAYER_RUN_7,
+    MOVE_SPEED_PLAYER_RUN_6,
 };
+
+// Five ordinary walk tiles take 64 frames instead of 80; five run
+// tiles take 32 instead of 40. Both average exactly 25% faster.
+static EWRAM_DATA u8 sPlayerWalkStepPhase = 0;
+static EWRAM_DATA u8 sPlayerRunStepPhase = 0;
 
 enum {
     JUMP_DISTANCE_IN_PLACE,
@@ -5959,7 +5969,9 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
     }
-    else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1)
+    else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1
+          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_7
+          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_6)
     {
         objectEvent->movementActionId = GetWalkFastMovementAction(direction);
     }
@@ -7070,6 +7082,66 @@ bool8 MovementAction_FaceRight_Step0(struct ObjectEvent *objectEvent, struct Spr
     return TRUE;
 }
 
+// Only accelerate free on-foot movement. Scripts, bikes, Surf, Dive,
+// forced tiles and special slow actions retain their original timing.
+static u8 GetAcceleratedFootStepSpeed(struct ObjectEvent *objectEvent, u8 speed)
+{
+    u8 action = objectEvent->movementActionId;
+
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT)
+     || (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_BIKE | PLAYER_AVATAR_FLAG_SURFING
+                              | PLAYER_AVATAR_FLAG_UNDERWATER | PLAYER_AVATAR_FLAG_FORCED_MOVE))
+     || ArePlayerFieldControlsLocked())
+        return speed;
+
+    if (objectEvent->isPlayer)
+    {
+        if (speed == MOVE_SPEED_NORMAL
+         && action >= MOVEMENT_ACTION_WALK_NORMAL_DOWN
+         && action <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT)
+        {
+            if (++sPlayerWalkStepPhase >= 5)
+            {
+                sPlayerWalkStepPhase = 0;
+                return MOVE_SPEED_PLAYER_WALK_12;
+            }
+            return MOVE_SPEED_PLAYER_WALK_13;
+        }
+
+        if (speed == MOVE_SPEED_FAST_1
+         && action >= MOVEMENT_ACTION_PLAYER_RUN_DOWN
+         && action <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT)
+        {
+            u8 phase = sPlayerRunStepPhase;
+            if (++sPlayerRunStepPhase >= 5)
+                sPlayerRunStepPhase = 0;
+            return (phase == 0 || phase == 3) ? MOVE_SPEED_PLAYER_RUN_7 : MOVE_SPEED_PLAYER_RUN_6;
+        }
+    }
+    else if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER
+          || objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER)
+    {
+        // Followers use the player's current tile duration, without
+        // advancing the player's cadence counters or speeding up other NPCs.
+        u8 playerAction = gObjectEvents[gPlayerAvatar.objectEventId].movementActionId;
+        u8 playerSpeed = gSprites[gPlayerAvatar.spriteId].data[4];
+
+        if (speed == MOVE_SPEED_NORMAL
+         && action >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && action <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT
+         && playerAction >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && playerAction <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT
+         && (playerSpeed == MOVE_SPEED_PLAYER_WALK_13 || playerSpeed == MOVE_SPEED_PLAYER_WALK_12))
+            return playerSpeed;
+
+        if (speed == MOVE_SPEED_FAST_1
+         && ((action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
+          || (action >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && action <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT))
+         && playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT
+         && (playerSpeed == MOVE_SPEED_PLAYER_RUN_7 || playerSpeed == MOVE_SPEED_PLAYER_RUN_6))
+            return playerSpeed;
+    }
+    return speed;
+}
+
 void InitNpcForMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 speed)
 {
     s16 x;
@@ -7080,7 +7152,7 @@ void InitNpcForMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, 
     SetObjectEventDirection(objectEvent, direction);
     MoveCoords(direction, &x, &y);
     ShiftObjectEventCoords(objectEvent, x, y);
-    SetSpriteDataForNormalStep(sprite, direction, speed);
+    SetSpriteDataForNormalStep(sprite, direction, GetAcceleratedFootStepSpeed(objectEvent, speed));
     sprite->animPaused = FALSE;
 
     if (sLockedAnimObjectEvents != NULL && FindLockedObjectEventIndex(objectEvent) != OBJECT_EVENTS_COUNT)
@@ -10677,12 +10749,32 @@ static const SpriteStepFunc sStep8Funcs[] = {
     Step8,
 };
 
+// Distribute the extra pixels throughout each step, landing exactly on
+// the next tile center so collision, camera scrolling and warps stay aligned.
+static const SpriteStepFunc sPlayerWalk13Funcs[] = {
+    Step1, Step1, Step2, Step1, Step1, Step1, Step2,
+    Step1, Step1, Step1, Step2, Step1, Step1,
+};
+
+static const SpriteStepFunc sPlayerWalk12Funcs[] = {
+    Step1, Step1, Step2, Step1, Step1, Step2,
+    Step1, Step1, Step2, Step1, Step1, Step2,
+};
+
+static const SpriteStepFunc sPlayerRun7Funcs[] = {
+    Step2, Step2, Step3, Step2, Step2, Step3, Step2,
+};
+
 static const SpriteStepFunc *const sNpcStepFuncTables[] = {
     [MOVE_SPEED_NORMAL] = sStep1Funcs,
     [MOVE_SPEED_FAST_1] = sStep2Funcs,
     [MOVE_SPEED_FAST_2] = sStep3Funcs,
     [MOVE_SPEED_FASTER] = sStep4Funcs,
     [MOVE_SPEED_FASTEST] = sStep8Funcs,
+    [MOVE_SPEED_PLAYER_WALK_13] = sPlayerWalk13Funcs,
+    [MOVE_SPEED_PLAYER_WALK_12] = sPlayerWalk12Funcs,
+    [MOVE_SPEED_PLAYER_RUN_7] = sPlayerRun7Funcs,
+    [MOVE_SPEED_PLAYER_RUN_6] = sStep3Funcs,
 };
 
 static const s16 sStepTimes[] = {
@@ -10691,6 +10783,10 @@ static const s16 sStepTimes[] = {
     [MOVE_SPEED_FAST_2] = ARRAY_COUNT(sStep3Funcs),
     [MOVE_SPEED_FASTER] = ARRAY_COUNT(sStep4Funcs),
     [MOVE_SPEED_FASTEST] = ARRAY_COUNT(sStep8Funcs),
+    [MOVE_SPEED_PLAYER_WALK_13] = ARRAY_COUNT(sPlayerWalk13Funcs),
+    [MOVE_SPEED_PLAYER_WALK_12] = ARRAY_COUNT(sPlayerWalk12Funcs),
+    [MOVE_SPEED_PLAYER_RUN_7] = ARRAY_COUNT(sPlayerRun7Funcs),
+    [MOVE_SPEED_PLAYER_RUN_6] = ARRAY_COUNT(sStep3Funcs),
 };
 
 static bool8 NpcTakeStep(struct Sprite *sprite)
