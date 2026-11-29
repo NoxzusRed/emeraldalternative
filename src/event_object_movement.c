@@ -7271,14 +7271,18 @@ static void InitMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *s
     if (speed == MOVE_SPEED_NORMAL && sprite->data[4] == MOVE_SPEED_FAST_1)
         speed = MOVE_SPEED_FAST_1;
 
-    // The Acro Bike's original FAST_2 action uses four-frame pedal poses.
-    // A four/five-frame accelerated tile can finish before the next pose
-    // is displayed, so use the existing two-frame pedaling animation.
-    // Select the animation only: the actual tile speed remains unchanged.
+    // The accelerated Acro Bike needs two-frame pedal poses, but
+    // re-seeking at every tile makes the pedal cycle slightly too fast.
+    // Keep the animation phase across consecutive tiles. The normal
+    // one-frame pause at the tile boundary gently slows the cadence.
     if (objectEvent->isPlayer && sprite->anims == sAnimTable_AcroBike
      && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
      && (sprite->data[4] == MOVE_SPEED_PLAYER_ACRO_5 || sprite->data[4] == MOVE_SPEED_PLAYER_ACRO_4))
-        speed = MOVE_SPEED_FASTER;
+    {
+        if (!objectEvent->inanimate)
+            StartSpriteAnimIfDifferent(sprite, GetMoveDirectionFasterAnimNum(objectEvent->facingDirection));
+        return;
+    }
 
     SetStepAnimHandleAlternation(objectEvent, sprite, functions[speed](objectEvent->facingDirection));
 }
