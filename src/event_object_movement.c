@@ -5848,16 +5848,9 @@ bool8 MovementType_FollowPlayer_Active(struct ObjectEvent *objectEvent, struct S
 
 bool8 MovementType_FollowPlayer_Moving(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    u8 action = objectEvent->movementActionId;
-    bool8 walking = action >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && action <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT;
-    bool8 running = action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT;
-
     // Copied from ObjectEventExecSingleMovementAction
-    if (gMovementActionFuncs[action][sprite->sActionFuncId](objectEvent, sprite))
+    if (gMovementActionFuncs[objectEvent->movementActionId][sprite->sActionFuncId](objectEvent, sprite))
     {
-        // Never carry a leftover bob or Pokeball exit offset into the next tile.
-        if (walking || running || action == MOVEMENT_ACTION_EXIT_POKEBALL)
-            sprite->y2 = 0;
         objectEvent->movementActionId = MOVEMENT_ACTION_NONE;
         sprite->sActionFuncId = 0;
         objectEvent->singleMovementActive = FALSE;
@@ -5868,13 +5861,8 @@ bool8 MovementType_FollowPlayer_Moving(struct ObjectEvent *objectEvent, struct S
     else if (objectEvent->movementActionId < MOVEMENT_ACTION_EXIT_POKEBALL)
     {
         UpdateFollowerTransformEffect(objectEvent, sprite);
-        // Use an absolute, one-pixel bob for normal walking, rather than
-        // XOR-ing an offset that may be left over from another animation.
-        // Running already has fast two-frame poses; keep its baseline stable.
-        if (running)
-            sprite->y2 = 0;
-        else if (walking && OW_FOLLOWERS_BOBBING == TRUE)
-            sprite->y2 = ((sprite->data[5] & 7) >= 2 && (sprite->data[5] & 7) < 6) ? -1 : 0;
+        if (OW_FOLLOWERS_BOBBING == TRUE && (sprite->data[5] & 7) == 2)
+            sprite->y2 ^= -1;
     }
     return FALSE;
 }
@@ -5986,21 +5974,17 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
     }
-    else if ((playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT)
-          || (playerAction >= MOVEMENT_ACTION_WALK_FAST_DOWN && playerAction <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
-          || ((playerAction < MOVEMENT_ACTION_WALK_NORMAL_DOWN || playerAction > MOVEMENT_ACTION_WALK_NORMAL_RIGHT)
-           && (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1
-            || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_7
-            || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_6)))
+    else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1
+          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_7
+          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_6)
     {
-        // Select the player's current action, not the previous tile's speed.
         objectEvent->movementActionId = GetWalkFastMovementAction(direction);
-        sprite->y2 = 0;
     }
     else
     {
         objectEvent->movementActionId = GetWalkNormalMovementAction(direction);
-        sprite->y2 = 0;
+        if (OW_FOLLOWERS_BOBBING == TRUE)
+            sprite->y2 = -1;
     }
     sprite->sActionFuncId = 0;
     objectEvent->singleMovementActive = TRUE;
@@ -7142,47 +7126,23 @@ static u8 GetAcceleratedFootStepSpeed(struct ObjectEvent *objectEvent, u8 speed)
     else if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER
           || objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER)
     {
-        // Copy the current initialized step, or predict its duration from
-        // the next phase if the follower callback runs before the player.
-        // Do not consume the player's cadence counters a second time.
-        struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-        struct Sprite *playerSprite = &gSprites[gPlayerAvatar.spriteId];
-        u8 playerAction = player->movementActionId;
-        u8 playerSpeed = playerSprite->data[4];
+        // Followers use the player's current tile duration, without
+        // advancing the player's cadence counters or speeding up other NPCs.
+        u8 playerAction = gObjectEvents[gPlayerAvatar.objectEventId].movementActionId;
+        u8 playerSpeed = gSprites[gPlayerAvatar.spriteId].data[4];
 
         if (speed == MOVE_SPEED_NORMAL
          && action >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && action <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT
-         && playerAction >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && playerAction <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT)
-        {
-            if (playerSprite->sActionFuncId == 1
-             && (playerSpeed == MOVE_SPEED_PLAYER_WALK_13 || playerSpeed == MOVE_SPEED_PLAYER_WALK_12))
-                return playerSpeed;
-            return sPlayerWalkStepPhase == 4 ? MOVE_SPEED_PLAYER_WALK_12 : MOVE_SPEED_PLAYER_WALK_13;
-        }
+         && playerAction >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && playerAction <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT
+         && (playerSpeed == MOVE_SPEED_PLAYER_WALK_13 || playerSpeed == MOVE_SPEED_PLAYER_WALK_12))
+            return playerSpeed;
 
         if (speed == MOVE_SPEED_FAST_1
          && ((action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
           || (action >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && action <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT))
-         && playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT)
-        {
-            // Reappearing from the Pokeball can leave the Pokemon more than
-            // one tile behind. Recover that gap on straight paths only;
-            // each catch-up step still lands at an exact tile center.
-            if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER
-             && playerSprite->sActionFuncId == 1
-             && ((objectEvent->previousCoords.x == player->previousCoords.x
-               && (objectEvent->previousCoords.y > player->previousCoords.y + 1
-                || objectEvent->previousCoords.y < player->previousCoords.y - 1))
-              || (objectEvent->previousCoords.y == player->previousCoords.y
-               && (objectEvent->previousCoords.x > player->previousCoords.x + 1
-                || objectEvent->previousCoords.x < player->previousCoords.x - 1))))
-                return MOVE_SPEED_PLAYER_ACRO_5;
-
-            if (playerSprite->sActionFuncId == 1
-             && (playerSpeed == MOVE_SPEED_PLAYER_RUN_7 || playerSpeed == MOVE_SPEED_PLAYER_RUN_6))
-                return playerSpeed;
-            return (sPlayerRunStepPhase == 0 || sPlayerRunStepPhase == 3) ? MOVE_SPEED_PLAYER_RUN_7 : MOVE_SPEED_PLAYER_RUN_6;
-        }
+         && playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT
+         && (playerSpeed == MOVE_SPEED_PLAYER_RUN_7 || playerSpeed == MOVE_SPEED_PLAYER_RUN_6))
+            return playerSpeed;
     }
     return speed;
 }
@@ -8088,8 +8048,6 @@ bool8 MovementAction_ExitPokeball_Step1(struct ObjectEvent *objectEvent, struct 
         sprite->sActionFuncId = 2;
         sprite->animCmdIndex = 0;
         sprite->animPaused = TRUE;
-        sprite->y2 = 0;
-        sprite->sSpeedFlip = 0;
         return TRUE;
     }
     // Set graphics, palette, and affine animation
