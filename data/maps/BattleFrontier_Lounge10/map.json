@@ -24,8 +24,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "BattleFrontier_Lounge10_EventScript_Cynthia",
+      "flag": "FLAG_PWT_CYNTHIA_SCENE_DONE",
+      "local_id": "LOCALID_BATTLE_FRONTIER_LOUNGE10_CYNTHIA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
@@ -37,7 +38,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "BattleFrontier_Lounge10_EventScript_Woman2",
       "flag": "0"
     },
     {
@@ -50,7 +51,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "BattleFrontier_Lounge10_EventScript_Maniac",
       "flag": "0"
     }
   ],

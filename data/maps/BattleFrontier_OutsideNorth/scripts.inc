@@ -1,5 +1,16 @@
 BattleFrontier_OutsideNorth_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_OutsideNorth_OnTransition
 	.byte 0
+
+BattleFrontier_OutsideNorth_OnTransition:
+	@ Recalculate visibility on every entry, including existing saves.
+	setflag FLAG_TEMP_1E
+	call_if_set FLAG_PWT_CYNTHIA_SCENE_DONE, BattleFrontier_OutsideNorth_ShowCynthia
+	end
+
+BattleFrontier_OutsideNorth_ShowCynthia:
+	clearflag FLAG_TEMP_1E
+	return
 
 BattleFrontier_OutsideNorth_EventScript_BlueRedTalk::
 	lockall
@@ -190,3 +201,29 @@ BattleFrontier_OutsideNorth_Text_PokefanF:
 
 BattleFrontier_OutsideNorth_Text_Grovyle:
 	.string "Groo-vyle!$"
+
+BattleFrontier_OutsideNorth_EventScript_Cynthia::
+	msgbox BattleFrontier_OutsideNorth_Text_Cynthia, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideNorth_EventScript_Garchomp::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_GARCHOMP, CRY_MODE_NORMAL
+	msgbox BattleFrontier_OutsideNorth_Text_Garchomp, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+BattleFrontier_OutsideNorth_Text_Cynthia:
+	.string "Garchomp and I have been through\n"
+	.string "quite a lot together.\p"
+	.string "Even now, there is always more\n"
+	.string "for us to discover.\p"
+	.string "If we meet in the tournament,\n"
+	.string "I hope you'll give it your all.\p"
+	.string "We'll certainly do the same.$"
+
+BattleFrontier_OutsideNorth_Text_Garchomp:
+	.string "Gaaarchomp!$"

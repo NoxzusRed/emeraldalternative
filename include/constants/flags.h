@@ -78,7 +78,7 @@
 #define FLAG_RECEIVED_TM_HYPER_VOICE 				0x41 //
 #define FLAG_HIDE_PETALBURG_CITY_BEFORE_SCOTT_EEVEE_SCENE 0x42 // Hide Eevee and Girl_2 after Scott
 #define FLAG_HIDE_PETALBURG_CITY_AFTER_SCOTT_SYLVEON_SCENE 0x43 // Hide Sylveon and Girl_2 before Scott
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
+#define FLAG_PWT_CYNTHIA_SCENE_DONE 0x44 // Cynthia left Lounge10 for the PWT plaza
 #define FLAG_UNUSED_0x045    0x45 // Unused Flag
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
