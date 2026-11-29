@@ -144,16 +144,16 @@ struct PwtChampion
 
 static const struct PwtChampion sPwtChampions[PWT_TRAINERS_COUNT] =
 {
-    [PWT_TRAINER_BLUE] = { OBJ_EVENT_GFX_BLUE, MUS_VS_CHAMPION, TRAINER_PIC_BLUE, _("Blue"), _("Don't blink! I'm going to win!"), _("Ha! Never stood a chance!"), _("Hmph! I'll get you next time!") },
-    [PWT_TRAINER_RED] = { OBJ_EVENT_GFX_RED, MUS_VS_RED, TRAINER_PIC_RED, _("Red"), _("... ... ..."), _("... ... ..."), _("... ... ...") },
-    [PWT_TRAINER_LANCE] = { OBJ_EVENT_GFX_LANCE, MUS_VS_RED, TRAINER_PIC_LANCE, _("Lance"), _("Show me the strength of your team!"), _("Our training has paid off."), _("An excellent battle!") },
-    [PWT_TRAINER_STEVEN] = { OBJ_EVENT_GFX_STEVEN, MUS_VS_CHAMPION, TRAINER_PIC_STEVEN, _("Steven"), _("Let's see how you've grown!"), _("A fine battle, wouldn't you say?"), _("What a brilliant performance!") },
-    [PWT_TRAINER_WALLACE] = { OBJ_EVENT_GFX_WALLACE, MUS_VS_CHAMPION, TRAINER_PIC_CHAMPION_WALLACE, _("Wallace"), _("Let us create a magnificent battle!"), _("Simply marvelous!"), _("Your brilliance has outshone mine!") },
-    [PWT_TRAINER_CYNTHIA] = { OBJ_EVENT_GFX_CYNTHIA, MUS_VS_CYNTHIA, TRAINER_PIC_CYNTHIA, _("Cynthia"), _("Let's give this battle our all."), _("What a wonderful battle."), _("You've grown remarkably strong.") },
-    [PWT_TRAINER_ALDER] = { OBJ_EVENT_GFX_ALDER, MUS_VS_ALDER, TRAINER_PIC_ALDER, _("Alder"), _("Let's enjoy this battle together!"), _("Ha ha! What an exciting match!"), _("Well done! Cherish your Pokemon!") },
-    [PWT_TRAINER_IRIS] = { OBJ_EVENT_GFX_IRIS, MUS_VS_IRIS, TRAINER_PIC_IRIS, _("Iris"), _("Come on! Show me your strength!"), _("That was so much fun!"), _("Wow! You're really strong!") },
-    [PWT_TRAINER_DIANTHA] = { OBJ_EVENT_GFX_DIANTHA, MUS_VS_FRONTIER_BRAIN, TRAINER_PIC_DIANTHA, _("Diantha"), _("Let's give them a fine performance."), _("A wonderful performance!"), _("That was simply beautiful.") },
-    [PWT_TRAINER_LEON] = { OBJ_EVENT_GFX_LEON, MUS_VS_FRONTIER_BRAIN, TRAINER_PIC_LEON, _("Leon"), _("Let's have a champion time!"), _("That was a champion time!"), _("You've put on a great show!") },
+    [PWT_TRAINER_BLUE] = { OBJ_EVENT_GFX_BLUE, MUS_VS_CHAMPION, TRAINER_PIC_BLUE, _("BLUE"), _("Don't blink! I'm going to win!"), _("Ha! Never stood a chance!"), _("Hmph! I'll get you next time!") },
+    [PWT_TRAINER_RED] = { OBJ_EVENT_GFX_RED, MUS_VS_RED, TRAINER_PIC_RED, _("RED"), _("... ... ..."), _("... ... ..."), _("... ... ...") },
+    [PWT_TRAINER_LANCE] = { OBJ_EVENT_GFX_LANCE, MUS_VS_RED, TRAINER_PIC_LANCE, _("LANCE"), _("Show me the strength of your team!"), _("Our training has paid off."), _("An excellent battle!") },
+    [PWT_TRAINER_STEVEN] = { OBJ_EVENT_GFX_STEVEN, MUS_VS_CHAMPION, TRAINER_PIC_STEVEN, _("STEVEN"), _("Let's see how you've grown!"), _("A fine battle, wouldn't you say?"), _("What a brilliant performance!") },
+    [PWT_TRAINER_WALLACE] = { OBJ_EVENT_GFX_WALLACE, MUS_VS_CHAMPION, TRAINER_PIC_CHAMPION_WALLACE, _("WALLACE"), _("Let us create a magnificent battle!"), _("Simply marvelous!"), _("Your brilliance has outshone mine!") },
+    [PWT_TRAINER_CYNTHIA] = { OBJ_EVENT_GFX_CYNTHIA, MUS_VS_CYNTHIA, TRAINER_PIC_CYNTHIA, _("CYNTHIA"), _("Let's give this battle our all."), _("What a wonderful battle."), _("You've grown remarkably strong.") },
+    [PWT_TRAINER_ALDER] = { OBJ_EVENT_GFX_ALDER, MUS_VS_ALDER, TRAINER_PIC_ALDER, _("ALDER"), _("Let's enjoy this battle together!"), _("Ha ha! What an exciting match!"), _("Well done! Cherish your Pokemon!") },
+    [PWT_TRAINER_IRIS] = { OBJ_EVENT_GFX_IRIS, MUS_VS_IRIS, TRAINER_PIC_IRIS, _("IRIS"), _("Come on! Show me your strength!"), _("That was so much fun!"), _("Wow! You're really strong!") },
+    [PWT_TRAINER_DIANTHA] = { OBJ_EVENT_GFX_DIANTHA, MUS_VS_FRONTIER_BRAIN, TRAINER_PIC_DIANTHA, _("DIANTHA"), _("Let's give them a fine performance."), _("A wonderful performance!"), _("That was simply beautiful.") },
+    [PWT_TRAINER_LEON] = { OBJ_EVENT_GFX_LEON, MUS_VS_FRONTIER_BRAIN, TRAINER_PIC_LEON, _("LEON"), _("Let's have a champion time!"), _("That was a champion time!"), _("You've put on a great show!") },
 };
 
 struct PwtRun
