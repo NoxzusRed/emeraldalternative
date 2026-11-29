@@ -1272,7 +1272,7 @@
 #define FLAG_ITEM_ROUTE_103_TM_WATER_PULSE               		    0x4C3 //
 #define FLAG_ITEM_ROUTE_114_FULL_HEAL                               0x4C4 //
 #define FLAG_ITEM_ROUTE_102_ANTIDOTE                                0x4C5 //
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
+#define FLAG_ITEM_ROUTE_104_POTION_2                                0x4C6 //
 #define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
 #define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
 #define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
