@@ -9,11 +9,6 @@
 #define METATILE_BattleDome_Door_Lobby          0x209
 #define METATILE_BattleDome_Door_PreBattleRoom  0x20A
 
-// gTileset_PWT
-#define METATILE_PWT_Door_Corridor       0x25E
-#define METATILE_PWT_Door_Lobby          0x209
-#define METATILE_PWT_Door_PreBattleRoom  0x20A
-
 // gTileset_BattleFrontier
 #define METATILE_BattleFrontier_CorridorOpenDoor_Bottom  0x20F
 #define METATILE_BattleFrontier_CorridorOpenDoor_Top     0x207
@@ -381,6 +376,11 @@
 // gTileset_MossdeepGym
 #define METATILE_MossdeepGym_WarpPad            0x210
 #define METATILE_MossdeepGym_YellowArrow_Right  0x250
+
+// gTileset_PWT
+#define METATILE_PWT_Door_Corridor       0x25E
+#define METATILE_PWT_Door_Lobby          0x209
+#define METATILE_PWT_Door_PreBattleRoom  0x20A
 
 // gTileset_Pacifidlog
 #define METATILE_Pacifidlog_Door                               0x21A
