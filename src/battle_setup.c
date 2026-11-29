@@ -326,6 +326,8 @@ void BattleSetup_StartBattlePikeWildBattle(void)
 
 static void DoStandardWildBattle(bool32 isDouble)
 {
+    // Normal wild encounters must not inherit a scripted escape restriction.
+    FlagClear(FLAG_BATTLE_NO_RUNNING);
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
@@ -652,6 +654,8 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    // Clear the one-battle escape restriction even if whiteout skips the field script.
+    FlagClear(FLAG_BATTLE_NO_RUNNING);
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
