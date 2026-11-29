@@ -7,6 +7,9 @@ BattleFrontier_PWTBattleRoom_MapScripts::
 BattleFrontier_PWTBattleRoom_OnTransition:
 	setflag FLAG_TEMP_HIDE_FOLLOWER
 	special PwtSetRoundGfx
+	@ Place opponents without walking frames at their final tile before spawning.
+	specialvar VAR_RESULT, PwtOpponentCanWalk
+	call_if_eq VAR_RESULT, FALSE, BattleFrontier_PWTBattleRoom_PositionStationaryOpponent
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_PWTBattleRoom_SetFemaleGfx
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
@@ -15,6 +18,10 @@ BattleFrontier_PWTBattleRoom_OnTransition:
 BattleFrontier_PWTBattleRoom_SetFemaleGfx:
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
 	end
+
+BattleFrontier_PWTBattleRoom_PositionStationaryOpponent:
+	setobjectxyperm LOCALID_PWT_OPPONENT, 10, 6
+	return
 
 BattleFrontier_PWTBattleRoom_OnWarp:
 	map_script_2 VAR_TEMP_1, 0, BattleFrontier_PWTBattleRoom_SetUpObjects
@@ -47,8 +54,8 @@ BattleFrontier_PWTBattleRoom_EventScript_Round::
 	waitmovement 0
 	playse SE_M_ENCORE2
 	applymovement LOCALID_PWT_PLAYER, Common_Movement_WalkRight
-	applymovement LOCALID_PWT_OPPONENT, Common_Movement_WalkLeft
-	waitmovement LOCALID_PWT_OPPONENT
+	specialvar VAR_RESULT, PwtOpponentCanWalk
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_PWTBattleRoom_MoveOpponent
 	waitmovement LOCALID_PWT_PLAYER
 	special PwtBufferIntro
 	msgbox gStringVar4, MSGBOX_DEFAULT
@@ -96,6 +103,11 @@ BattleFrontier_PWTBattleRoom_EventScript_ReturnDoubles::
 	warp MAP_BATTLE_FRONTIER_PWTLOBBY, 17, 11
 	waitstate
 	end
+
+BattleFrontier_PWTBattleRoom_MoveOpponent:
+	applymovement LOCALID_PWT_OPPONENT, Common_Movement_WalkLeft
+	waitmovement LOCALID_PWT_OPPONENT
+	return
 
 BattleFrontier_PWTBattleRoom_Movement_Invisible:
 	set_invisible

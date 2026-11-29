@@ -586,3 +586,4 @@ def_special PwtBeginRegistration
 	def_special PwtBufferLastOpponents
 	def_special PwtBufferLastWins
 	def_special PwtSaveResult
+	def_special PwtOpponentCanWalk

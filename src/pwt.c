@@ -350,6 +350,22 @@ u16 PwtGetMode(void)
     return sPwt.mode;
 }
 
+// These overworld sprites only have the three original facing frames.
+u16 PwtOpponentCanWalk(void)
+{
+    switch (GetCurrentChampion()->gfx)
+    {
+    case OBJ_EVENT_GFX_LANCE:
+    case OBJ_EVENT_GFX_ALDER:
+    case OBJ_EVENT_GFX_IRIS:
+    case OBJ_EVENT_GFX_DIANTHA:
+    case OBJ_EVENT_GFX_LEON:
+        return FALSE;
+    default:
+        return TRUE;
+    }
+}
+
 void PwtSetRoundGfx(void)
 {
     VarSet(VAR_OBJ_GFX_ID_0, GetCurrentChampion()->gfx);
