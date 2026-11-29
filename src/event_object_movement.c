@@ -84,6 +84,8 @@ enum {
     MOVE_SPEED_PLAYER_RUN_6,
     MOVE_SPEED_PLAYER_ACRO_5,
     MOVE_SPEED_PLAYER_ACRO_4,
+    // Uses pixel synchronization, not the fixed-duration step tables.
+    MOVE_SPEED_FOLLOWER_RUN_SYNC,
 };
 
 // Five ordinary walk tiles take 64 frames instead of 80; five run
@@ -5974,9 +5976,12 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
     }
-    else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1
-          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_7
-          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_6)
+    else if ((playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT)
+          || (playerAction >= MOVEMENT_ACTION_WALK_FAST_DOWN && playerAction <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
+          || ((playerAction < MOVEMENT_ACTION_WALK_NORMAL_DOWN || playerAction > MOVEMENT_ACTION_WALK_NORMAL_RIGHT)
+           && (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1
+            || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_7
+            || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_PLAYER_RUN_6)))
     {
         objectEvent->movementActionId = GetWalkFastMovementAction(direction);
     }
@@ -7140,9 +7145,15 @@ static u8 GetAcceleratedFootStepSpeed(struct ObjectEvent *objectEvent, u8 speed)
         if (speed == MOVE_SPEED_FAST_1
          && ((action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
           || (action >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && action <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT))
-         && playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT
-         && (playerSpeed == MOVE_SPEED_PLAYER_RUN_7 || playerSpeed == MOVE_SPEED_PLAYER_RUN_6))
-            return playerSpeed;
+         && playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT)
+        {
+            // The Pokemon follows pixel progress rather than a second,
+            // independently timed 6/7-frame running cycle.
+            if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
+                return MOVE_SPEED_FOLLOWER_RUN_SYNC;
+            if (playerSpeed == MOVE_SPEED_PLAYER_RUN_7 || playerSpeed == MOVE_SPEED_PLAYER_RUN_6)
+                return playerSpeed;
+        }
     }
     return speed;
 }
@@ -10794,6 +10805,8 @@ static void SetSpriteDataForNormalStep(struct Sprite *sprite, u8 direction, u8 s
     sprite->sDirection = direction;
     sprite->sSpeed = speed;
     sprite->sTimer = 0;
+    if (speed == MOVE_SPEED_FOLLOWER_RUN_SYNC)
+        sprite->data[6] = 16; // pixels remaining; Pokeball and jump effects are not active
 }
 
 typedef void (*SpriteStepFunc)(struct Sprite *sprite, u8 direction);
@@ -10897,8 +10910,106 @@ static const s16 sStepTimes[] = {
     [MOVE_SPEED_PLAYER_ACRO_4] = ARRAY_COUNT(sStep4Funcs),
 };
 
+// Keep the trailing Pokemon at a constant pixel distance while both
+// sprites run in the same direction. Independent 6/7-frame step timers
+// can otherwise drift and make the follower oscillate horizontally.
+static bool8 FollowerTakeSyncedRunStep(struct Sprite *sprite)
+{
+    struct ObjectEvent *follower = &gObjectEvents[sprite->sObjEventId];
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *playerSprite = &gSprites[gPlayerAvatar.spriteId];
+    u8 action = player->movementActionId;
+    u8 direction = sprite->sDirection;
+    s32 dx = sDirectionToVectors[direction].x;
+    s32 dy = sDirectionToVectors[direction].y;
+    s32 pixels = 3; // Complete a step normally if the player stops or turns.
+
+    if (action >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && action <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT
+     && player->heldMovementActive
+     && !ArePlayerFieldControlsLocked()
+     && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT)
+     && !(gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_BIKE | PLAYER_AVATAR_FLAG_SURFING
+                              | PLAYER_AVATAR_FLAG_UNDERWATER | PLAYER_AVATAR_FLAG_FORCED_MOVE)))
+    {
+        u8 playerDirection = DIR_SOUTH + action - MOVEMENT_ACTION_PLAYER_RUN_DOWN;
+        s32 playerX = player->currentCoords.x;
+        s32 playerY = player->currentCoords.y;
+        s32 playerAdvance = 0;
+        bool8 sameDirection = direction == playerDirection
+                           && direction >= DIR_SOUTH && direction <= DIR_EAST;
+
+        // AnimateSprites visits sprites in ID order. If the player's
+        // callback has not run yet, include its upcoming pixel movement.
+        if (follower->spriteId < player->spriteId)
+        {
+            if (playerSprite->sActionFuncId == 0 && !player->directionOverwrite)
+            {
+                playerX += sDirectionToVectors[playerDirection].x;
+                playerY += sDirectionToVectors[playerDirection].y;
+                playerAdvance = 2; // Both accelerated run tables start with Step2.
+            }
+            else if (playerSprite->sActionFuncId == 1)
+            {
+                u8 playerSpeed = playerSprite->sSpeed;
+                if ((playerSpeed == MOVE_SPEED_PLAYER_RUN_6 || playerSpeed == MOVE_SPEED_PLAYER_RUN_7)
+                 && playerSprite->sTimer < sStepTimes[playerSpeed])
+                {
+                    playerAdvance = sNpcStepFuncTables[playerSpeed][playerSprite->sTimer] == Step3 ? 3 : 2;
+                }
+            }
+        }
+
+        if (playerSprite->sActionFuncId != 0 && playerSprite->sDirection != direction)
+            sameDirection = FALSE;
+
+        // Only synchronize along a straight section of the trail, with
+        // the follower's destination strictly behind the player's.
+        if (sameDirection
+         && (playerX - follower->currentCoords.x) * dx + (playerY - follower->currentCoords.y) * dy >= 1
+         && (playerX - follower->currentCoords.x) * dy == (playerY - follower->currentCoords.y) * dx)
+        {
+            // Both sprites share the camera offset. Use their base
+            // positions (ignore natural sprite bobbing and other x2/y2 effects).
+            s32 gap = (playerSprite->x - sprite->x) * dx
+                    + (playerSprite->y - playerSprite->centerToCornerVecY
+                     - sprite->y + sprite->centerToCornerVecY) * dy
+                    + playerAdvance;
+
+            pixels = gap - 16;
+            if (pixels < 0)
+                pixels = 0;
+            else if (pixels > 4)
+                pixels = 4; // Bounded catch-up after emerging from the Pokeball.
+        }
+        else
+        {
+            // Catch up through corners without changing the path or
+            // skipping the existing tile movement/collision logic.
+            s32 distanceX = playerX - follower->currentCoords.x;
+            s32 distanceY = playerY - follower->currentCoords.y;
+            if (distanceX < 0)
+                distanceX = -distanceX;
+            if (distanceY < 0)
+                distanceY = -distanceY;
+            if (distanceX + distanceY > 1)
+                pixels = 4;
+        }
+    }
+
+    if (pixels > sprite->data[6])
+        pixels = sprite->data[6];
+    sprite->x += pixels * dx;
+    sprite->y += pixels * dy;
+    sprite->data[6] -= pixels;
+    sprite->sTimer++; // Preserve the existing natural follower animation/bob.
+    return sprite->data[6] == 0;
+}
+
 static bool8 NpcTakeStep(struct Sprite *sprite)
 {
+    if (sprite->sSpeed == MOVE_SPEED_FOLLOWER_RUN_SYNC)
+        return FollowerTakeSyncedRunStep(sprite);
+
     if (sprite->sTimer >= sStepTimes[sprite->sSpeed])
         return FALSE;
 
