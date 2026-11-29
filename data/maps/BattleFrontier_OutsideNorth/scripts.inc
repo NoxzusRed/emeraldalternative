@@ -61,8 +61,8 @@ BattleFrontier_OutsideNorth_EventScript_Triathlete::
 	end
 
 BattleFrontier_OutsideNorth_Text_Blue:
-	.string "Blue: So, Red, ready to find out\n"
-	.string "who's the strongest this time?\l"
+	.string "Blue: So, Red, ready to find out who's\n"
+	.string "the strongest this time?\l"
 	.string "I hope you haven't gotten rusty!$"
 
 BattleFrontier_OutsideNorth_Text_Red:
@@ -195,9 +195,7 @@ BattleFrontier_OutsideNorth_Text_Pokemaniac:
 
 BattleFrontier_OutsideNorth_Text_PokefanF:
 	.string "My Grovyle gets so excited when\n"
-	.string "it sees other strong Pokemon.\p"
-	.string "Maybe one day we'll enter the\n"
-	.string "tournament together!$"
+	.string "it sees other strong Pokemon.$"
 
 BattleFrontier_OutsideNorth_Text_Grovyle:
 	.string "Groo-vyle!$"
@@ -217,13 +215,13 @@ BattleFrontier_OutsideNorth_EventScript_Garchomp::
 	end
 
 BattleFrontier_OutsideNorth_Text_Cynthia:
-	.string "Garchomp and I have been through\n"
-	.string "quite a lot together.\p"
-	.string "Even now, there is always more\n"
-	.string "for us to discover.\p"
-	.string "If we meet in the tournament,\n"
-	.string "I hope you'll give it your all.\p"
+	.string "Garchomp and I have been through quite\n"
+	.string "a lot together.\p"
+	.string "Even now, there is always more for us to\n"
+	.string "discover.\p"
+	.string "If we meet in the tournament, I hope\n"
+	.string "you'll give it your all.\p"
 	.string "We'll certainly do the same.$"
 
 BattleFrontier_OutsideNorth_Text_Garchomp:
-	.string "Gaaarchomp!$"
+	.string "Gaaar!$"
