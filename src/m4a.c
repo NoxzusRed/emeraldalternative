@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
+#include "constants/songs.h"
 #include "global.h"
 
 extern const u8 gCgb3Vol[];
@@ -101,12 +102,28 @@ void m4aSoundMain(void)
     SoundMain();
 }
 
+// The Iris arrangement needs additional sampled voices on top of percussion.
+// Other BGMs keep the standard 10-channel mixer to avoid global overhead.
+static void ConfigureBgmMixerForSong(u16 songNum, const struct MusicPlayer *mplay)
+{
+    u8 channelCount;
+
+    if (mplay->info != &gMPlayInfo_BGM)
+        return;
+
+    channelCount = songNum == MUS_VS_IRIS ? 12 : 10;
+    if (gSoundInfo.maxChans != channelCount)
+        m4aSoundMode(channelCount << SOUND_MODE_MAXCHN_SHIFT);
+}
+
 void m4aSongNumStart(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
     const struct Song *songTable = gSongTable;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
+
+    ConfigureBgmMixerForSong(n, mplay);
 
     MPlayStart(mplay->info, song->header);
 }
@@ -117,6 +134,8 @@ void m4aSongNumStartOrChange(u16 n)
     const struct Song *songTable = gSongTable;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
+
+    ConfigureBgmMixerForSong(n, mplay);
 
     if (mplay->info->songHeader != song->header)
     {
@@ -138,6 +157,8 @@ void m4aSongNumStartOrContinue(u16 n)
     const struct Song *songTable = gSongTable;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
+
+    ConfigureBgmMixerForSong(n, mplay);
 
     if (mplay->info->songHeader != song->header)
         MPlayStart(mplay->info, song->header);
