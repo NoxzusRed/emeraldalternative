@@ -5990,7 +5990,7 @@ u16 GetBattleBGM(void)
     }
     else
     {
-        return MUS_VS_RED;
+        return MUS_VS_WILD;
     }
 }
 
