@@ -4860,6 +4860,16 @@
       "secondary_tileset": "gTileset_BattleFrontier",
       "border_filepath": "data/layouts/BattleFrontier_Lounge10/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_Lounge10/map.bin"
+    },
+    {
+      "id": "LAYOUT_BATTLE_FRONTIER_PWTLOBBY",
+      "name": "BattleFrontier_PWTLobby_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/BattleFrontier_PWTLobby/border.bin",
+      "blockdata_filepath": "data/layouts/BattleFrontier_PWTLobby/map.bin"
     }
   ]
 }

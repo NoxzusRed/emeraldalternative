@@ -61,41 +61,45 @@ BattleFrontier_OutsideNorth_EventScript_Triathlete::
 	end
 
 BattleFrontier_OutsideNorth_Text_Blue:
-	.string "Blue: So, Red, ready to find out who's\n"
-	.string "the strongest this time?\l"
-	.string "I hope you haven't gotten rusty!$"
+	.string "Blue: Hey, Red! Pretty impressive\n"
+	.string "turnout, huh? Champions from all over\l"
+	.string "the world!\p"
+	.string "But I don't care how many titles \n"
+	.string "they've won. They're all going down!\p"
+	.string "You'd better make it to the finals, too.\n"
+	.string "I've still got a score to settle with\l"
+	.string "you!$"
 
 BattleFrontier_OutsideNorth_Text_Red:
 	.string "Red: ... ... ...$"
 
 BattleFrontier_OutsideNorth_Text_BlueReply:
-	.string "Blue: Heh! Still the same as ever.\n"
-	.string "I'll take that as a yes!$"
+	.string "Blue: Hah! Same as always. Just don't go\n"
+	.string "losing before I get to beat you!$"
 
 BattleFrontier_OutsideNorth_Text_Iris:
-	.string "Iris: I can't wait! I want to see\n"
-	.string "how strong everyone has gotten!\p"
-	.string "Right, Lance? Let's show them\n"
-	.string "what our Dragon-type Pokemon\l"
-	.string "can do!$"
+	.string "Iris: I can't wait! I want to see how\n"
+	.string "strong everyone is!\p"
+	.string "Right, Lance? Let's show them what our\n"
+	.string "dragons can do!$"
 
 BattleFrontier_OutsideNorth_Text_Lance:
-	.string "Lance: A title isn't enough to\n"
-	.string "win a battle, Iris.\p"
-	.string "A true Champion never stops\n"
-	.string "learning from others.$"
+	.string "Lance: A title isn't enough to win a\n"
+	.string "battle, Iris.\p"
+	.string "A true Champion never stops learning\n"
+	.string "from others.$"
 
 BattleFrontier_OutsideNorth_Text_IrisReply:
-	.string "Iris: Then let's see what we can\n"
-	.string "learn! This is going to be fun!$"
+	.string "Iris: Then let's see what we can learn!\n"
+	.string "This is going to be fun!$"
 
 BattleFrontier_OutsideNorth_Text_Diantha:
-	.string "A battle is rather like a film.\n"
-	.string "No two performances are alike.\p"
-	.string "Gardevoir and I have shared so\n"
-	.string "many wonderful moments together.\p"
-	.string "I'm looking forward to the next\n"
-	.string "one, here at the tournament.$"
+	.string "A battle is rather like a film. No two\n"
+	.string "performances are alike.\p"
+	.string "Gardevoir and I have shared so many\n"
+	.string "wonderful moments together.\p"
+	.string "I'm looking forward to the next one,\n"
+	.string "here at the tournament.$"
 
 BattleFrontier_OutsideNorth_Text_Gardevoir:
 	.string "Garde!$"
@@ -104,21 +108,20 @@ BattleFrontier_OutsideNorth_Text_Pikachu:
 	.string "Pika-pika!$"
 
 BattleFrontier_OutsideNorth_Text_Alder:
-	.string "Ha ha! Look at all these young\n"
-	.string "Trainers eager to prove\l"
-	.string "themselves.\p"
-	.string "Winning is a wonderful feeling,\n"
-	.string "but it's not everything.\p"
-	.string "Cherish your time with your\n"
-	.string "Pokemon, wherever you may go.$"
+	.string "Ha ha! Look at all these young trainers\n"
+	.string "eager to prove themselves.\p"
+	.string "Winning is a wonderful feeling, but it's\n"
+	.string "not everything.\p"
+	.string "Cherish your time with your Pokémon,\n"
+	.string "wherever you may go.$"
 
 BattleFrontier_OutsideNorth_Text_Triathlete:
-	.string "I've trained for races all over\n"
-	.string "Hoenn, but look at this place!\p"
-	.string "Champions from every region,\n"
-	.string "gathered in one spot!\p"
-	.string "Now that's a finish line worth\n"
-	.string "running toward!$"
+	.string "I've trained for races all over Hoenn,\n"
+	.string "but look at this place!\p"
+	.string "Champions from every region, gathered\n"
+	.string "in one spot!\p"
+	.string "Now that's a finish line worth running\n"
+	.string "toward!$"
 
 BattleFrontier_OutsideNorth_EventScript_Woman5::
 	msgbox BattleFrontier_OutsideNorth_Text_Woman5, MSGBOX_NPC
@@ -161,31 +164,31 @@ BattleFrontier_OutsideNorth_EventScript_Grovyle::
 BattleFrontier_OutsideNorth_Text_Woman5:
 	.string "I came here just to watch the\n"
 	.string "tournament.\p"
-	.string "Seeing Champions from so many\n"
-	.string "regions in one place is amazing!$"
+	.string "Seeing Champions from so many regions\n"
+	.string "in one place is amazing!$"
 
 BattleFrontier_OutsideNorth_Text_Man1:
-	.string "See how the Champions battle?\n"
-	.string "Every move has a purpose.\p"
-	.string "You can learn a lot just by\n"
-	.string "watching a good match.$"
+	.string "See how the Champions battle? Every\n"
+	.string "move has a purpose.\p"
+	.string "You can learn a lot just by watching a\n"
+	.string "good match.$"
 
 BattleFrontier_OutsideNorth_Text_SchoolKid:
-	.string "I'm taking notes on every battle!\n"
-	.string "My teacher will be so impressed!\p"
+	.string "I'm taking notes on every battle! My\n"
+	.string "teacher will be so impressed!\p"
 	.string "Someday, I'll be a Champion too!$"
 
 BattleFrontier_OutsideNorth_Text_AromaLady:
-	.string "The flowers here smell wonderful.\n"
-	.string "Even my Pokemon seem relaxed.\p"
-	.string "A little peace before a big\n"
-	.string "battle can do wonders, you know.$"
+	.string "The flowers here smell wonderful. Even\n"
+	.string "my Pokemon seem relaxed.\p"
+	.string "A little peace before a big battle can\n"
+	.string "do wonders, you know.$"
 
 BattleFrontier_OutsideNorth_Text_Lady:
-	.string "Diantha is so elegant, isn't she?\n"
-	.string "Even when she's battling!\p"
-	.string "I'd love to see her Gardevoir\n"
-	.string "in action at the tournament.$"
+	.string "Diantha is so elegant, isn't she? Even\n"
+	.string "when she's battling!\p"
+	.string "I'd love to see her Gardevoir in action\n"
+	.string "at the tournament.$"
 
 BattleFrontier_OutsideNorth_Text_Pokemaniac:
 	.string "Oh! That was Red's Pikachu!\n"
@@ -194,8 +197,8 @@ BattleFrontier_OutsideNorth_Text_Pokemaniac:
 	.string "I don't know where to look next!$"
 
 BattleFrontier_OutsideNorth_Text_PokefanF:
-	.string "My Grovyle gets so excited when\n"
-	.string "it sees other strong Pokemon.$"
+	.string "My Grovyle gets so excited when it sees\n"
+	.string "other strong Pokemon.$"
 
 BattleFrontier_OutsideNorth_Text_Grovyle:
 	.string "Groo-vyle!$"

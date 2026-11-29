@@ -31,20 +31,21 @@ BattleFrontier_Lounge10_EventScript_CynthiaIntro::
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	applymovement LOCALID_BATTLE_FRONTIER_LOUNGE10_CYNTHIA, BattleFrontier_Lounge10_Movement_CynthiaApproach
 	waitmovement 0
-	msgbox BattleFrontier_Lounge10_CynthiaRecognizePlayer
+	call BattleFrontier_Lounge10_CynthiaRecognizePlayer
 	msgbox BattleFrontier_Lounge10_Text_CynthiaTournament, MSGBOX_DEFAULT
 	closemessage
-	@ Move the player off the exit column before Cynthia walks past.
 	applymovement LOCALID_PLAYER, BattleFrontier_Lounge10_Movement_PlayerMakeWay
 	waitmovement 0
 	applymovement LOCALID_BATTLE_FRONTIER_LOUNGE10_CYNTHIA, Common_Movement_WalkDown
 	waitmovement 0
-	call_if_eq VAR_TEMP_3, 8, BattleFrontier_Lounge10_CynthiaExtraStep
 	removeobject LOCALID_BATTLE_FRONTIER_LOUNGE10_CYNTHIA
 	setflag FLAG_PWT_CYNTHIA_SCENE_DONE
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
+	end
+
+BattleFrontier_Lounge10_EndIntro:
 	end
 
 BattleFrontier_Lounge10_CynthiaRecognizePlayer:

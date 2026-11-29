@@ -627,7 +627,8 @@
     "NavelRock_Bottom",
     "TrainerHill_Elevator",
     "BattleFrontier_OutsideNorth",
-    "BattleFrontier_Lounge10"
+    "BattleFrontier_Lounge10",
+    "BattleFrontier_PWTLobby"
   ],
   "gMapGroup_IndoorRoute104Prototype": [
     "Route104_Prototype",

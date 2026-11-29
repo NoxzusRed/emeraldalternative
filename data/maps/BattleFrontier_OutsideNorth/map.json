@@ -293,7 +293,7 @@
       "x": 12,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_NORTH",
+      "dest_map": "MAP_BATTLE_FRONTIER_PWTLOBBY",
       "dest_warp_id": "0"
     }
   ],
