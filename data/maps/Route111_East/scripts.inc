@@ -39,8 +39,8 @@ Route111_East_EventScript_RescueScene::
 	setvar VAR_0x8006, 8
 	setvar VAR_0x8007, 5
 	special ShakeCamera
-	waitstate
     playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+	waitstate
     waitmoncry
     special SpawnCameraObject
     applymovement LOCALID_CAMERA, Route111_East_Movement_CameraToHiker
@@ -56,8 +56,8 @@ Route111_East_EventScript_RescueScene::
 	setvar VAR_0x8006, 8
 	setvar VAR_0x8007, 5
 	special ShakeCamera
-	waitstate
     playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+	waitstate
     waitmoncry
     applymovement LOCALID_CAMERA, Route111_East_Movement_CameraReturn
     waitmovement LOCALID_CAMERA
