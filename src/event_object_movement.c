@@ -82,12 +82,17 @@ enum {
     MOVE_SPEED_PLAYER_WALK_12,
     MOVE_SPEED_PLAYER_RUN_7,
     MOVE_SPEED_PLAYER_RUN_6,
+    MOVE_SPEED_PLAYER_ACRO_5,
+    MOVE_SPEED_PLAYER_ACRO_4,
 };
 
 // Five ordinary walk tiles take 64 frames instead of 80; five run
 // tiles take 32 instead of 40. Both average exactly 25% faster.
 static EWRAM_DATA u8 sPlayerWalkStepPhase = 0;
 static EWRAM_DATA u8 sPlayerRunStepPhase = 0;
+static EWRAM_DATA u8 sPlayerSurfStepPhase = 0;
+static EWRAM_DATA u8 sPlayerAcroStepPhase = 0;
+static EWRAM_DATA u8 sPlayerAcroSlowStepPhase = 0;
 
 enum {
     JUMP_DISTANCE_IN_PLACE,
@@ -7082,8 +7087,8 @@ bool8 MovementAction_FaceRight_Step0(struct ObjectEvent *objectEvent, struct Spr
     return TRUE;
 }
 
-// Only accelerate free on-foot movement. Scripts, bikes, Surf, Dive,
-// forced tiles and special slow actions retain their original timing.
+// Accelerated walking and running on foot. Other travel modes are
+// handled separately; forced tiles and scripted moves retain their timing.
 static u8 GetAcceleratedFootStepSpeed(struct ObjectEvent *objectEvent, u8 speed)
 {
     u8 action = objectEvent->movementActionId;
@@ -7142,6 +7147,89 @@ static u8 GetAcceleratedFootStepSpeed(struct ObjectEvent *objectEvent, u8 speed)
     return speed;
 }
 
+// Share the current tile duration with a following NPC, regardless of
+// whether its movement callback runs just before or after the player's.
+static u8 GetTravelCadenceSpeed(struct ObjectEvent *objectEvent, u8 *phase, u8 longSpeed, u8 shortSpeed, bool8 originalEightFrames)
+{
+    u8 result;
+    struct Sprite *playerSprite = &gSprites[gPlayerAvatar.spriteId];
+
+    if (!objectEvent->isPlayer && playerSprite->sActionFuncId != 0
+     && (playerSprite->data[4] == longSpeed || playerSprite->data[4] == shortSpeed))
+        return playerSprite->data[4];
+
+    if (originalEightFrames)
+        result = (*phase == 0 || *phase == 3) ? longSpeed : shortSpeed;
+    else
+        result = (*phase == 4) ? shortSpeed : longSpeed;
+
+    if (objectEvent->isPlayer && ++(*phase) >= 5)
+        *phase = 0;
+
+    return result;
+}
+
+static u8 GetPlayerTravelStepSpeed(struct ObjectEvent *objectEvent, u8 speed)
+{
+    u8 action = objectEvent->movementActionId;
+    u8 playerAction = gObjectEvents[gPlayerAvatar.objectEventId].movementActionId;
+
+    if (!objectEvent->isPlayer && objectEvent->localId != OBJ_EVENT_ID_NPC_FOLLOWER)
+        return GetAcceleratedFootStepSpeed(objectEvent, speed);
+
+    if (ArePlayerFieldControlsLocked() || (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE))
+        return speed;
+
+    // Dive is now exactly as fast as the original Surf: 16 px in 8 frames.
+    // Preserve slow sneaking, jumps and forced movement.
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
+    {
+        if (speed == MOVE_SPEED_NORMAL
+         && playerAction >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && playerAction <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT
+         && action >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && action <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT)
+            return MOVE_SPEED_FAST_1;
+        return speed;
+    }
+
+    // Five regular Surf tiles take 32 rather than 40 frames (+25%).
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+    {
+        if (speed == MOVE_SPEED_FAST_1
+         && playerAction >= MOVEMENT_ACTION_WALK_FAST_DOWN && playerAction <= MOVEMENT_ACTION_WALK_FAST_RIGHT
+         && ((action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
+          || (action >= MOVEMENT_ACTION_SURF_STILL_DOWN && action <= MOVEMENT_ACTION_SURF_STILL_RIGHT)))
+            return GetTravelCadenceSpeed(objectEvent, &sPlayerSurfStepPhase,
+                                         MOVE_SPEED_PLAYER_RUN_7, MOVE_SPEED_PLAYER_RUN_6, TRUE);
+        return speed;
+    }
+
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    {
+        // Regular pedaling uses the same base movement as water currents,
+        // but only the Acro Bike is accelerated: 24 instead of 30 frames
+        // per five tiles. Water currents, Mach Bike and jumps are untouched.
+        if (speed == MOVE_SPEED_FAST_2
+         && playerAction >= MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN && playerAction <= MOVEMENT_ACTION_RIDE_WATER_CURRENT_RIGHT
+         && action >= MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN && action <= MOVEMENT_ACTION_RIDE_WATER_CURRENT_RIGHT)
+            return GetTravelCadenceSpeed(objectEvent, &sPlayerAcroStepPhase,
+                                         MOVE_SPEED_PLAYER_ACRO_5, MOVE_SPEED_PLAYER_ACRO_4, FALSE);
+
+        // Acro Bike's slower stair and moving-wheelie steps originally
+        // use eight frames. Keep their relative speed, also increased by 25%.
+        if (speed == MOVE_SPEED_FAST_1
+         && ((playerAction >= MOVEMENT_ACTION_WALK_FAST_DOWN && playerAction <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
+          || (playerAction >= MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_DOWN && playerAction <= MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_RIGHT))
+         && ((action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
+          || (action >= MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_DOWN && action <= MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_RIGHT)))
+            return GetTravelCadenceSpeed(objectEvent, &sPlayerAcroSlowStepPhase,
+                                         MOVE_SPEED_PLAYER_RUN_7, MOVE_SPEED_PLAYER_RUN_6, TRUE);
+
+        return speed;
+    }
+
+    return GetAcceleratedFootStepSpeed(objectEvent, speed);
+}
+
 void InitNpcForMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 speed)
 {
     s16 x;
@@ -7152,7 +7240,7 @@ void InitNpcForMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, 
     SetObjectEventDirection(objectEvent, direction);
     MoveCoords(direction, &x, &y);
     ShiftObjectEventCoords(objectEvent, x, y);
-    SetSpriteDataForNormalStep(sprite, direction, GetAcceleratedFootStepSpeed(objectEvent, speed));
+    SetSpriteDataForNormalStep(sprite, direction, GetPlayerTravelStepSpeed(objectEvent, speed));
     sprite->animPaused = FALSE;
 
     if (sLockedAnimObjectEvents != NULL && FindLockedObjectEventIndex(objectEvent) != OBJECT_EVENTS_COUNT)
@@ -7168,6 +7256,9 @@ static void InitMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *s
 
     memcpy(functions, sDirectionAnimFuncsBySpeed, sizeof sDirectionAnimFuncsBySpeed);
     InitNpcForMovement(objectEvent, sprite, direction, speed);
+    // Match Dive's swimming animation to its new eight-frame step.
+    if (speed == MOVE_SPEED_NORMAL && sprite->data[4] == MOVE_SPEED_FAST_1)
+        speed = MOVE_SPEED_FAST_1;
     SetStepAnimHandleAlternation(objectEvent, sprite, functions[speed](objectEvent->facingDirection));
 }
 
@@ -10774,6 +10865,10 @@ static const SpriteStepFunc sPlayerRun7Funcs[] = {
     Step2, Step2, Step3, Step2, Step2, Step3, Step2,
 };
 
+static const SpriteStepFunc sPlayerAcro5Funcs[] = {
+    Step3, Step3, Step4, Step3, Step3,
+};
+
 static const SpriteStepFunc *const sNpcStepFuncTables[] = {
     [MOVE_SPEED_NORMAL] = sStep1Funcs,
     [MOVE_SPEED_FAST_1] = sStep2Funcs,
@@ -10784,6 +10879,8 @@ static const SpriteStepFunc *const sNpcStepFuncTables[] = {
     [MOVE_SPEED_PLAYER_WALK_12] = sPlayerWalk12Funcs,
     [MOVE_SPEED_PLAYER_RUN_7] = sPlayerRun7Funcs,
     [MOVE_SPEED_PLAYER_RUN_6] = sStep3Funcs,
+    [MOVE_SPEED_PLAYER_ACRO_5] = sPlayerAcro5Funcs,
+    [MOVE_SPEED_PLAYER_ACRO_4] = sStep4Funcs,
 };
 
 static const s16 sStepTimes[] = {
@@ -10796,6 +10893,8 @@ static const s16 sStepTimes[] = {
     [MOVE_SPEED_PLAYER_WALK_12] = ARRAY_COUNT(sPlayerWalk12Funcs),
     [MOVE_SPEED_PLAYER_RUN_7] = ARRAY_COUNT(sPlayerRun7Funcs),
     [MOVE_SPEED_PLAYER_RUN_6] = ARRAY_COUNT(sStep3Funcs),
+    [MOVE_SPEED_PLAYER_ACRO_5] = ARRAY_COUNT(sPlayerAcro5Funcs),
+    [MOVE_SPEED_PLAYER_ACRO_4] = ARRAY_COUNT(sStep4Funcs),
 };
 
 static bool8 NpcTakeStep(struct Sprite *sprite)
