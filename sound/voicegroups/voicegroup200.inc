@@ -9,7 +9,7 @@ voice_keysplit_all voicegroup198
 	voice_square_2 60, 0, 3, 0, 2, 4, 1
 	voice_square_1 60, 0, 0, 3, 0, 2, 4, 1
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 246, 0, 235  @ Iris prominent plucked orchestral harp; former Special Glockenspiel
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 248, 0, 244  @ Iris warm resonant harp, slower decay and longer release
 	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_atarigane, 255, 0, 255, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 246, 0, 235  @ Iris old Bright Vibraphone patch: warm acoustic harp
