@@ -33,6 +33,9 @@ enum PwtTeamVariant
 #define PWT_MAX_PARTY_SIZE 4
 #define PWT_BATTLES_PER_TOURNAMENT 3
 
+// Temporary test mode: permit all species and duplicate held items/species.
+#define PWT_TEST_NO_RESTRICTIONS TRUE
+
 struct PwtTrainerParty
 {
     const struct TrainerMon *mons;
@@ -62,6 +65,7 @@ u8 PwtGetTrainerPic(void);
 const u8 *PwtGetTrainerName(void);
 u16 PwtGetBattleSong(void);
 bool8 PwtIsDoubles(void);
+bool8 PwtIsUnrestrictedSelection(void);
 void PwtCopyTrainerSpeech(u8 whichText);
 void PwtRestorePartyAfterBattle(void);
 

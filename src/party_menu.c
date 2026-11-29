@@ -45,6 +45,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "pwt.h"
 #include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -7147,6 +7148,10 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
 {
     u32 species;
 
+    if (PwtIsUnrestrictedSelection())
+        return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+            && !GetMonData(mon, MON_DATA_IS_EGG);
+
     if (GetMonData(mon, MON_DATA_IS_EGG)
         || GetMonData(mon, MON_DATA_LEVEL) > GetBattleEntryLevelCap()
         || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY)
@@ -7188,6 +7193,9 @@ static u8 CheckBattleEntriesAndGetMessage(void)
         ConvertIntToDecimalStringN(gStringVar1, minBattlers, STR_CONV_MODE_LEFT_ALIGN, 1);
         return PARTY_MSG_X_MONS_ARE_NEEDED;
     }
+
+    if (PwtIsUnrestrictedSelection())
+        return 0xFF;
 
     facility = VarGet(VAR_FRONTIER_FACILITY);
     if (facility == FACILITY_UNION_ROOM || facility == FACILITY_MULTI_OR_EREADER)

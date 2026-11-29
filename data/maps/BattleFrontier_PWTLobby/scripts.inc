@@ -145,10 +145,8 @@ BattleFrontier_PWTLobby_Text_Enter:
 	.string "Good luck, Trainer!$"
 
 BattleFrontier_PWTLobby_Text_NotEligible:
-	.string "You need four eligible Pokemon.\p"
-	.string "They cannot share a species or\n"
-	.string "held item. Eggs and banned Pokemon\l"
-	.string "cannot enter.$"
+	.string "You need four Pokemon to enter.\n"
+	.string "Eggs cannot take part.$"
 
 BattleFrontier_PWTLobby_Text_Won:
 	.string "Congratulations!\p"
@@ -202,5 +200,6 @@ BattleFrontier_PWTLobby_Text_Rules:
 	.string "A loss or forfeit ends the run.\n"
 	.string "Singles wins award 8 BP.\p"
 	.string "Doubles wins award 12 BP.\p"
-	.string "No duplicate species or items.\n"
-	.string "Standard Frontier bans apply.$"
+	.string "All species and held items\n"
+	.string "are allowed for testing.\p"
+	.string "Eggs cannot enter.$"

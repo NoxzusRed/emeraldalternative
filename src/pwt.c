@@ -175,6 +175,11 @@ struct PwtRun
 
 static EWRAM_DATA struct PwtRun sPwt = {0};
 
+bool8 PwtIsUnrestrictedSelection(void)
+{
+    return PWT_TEST_NO_RESTRICTIONS && sPwt.selecting;
+}
+
 static const struct PwtChampion *GetCurrentChampion(void)
 {
     u8 round = sPwt.round;
@@ -229,7 +234,7 @@ static bool8 IsPwtEligible(struct Pokemon *mon)
     u16 species = GetMonData(mon, MON_DATA_SPECIES);
     return species != SPECIES_NONE
         && !GetMonData(mon, MON_DATA_IS_EGG)
-        && !gSpeciesInfo[species].isFrontierBanned;
+        && (PWT_TEST_NO_RESTRICTIONS || !gSpeciesInfo[species].isFrontierBanned);
 }
 
 static bool8 IsPwtSelectionValid(const u8 *order)
@@ -249,8 +254,10 @@ static bool8 IsPwtSelectionValid(const u8 *order)
         for (j = 0; j < i; j++)
         {
             struct Pokemon *other = &gPlayerParty[order[j] - 1];
-            if (order[i] == order[j] || species == GetMonData(other, MON_DATA_SPECIES)
-             || (item != ITEM_NONE && item == GetMonData(other, MON_DATA_HELD_ITEM)))
+            if (order[i] == order[j]
+             || (!PWT_TEST_NO_RESTRICTIONS
+              && (species == GetMonData(other, MON_DATA_SPECIES)
+               || (item != ITEM_NONE && item == GetMonData(other, MON_DATA_HELD_ITEM)))))
                 return FALSE;
         }
     }
