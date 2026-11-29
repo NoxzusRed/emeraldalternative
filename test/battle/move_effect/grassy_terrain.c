@@ -4,8 +4,8 @@
 SINGLE_BATTLE_TEST("Grassy Terrain recovers 1/16th HP at end of turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(100); HP(1); };
+        PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(1); Speed(2); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(100); HP(1); Speed(1); };
     } WHEN {
         TURN { MOVE(player, MOVE_GRASSY_TERRAIN); }
         TURN {}
@@ -15,17 +15,20 @@ SINGLE_BATTLE_TEST("Grassy Terrain recovers 1/16th HP at end of turn")
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASSY_TERRAIN, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("Wobbuffet is healed by the grassy terrain!");
+        NOT MESSAGE("Wobbuffet is healed by the grassy terrain!");
         HP_BAR(player, damage: -maxHPPlayer / 16);
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        NOT MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
         HP_BAR(opponent, damage: -maxHPOpponent / 16);
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("Wobbuffet is healed by the grassy terrain!");
+        NOT MESSAGE("Wobbuffet is healed by the grassy terrain!");
         HP_BAR(player, damage: -maxHPPlayer / 16);
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        NOT MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
         HP_BAR(opponent, damage: -maxHPOpponent / 16);
+    } THEN {
+        EXPECT_EQ(player->hp, 1 + 2 * (100 / 16));
+        EXPECT_EQ(opponent->hp, 1 + 2 * (100 / 16));
     }
 }
 
@@ -96,11 +99,10 @@ SINGLE_BATTLE_TEST("Grassy Terrain heals the pokemon on the field for the durati
         MESSAGE("The opposing Wobbuffet used Celebrate!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASSY_TERRAIN, player);
         MESSAGE("Grass grew to cover the battlefield!");
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        for (u32 turn = 0; turn < 5; turn++) {
+            NOT MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+            HP_BAR(opponent);
+        }
         MESSAGE("The grass disappeared from the battlefield.");
     }
 }

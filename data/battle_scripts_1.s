@@ -8168,11 +8168,15 @@ BattleScript_MoveUsedPsychicTerrainPrevents::
 	goto BattleScript_MoveEnd
 
 BattleScript_GrassyTerrainHeals::
-    printstring STRINGID_GRASSYTERRAINHEALS
     orword gHitMarker, HITMARKER_IGNORE_BIDE | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
-    healthbarupdate BS_ATTACKER
+    absorbhealthbarupdate BS_ATTACKER
+    goto BattleScript_GrassyTerrainHealData
+
+BattleScript_GrassyTerrainHealsBatched::
+    orword gHitMarker, HITMARKER_IGNORE_BIDE | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+BattleScript_GrassyTerrainHealData:
     datahpupdate BS_ATTACKER
-    waitmessage B_WAIT_TIME_SHORTEST
+    waitstate
     bicword gHitMarker, HITMARKER_IGNORE_BIDE | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
     end2
 

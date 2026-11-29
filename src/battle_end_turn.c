@@ -131,10 +131,16 @@ static u32 GetBattlerSideForMessage(u32 side)
     return battler;
 }
 
+// Visual-only Grassy Terrain healing group, reset each turn.
+EWRAM_DATA static u32 sGrassyTerrainHealBatchMask;
+EWRAM_DATA static bool8 sGrassyTerrainHealBatchPrepared;
+
 static bool32 HandleEndTurnOrder(u32 battler)
 {
     bool32 effect = FALSE;
 
+    sGrassyTerrainHealBatchMask = 0;
+    sGrassyTerrainHealBatchPrepared = FALSE;
     gBattleTurnCounter++;
     gBattleStruct->endTurnEventsCounter++;
 
@@ -587,6 +593,61 @@ static bool32 HandleEndTurnWish(u32 battler)
     return effect;
 }
 
+static bool32 CanGrassyTerrainHeal(u32 battler)
+{
+    return (gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
+        && IsBattlerAlive(battler)
+        && !IsBattlerAtMaxHp(battler)
+        && IsBattlerGrounded(battler);
+}
+
+// Only group visual HP bars if no other first-block effect can intervene.
+// Keep each battler's real HP update and the original turn order intact.
+static void PrepareSimultaneousGrassyTerrainHealing(void)
+{
+    u32 i, mask = 0, count = 0;
+
+    if (sGrassyTerrainHealBatchPrepared)
+        return;
+    sGrassyTerrainHealBatchPrepared = TRUE;
+
+    if (gTestRunnerEnabled || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
+        return;
+
+    for (i = gBattleStruct->turnEffectsBattlerId; i < gBattlersCount; i++)
+    {
+        u32 battler = gBattlerByTurnOrder[i];
+        u32 ability = GetBattlerAbility(battler);
+        u32 holdEffect = GetBattlerHoldEffect(battler, TRUE);
+
+        if ((gSideStatuses[GetBattlerSide(battler)] & (SIDE_STATUS_DAMAGE_NON_TYPES | SIDE_STATUS_SEA_OF_FIRE))
+         || (gBattleMons[battler].status2 & STATUS2_LOCK_CONFUSE)
+         || ability == ABILITY_HEALER || ability == ABILITY_HYDRATION || ability == ABILITY_SHED_SKIN
+         || holdEffect == HOLD_EFFECT_LEFTOVERS || holdEffect == HOLD_EFFECT_BLACK_SLUDGE)
+            return;
+
+        if (CanGrassyTerrainHeal(battler) && GetNonDynamaxMaxHP(battler) / 16 != 0)
+        {
+            mask |= 1u << battler;
+            count++;
+        }
+    }
+
+    if (count < 2)
+        return;
+
+    // Each battler has its own controller, so all these bars can rise together.
+    for (i = 0; i < gBattlersCount; i++)
+    {
+        if (mask & (1u << i))
+        {
+            BtlController_EmitHealthBarUpdate(i, B_COMM_TO_CONTROLLER, -(GetNonDynamaxMaxHP(i) / 16));
+            MarkBattlerForControllerExec(i);
+        }
+    }
+    sGrassyTerrainHealBatchMask = mask;
+}
+
 static bool32 HandleEndTurnFirstEventBlock(u32 battler)
 {
     bool32 effect = FALSE;
@@ -648,11 +709,20 @@ static bool32 HandleEndTurnFirstEventBlock(u32 battler)
         gBattleStruct->eventBlockCounter++;
         break;
     case FIRST_EVENT_BLOCK_GRASSY_TERRAIN_HEAL:
-        if (gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN && IsBattlerAlive(battler) && !IsBattlerAtMaxHp(battler) && IsBattlerGrounded(battler))
+        if (CanGrassyTerrainHeal(battler))
         {
+            PrepareSimultaneousGrassyTerrainHealing();
             gBattlerAttacker = battler;
             gBattleStruct->moveDamage[battler] = -(GetNonDynamaxMaxHP(battler) / 16);
-            BattleScriptExecute(BattleScript_GrassyTerrainHeals);
+            if (sGrassyTerrainHealBatchMask & (1u << battler))
+            {
+                sGrassyTerrainHealBatchMask &= ~(1u << battler);
+                BattleScriptExecute(BattleScript_GrassyTerrainHealsBatched);
+            }
+            else
+            {
+                BattleScriptExecute(BattleScript_GrassyTerrainHeals);
+            }
             effect = TRUE;
         }
         gBattleStruct->eventBlockCounter++;

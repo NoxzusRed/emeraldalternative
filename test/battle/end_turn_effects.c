@@ -14,15 +14,18 @@ DOUBLE_BATTLE_TEST("End Turn Effects: First Event Block is executed correctly")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_GRASSY_TERRAIN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        NOT MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
         HP_BAR(opponentRight, captureDamage: &healed);
         HP_BAR(opponentRight, captureDamage: &damage);
         MESSAGE("The opposing Wobbuffet was hurt by the Black Sludge!");
-        MESSAGE("The opposing Wynaut is healed by the grassy terrain!");
-        MESSAGE("The opposing Wynaut restored a little HP using its Leftovers!");
-        MESSAGE("Ekans is healed by the grassy terrain!");
+        NOT MESSAGE("The opposing Wynaut is healed by the grassy terrain!");
+        HP_BAR(opponentLeft);
+        HP_BAR(opponentLeft); // Leftovers
+        NOT MESSAGE("Ekans is healed by the grassy terrain!");
+        HP_BAR(playerRight);
         MESSAGE("Ekans's Shed Skin cured its burn problem!");
-        MESSAGE("Wynaut is healed by the grassy terrain!");
+        NOT MESSAGE("Wynaut is healed by the grassy terrain!");
+        HP_BAR(playerLeft);
     } THEN {
         EXPECT_GT(0, healed);
         EXPECT_GT(damage, 0);
