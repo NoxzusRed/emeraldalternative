@@ -7173,8 +7173,17 @@ static void InitMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *s
 
 static void StartRunningAnim(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction)
 {
+    u8 animNum;
+
     InitNpcForMovement(objectEvent, sprite, direction, MOVE_SPEED_FAST_1);
-    SetStepAnimHandleAlternation(objectEvent, sprite, GetRunningDirectionAnimNum(objectEvent->facingDirection));
+    animNum = GetRunningDirectionAnimNum(objectEvent->facingDirection);
+    // The original 5+3 frame poses no longer fit a 6/7-frame tile.
+    // Use 4+2 frame poses for the playable character, preserving NPC timing.
+    if (objectEvent->isPlayer && sprite->anims == sAnimTable_BrendanMayNormal
+     && (sprite->data[4] == MOVE_SPEED_PLAYER_RUN_6 || sprite->data[4] == MOVE_SPEED_PLAYER_RUN_7))
+        animNum += ANIM_RUN_ACCEL_SOUTH - ANIM_RUN_SOUTH;
+
+    SetStepAnimHandleAlternation(objectEvent, sprite, animNum);
 }
 
 static bool8 UpdateMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *sprite)

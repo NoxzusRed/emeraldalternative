@@ -678,6 +678,44 @@ static const union AnimCmd sAnim_RunEast[] =
     ANIMCMD_JUMP(0),
 };
 
+// Running at 6 or 7 frames per tile needs a shorter pose cycle.
+// Keep the original frame indices and flips to preserve both sprite styles.
+static const union AnimCmd sAnim_RunAccelSouth[] =
+{
+    ANIMCMD_FRAME(12, 4),
+    ANIMCMD_FRAME(9, 2),
+    ANIMCMD_FRAME(13, 4),
+    ANIMCMD_FRAME(9, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_RunAccelNorth[] =
+{
+    ANIMCMD_FRAME(14, 4),
+    ANIMCMD_FRAME(10, 2),
+    ANIMCMD_FRAME(15, 4),
+    ANIMCMD_FRAME(10, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_RunAccelWest[] =
+{
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(11, 2),
+    ANIMCMD_FRAME(17, 4),
+    ANIMCMD_FRAME(11, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_RunAccelEast[] =
+{
+    ANIMCMD_FRAME(16, 4, .hFlip = TRUE),
+    ANIMCMD_FRAME(11, 2, .hFlip = TRUE),
+    ANIMCMD_FRAME(17, 4, .hFlip = TRUE),
+    ANIMCMD_FRAME(11, 2, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
 static const union AnimCmd sAnim_FieldMove[] =
 {
     ANIMCMD_FRAME(0, 4),
@@ -1356,6 +1394,10 @@ static const union AnimCmd *const sAnimTable_BrendanMayNormal[] = {
     [ANIM_RUN_NORTH] = sAnim_RunNorth,
     [ANIM_RUN_WEST] = sAnim_RunWest,
     [ANIM_RUN_EAST] = sAnim_RunEast,
+    [ANIM_RUN_ACCEL_SOUTH] = sAnim_RunAccelSouth,
+    [ANIM_RUN_ACCEL_NORTH] = sAnim_RunAccelNorth,
+    [ANIM_RUN_ACCEL_WEST] = sAnim_RunAccelWest,
+    [ANIM_RUN_ACCEL_EAST] = sAnim_RunAccelEast,
 };
 
 static const union AnimCmd *const sAnimTable_AcroBike[] = {
