@@ -81,7 +81,7 @@ voice_keysplit_all voicegroup198
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_enhanced_delay_shaku, 255, 191, 97, 165
 	voice_square_2_alt 60, 0, 2, 0, 0, 15, 0
-	voice_square_2_alt 60, 0, 2, 0, 0, 15, 0
+	voice_keysplit voicegroup009, KeySplitTable5  @ Iris melody: warm expressive French horn replacing synthetic square wave
 	voice_square_2_alt 60, 0, 2, 0, 0, 15, 0
 	voice_square_2_alt 60, 0, 2, 0, 0, 15, 0
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_5, 10, 7, 15, 0
