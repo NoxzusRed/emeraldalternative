@@ -139,5 +139,5 @@ Route111_East_Text_HikerNeedsHelp:
 Route111_East_Text_HikerThanks:
     .string "Thank you for saving me!\n"
     .string "I thought I was done for!\p"
-    .string "Come see me in LAVARIDGE TOWN.\n"
+    .string "Come see me on ROUTE 112.\n"
     .string "I'd like to reward you!$"

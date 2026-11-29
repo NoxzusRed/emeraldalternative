@@ -1275,8 +1275,8 @@
 #define FLAG_ITEM_ROUTE_104_POTION_2                                0x4C6 //
 #define FLAG_HIDE_ROUTE111_EAST_KROOKODILE                         0x4C7
 #define FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER                       0x4C8
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
+#define FLAG_HIDE_ROUTE112_RESCUED_HIKER                           0x4C9
+#define FLAG_ROUTE112_SHORTCUT_OPEN                                0x4CA
 #define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
 #define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
 #define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag

@@ -1,8 +1,10 @@
 Route112_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route112_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route112_OnLoad
 	.byte 0
 
 Route112_OnTransition:
+	call Route112_EventScript_UpdateRescuedHiker
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 0
 	end
@@ -140,3 +142,88 @@ Route112_Text_RouteSignLavaridge:
 	.string "ROUTE 112\n"
 	.string "{LEFT_ARROW} LAVARIDGE TOWN$"
 
+@ The rescued Hiker appears only after the Route 111 East rescue.
+Route112_OnLoad:
+    call Route112_EventScript_UpdateRescuedHiker
+    call_if_set FLAG_ROUTE112_SHORTCUT_OPEN, Route112_EventScript_ApplyShortcutTiles
+    end
+
+Route112_EventScript_UpdateRescuedHiker::
+    goto_if_ge VAR_ROUTE111_EAST_RESCUE_STATE, 2, Route112_EventScript_ShowRescuedHiker
+    setflag FLAG_HIDE_ROUTE112_RESCUED_HIKER
+    return
+
+Route112_EventScript_ShowRescuedHiker::
+    clearflag FLAG_HIDE_ROUTE112_RESCUED_HIKER
+    return
+
+Route112_EventScript_RescuedHiker::
+    lock
+    faceplayer
+    goto_if_set FLAG_ROUTE112_SHORTCUT_OPEN, Route112_EventScript_RescuedHikerAfter
+    msgbox Route112_Text_RescuedHikerThanks, MSGBOX_DEFAULT
+    closemessage
+    fadescreenswapbuffers FADE_TO_BLACK
+    setflag FLAG_ROUTE112_SHORTCUT_OPEN
+    call Route112_EventScript_ApplyShortcutTiles
+    special DrawWholeMapView
+    fadescreenswapbuffers FADE_FROM_BLACK
+    release
+    end
+
+Route112_EventScript_RescuedHikerAfter::
+    msgbox Route112_Text_RescuedHikerAfter, MSGBOX_DEFAULT
+    release
+    end
+
+@ Permanent terrain changes, reapplied on each map load.
+Route112_EventScript_ApplyShortcutTiles::
+    setmetatile 17, 46, 0x2FA, TRUE
+    setmetatile 13, 47, 0x2FA, TRUE
+    setmetatile 15, 47, 0x2FA, TRUE
+    setmetatile 17, 47, 0x001, FALSE
+    setmetatile 13, 48, 0x001, FALSE
+    setmetatile 15, 48, 0x001, FALSE
+    setmetatile 17, 48, 0x001, FALSE
+    setmetatile 10, 49, 0x2FA, TRUE
+    setmetatile 13, 49, 0x118, FALSE
+    setmetatile 14, 49, 0x11A, FALSE
+    setmetatile 15, 49, 0x001, FALSE
+    setmetatile 16, 49, 0x118, FALSE
+    setmetatile 17, 49, 0x11A, FALSE
+    setmetatile 10, 50, 0x001, FALSE
+    setmetatile 11, 50, 0x118, FALSE
+    setmetatile 12, 50, 0x119, FALSE
+    setmetatile 13, 50, 0x121, FALSE
+    setmetatile 14, 50, 0x12A, FALSE
+    setmetatile 15, 50, 0x001, FALSE
+    setmetatile 16, 50, 0x128, FALSE
+    setmetatile 17, 50, 0x121, FALSE
+    setmetatile 18, 50, 0x11A, FALSE
+    setmetatile 8, 51, 0x118, FALSE
+    setmetatile 9, 51, 0x11A, FALSE
+    setmetatile 10, 51, 0x001, FALSE
+    setmetatile 11, 51, 0x128, FALSE
+    setmetatile 12, 51, 0x129, FALSE
+    setmetatile 13, 51, 0x12A, FALSE
+    setmetatile 15, 51, 0x001, FALSE
+    setmetatile 17, 51, 0x128, FALSE
+    setmetatile 18, 51, 0x12A, FALSE
+    setmetatile 8, 52, 0x128, FALSE
+    setmetatile 9, 52, 0x12A, FALSE
+    setmetatile 10, 52, 0x00E, FALSE
+    setmetatile 13, 52, 0x00E, FALSE
+    setmetatile 15, 52, 0x00E, FALSE
+    setmetatile 17, 52, 0x001, FALSE
+    setmetatile 17, 53, 0x00E, FALSE
+    return
+
+Route112_Text_RescuedHikerThanks:
+    .string "Hey! It's you! Thanks again for\n"
+    .string "saving me in the desert!\p"
+    .string "Let me open a shortcut to\n"
+    .string "LAVARIDGE TOWN for you!$"
+
+Route112_Text_RescuedHikerAfter:
+    .string "The shortcut is ready!\n"
+    .string "Thanks again for your help!$"
