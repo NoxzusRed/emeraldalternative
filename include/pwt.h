@@ -56,4 +56,13 @@ void ChoosePwtOpponents(struct PwtOpponent opponents[PWT_BATTLES_PER_TOURNAMENT]
 // Return the 4-Pokemon party for the selected Champion/variant.
 const struct PwtTrainerParty *GetPwtOpponentParty(const struct PwtOpponent *opponent);
 
+// PWT battle integration. The sentinel never belongs to the ordinary trainer table.
+#define TRAINER_PWT_OPPONENT 1021
+u8 PwtGetTrainerPic(void);
+const u8 *PwtGetTrainerName(void);
+u16 PwtGetBattleSong(void);
+bool8 PwtIsDoubles(void);
+void PwtCopyTrainerSpeech(u8 whichText);
+void PwtRestorePartyAfterBattle(void);
+
 #endif // GUARD_PWT_H

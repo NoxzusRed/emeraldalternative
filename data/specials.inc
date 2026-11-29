@@ -568,3 +568,20 @@ gSpecials::
 	def_special HyperTraining_CanTrainStat
 	def_special HyperTraining_ApplyCap
 	def_special InitDefaultWallClock
+
+def_special PwtBeginRegistration
+	def_special PwtCancelRegistration
+	def_special PwtConfirmParty
+	def_special PwtActivate
+	def_special PwtGetRound
+	def_special PwtGetMode
+	def_special PwtSetRoundGfx
+	def_special PwtBufferRound
+	def_special PwtBufferIntro
+	def_special PwtPrepareBattle
+	def_special PwtAbort
+	def_special PwtAdvanceRound
+	def_special PwtCollectResult
+	def_special PwtBufferWins
+	def_special PwtBufferLastOpponents
+	def_special PwtBufferLastWins

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_tower.h"
+#include "pwt.h"
 #include "apprentice.h"
 #include "event_data.h"
 #include "battle_setup.h"
@@ -1317,6 +1318,8 @@ void PutNewBattleTowerRecord(struct EmeraldBattleTowerRecord *newRecordEm)
 
 u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_PWT)
+        return PwtGetTrainerPic();
     SetFacilityPtrsGetLevel();
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -1353,6 +1356,8 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 
 u8 GetFrontierOpponentClass(u16 trainerId)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_PWT)
+        return TRAINER_CLASS_CHAMPION;
     u8 trainerClass = 0;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
     SetFacilityPtrsGetLevel();
@@ -1440,6 +1445,11 @@ static u8 GetFrontierTrainerFacilityClass(u16 trainerId)
 
 void GetFrontierTrainerName(u8 *dst, u16 trainerId)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_PWT)
+    {
+        StringCopy(dst, PwtGetTrainerName());
+        return;
+    }
     s32 i = 0;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
     SetFacilityPtrsGetLevel();
@@ -1910,6 +1920,9 @@ static void HandleSpecialTrainerBattleEnd(void)
     RecordedBattle_SaveBattleOutcome();
     switch (gBattleScripting.specialTrainerBattleType)
     {
+    case SPECIAL_BATTLE_PWT:
+        PwtRestorePartyAfterBattle();
+        break;
     case SPECIAL_BATTLE_TOWER:
     case SPECIAL_BATTLE_DOME:
     case SPECIAL_BATTLE_PALACE:
@@ -1968,6 +1981,16 @@ void DoSpecialTrainerBattle(void)
     gBattleScripting.specialTrainerBattleType = gSpecialVar_0x8004;
     switch (gSpecialVar_0x8004)
     {
+    case SPECIAL_BATTLE_PWT:
+        gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_PWT;
+        if (PwtIsDoubles())
+            gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+        TRAINER_BATTLE_PARAM.opponentA = TRAINER_PWT_OPPONENT;
+        TRAINER_BATTLE_PARAM.opponentB = 0;
+        CreateTask(Task_StartBattleAfterTransition, 1);
+        PlayMapChosenOrBattleBGM(PwtGetBattleSong());
+        BattleTransition_StartOnField(GetSpecialBattleTransition(B_TRANSITION_GROUP_B_DOME));
+        break;
     case SPECIAL_BATTLE_TOWER:
         gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_BATTLE_TOWER;
         switch (VarGet(VAR_FRONTIER_BATTLE_MODE))

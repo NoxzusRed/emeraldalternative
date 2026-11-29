@@ -99,8 +99,16 @@ void RecordedBattle_SetTrainerInfo(void)
     if (sRecordMode == B_RECORD_MODE_RECORDING)
     {
         gRecordedBattleRngSeed = gRngValue;
-        sFrontierFacility = VarGet(VAR_FRONTIER_FACILITY);
-        sFrontierBrainSymbol = GetFronterBrainSymbol();
+        if (gBattleTypeFlags & BATTLE_TYPE_PWT)
+        {
+            sFrontierFacility = FRONTIER_FACILITY_DOME;
+            sFrontierBrainSymbol = 0;
+        }
+        else
+        {
+            sFrontierFacility = VarGet(VAR_FRONTIER_FACILITY);
+            sFrontierBrainSymbol = GetFronterBrainSymbol();
+        }
     }
     else if (sRecordMode == B_RECORD_MODE_PLAYBACK)
     {

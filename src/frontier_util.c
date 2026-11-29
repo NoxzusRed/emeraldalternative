@@ -1,5 +1,6 @@
 #include "global.h"
 #include "frontier_util.h"
+#include "pwt.h"
 #include "event_data.h"
 #include "battle_setup.h"
 #include "overworld.h"
@@ -1695,6 +1696,11 @@ u8 GetFrontierBrainStatus(void)
 
 void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_PWT)
+    {
+        PwtCopyTrainerSpeech(whichText);
+        return;
+    }
     switch (whichText)
     {
     case FRONTIER_BEFORE_TEXT:
