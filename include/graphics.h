@@ -280,6 +280,11 @@ extern const u16 gBattleEnvironmentPalette_StadiumPhoebe[];
 extern const u16 gBattleEnvironmentPalette_StadiumGlacia[];
 extern const u16 gBattleEnvironmentPalette_StadiumDrake[];
 extern const u16 gBattleEnvironmentPalette_StadiumWallace[];
+extern const u32 gBattleEnvironmentTiles_PWT[];
+extern const u32 gBattleEnvironmentTilemap_PWT[];
+extern const u16 gBattleEnvironmentPalette_PWT[];
+extern const u32 gBattleEnvironmentAnimTiles_PWT[];
+extern const u32 gBattleEnvironmentAnimTilemap_PWT[];
 
 // Pokédex
 extern const u32 gPokedexInterface_Gfx[];

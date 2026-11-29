@@ -86,3 +86,10 @@ const u32 gBattleEnvironmentAnimTilemap_Building[] = INCBIN_U32("graphics/battle
 
 const u32 gBattleEnvironmentAnimTiles_Rayquaza[] = INCBIN_U32("graphics/battle_environment/sky/anim_tiles.4bpp.lz");
 const u32 gBattleEnvironmentAnimTilemap_Rayquaza[] = INCBIN_U32("graphics/battle_environment/sky/anim_map.bin.lz");
+
+// Independent copy of the Champion battle background and intro.
+const u32 gBattleEnvironmentTiles_PWT[] = INCBIN_U32("graphics/battle_environment/pwt/tiles.4bpp.lz");
+const u32 gBattleEnvironmentTilemap_PWT[] = INCBIN_U32("graphics/battle_environment/pwt/map.bin.lz");
+const u16 gBattleEnvironmentPalette_PWT[] = INCBIN_U16("graphics/battle_environment/pwt/palette.gbapal");
+const u32 gBattleEnvironmentAnimTiles_PWT[] = INCBIN_U32("graphics/battle_environment/pwt/anim_tiles.4bpp.lz");
+const u32 gBattleEnvironmentAnimTilemap_PWT[] = INCBIN_U32("graphics/battle_environment/pwt/anim_map.bin.lz");
