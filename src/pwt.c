@@ -148,7 +148,7 @@ struct PwtChampion
 
 static const struct PwtChampion sPwtChampions[PWT_TRAINERS_COUNT] =
 {
-    [PWT_TRAINER_BLUE] = { OBJ_EVENT_GFX_BLUE, MUS_VS_CHAMPION, TRAINER_PIC_BLUE, _("BLUE"), _("Don't blink! I'm going to win!"), _("Ha! Never stood a chance!"), _("Hmph! I'll get you next time!") },
+    [PWT_TRAINER_BLUE] = { OBJ_EVENT_GFX_BLUE, MUS_RG_VS_CHAMPION, TRAINER_PIC_BLUE, _("BLUE"), _("Don't blink! I'm going to win!"), _("Ha! Never stood a chance!"), _("Hmph! I'll get you next time!") },
     [PWT_TRAINER_RED] = { OBJ_EVENT_GFX_RED, MUS_VS_RED, TRAINER_PIC_RED, _("RED"), _("... ... ..."), _("... ... ..."), _("... ... ...") },
     [PWT_TRAINER_LANCE] = { OBJ_EVENT_GFX_LANCE, MUS_VS_RED, TRAINER_PIC_LANCE, _("LANCE"), _("Show me the strength of your team!"), _("Our training has paid off."), _("An excellent battle!") },
     [PWT_TRAINER_STEVEN] = { OBJ_EVENT_GFX_STEVEN, MUS_VS_CHAMPION, TRAINER_PIC_STEVEN, _("STEVEN"), _("Let's see how you've grown!"), _("A fine battle, wouldn't you say?"), _("What a brilliant performance!") },
