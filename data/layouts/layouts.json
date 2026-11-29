@@ -4867,7 +4867,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BattleDome",
+      "secondary_tileset": "gTileset_PWT",
       "border_filepath": "data/layouts/BattleFrontier_PWTLobby/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_PWTLobby/map.bin"
     },
@@ -4877,7 +4877,7 @@
       "width": 20,
       "height": 10,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BattleDome",
+      "secondary_tileset": "gTileset_PWT",
       "border_filepath": "data/layouts/BattleFrontier_PWTBattleRoom/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_PWTBattleRoom/map.bin"
     }

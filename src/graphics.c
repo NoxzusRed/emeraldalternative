@@ -1330,6 +1330,11 @@ const u16 gTilesetAnims_BattleDomePals0_1[] = INCBIN_U16("graphics/battle_fronti
 const u16 gTilesetAnims_BattleDomePals0_2[] = INCBIN_U16("graphics/battle_frontier/dome_anim3.gbapal");
 const u16 gTilesetAnims_BattleDomePals0_3[] = INCBIN_U16("graphics/battle_frontier/dome_anim4.gbapal");
 
+const u16 gTilesetAnims_PWTPals0_0[] = INCBIN_U16("graphics/battle_frontier/pwt_anim1.gbapal");
+const u16 gTilesetAnims_PWTPals0_1[] = INCBIN_U16("graphics/battle_frontier/pwt_anim2.gbapal");
+const u16 gTilesetAnims_PWTPals0_2[] = INCBIN_U16("graphics/battle_frontier/pwt_anim3.gbapal");
+const u16 gTilesetAnims_PWTPals0_3[] = INCBIN_U16("graphics/battle_frontier/pwt_anim4.gbapal");
+
 static const u16 sUnused0[] = {0x13F, 0x119, 0x113, 0x10E};
 
 const u16 gBattlePyramidFloor_Pal[] = INCBIN_U16("graphics/battle_frontier/pyramid_floor.gbapal");

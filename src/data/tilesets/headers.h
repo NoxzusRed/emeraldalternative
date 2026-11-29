@@ -699,6 +699,17 @@ const struct Tileset gTileset_BattleDome =
     .callback = InitTilesetAnim_BattleDome,
 };
 
+const struct Tileset gTileset_PWT =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PWT,
+    .palettes = gTilesetPalettes_PWT,
+    .metatiles = gMetatiles_PWT,
+    .metatileAttributes = gMetatileAttributes_PWT,
+    .callback = InitTilesetAnim_PWT,
+};
+
 const struct Tileset gTileset_BattleFactory =
 {
     .isCompressed = TRUE,

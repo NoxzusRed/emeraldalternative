@@ -2078,6 +2078,11 @@ extern const u16 gTilesetAnims_BattleDomePals0_1[];
 extern const u16 gTilesetAnims_BattleDomePals0_2[];
 extern const u16 gTilesetAnims_BattleDomePals0_3[];
 
+extern const u16 gTilesetAnims_PWTPals0_0[];
+extern const u16 gTilesetAnims_PWTPals0_1[];
+extern const u16 gTilesetAnims_PWTPals0_2[];
+extern const u16 gTilesetAnims_PWTPals0_3[];
+
 extern const u32 gBattleArenaJudgmentSymbolsGfx[];
 extern const u16 gBattleArenaJudgmentSymbolsPalette[];
 

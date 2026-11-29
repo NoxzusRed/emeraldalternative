@@ -1371,6 +1371,28 @@ const u16 gTilesetPalettes_BattleDome[][16] =
     INCBIN_U16("data/tilesets/secondary/battle_dome/palettes/15.gbapal"),
 };
 
+const u32 gTilesetTiles_PWT[] = INCBIN_U32("data/tilesets/secondary/pwt/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_PWT[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/pwt/palettes/15.gbapal"),
+};
+
 const u32 gTilesetTiles_BattleFactory[] = INCBIN_U32("data/tilesets/secondary/battle_factory/tiles.4bpp.lz");
 
 const u16 gTilesetPalettes_BattleFactory[][16] =

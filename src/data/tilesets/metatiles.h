@@ -172,6 +172,9 @@ const u16 gMetatileAttributes_BattlePalace[] = INCBIN_U16("data/tilesets/seconda
 const u16 gMetatiles_BattleDome[] = INCBIN_U16("data/tilesets/secondary/battle_dome/metatiles.bin");
 const u16 gMetatileAttributes_BattleDome[] = INCBIN_U16("data/tilesets/secondary/battle_dome/metatile_attributes.bin");
 
+const u16 gMetatiles_PWT[] = INCBIN_U16("data/tilesets/secondary/pwt/metatiles.bin");
+const u16 gMetatileAttributes_PWT[] = INCBIN_U16("data/tilesets/secondary/pwt/metatile_attributes.bin");
+
 const u16 gMetatiles_BattleFactory[] = INCBIN_U16("data/tilesets/secondary/battle_factory/metatiles.bin");
 const u16 gMetatileAttributes_BattleFactory[] = INCBIN_U16("data/tilesets/secondary/battle_factory/metatile_attributes.bin");
 
