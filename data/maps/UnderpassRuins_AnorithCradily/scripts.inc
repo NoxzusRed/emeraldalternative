@@ -200,7 +200,6 @@ UnderpassRuins_AnorithCradily_EventScript_CradilyFossil::
     lock
     giveitem ITEM_ROOT_FOSSIL
     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-    setflag FLAG_UNDERPASS_CRADILY_FOSSIL_COLLECTED
     removeobject LOCALID_UNDERPASS_CRADILY_FOSSIL
     closemessage
     warp MAP_DESERT_UNDERPASS, 1
