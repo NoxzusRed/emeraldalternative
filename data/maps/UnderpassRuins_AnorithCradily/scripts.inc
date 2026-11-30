@@ -518,11 +518,15 @@ UnderpassRuins_AnorithCradily_EventScript_AnorithSilas::
     goto UnderpassRuins_AnorithCradily_AnorithSilasBattle
     end
 
-@ Explicit local ID selects SILAS rather than the fossil that launched this script.
 UnderpassRuins_AnorithCradily_AnorithSilasBattle:
+    turnobject LOCALID_UNDERPASS_ANORITH_SILAS, DIR_NORTH
+    msgbox UnderpassRuins_AnorithCradily_Text_SilasIntro, MSGBOX_DEFAULT
+    closemessage
+    setvar VAR_LAST_TALKED, LOCALID_UNDERPASS_ANORITH_SILAS
     cleartrainerflag TRAINER_RUIN_MANIAC_SILAS
-    trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, LOCALID_UNDERPASS_ANORITH_SILAS, TRAINER_RUIN_MANIAC_SILAS, UnderpassRuins_AnorithCradily_Text_SilasIntro, UnderpassRuins_AnorithCradily_Text_SilasDefeat, UnderpassRuins_AnorithCradily_AnorithSilasDefeated, OBJ_ID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE
-    releaseall
+    trainerbattle_no_intro TRAINER_RUIN_MANIAC_SILAS, UnderpassRuins_AnorithCradily_Text_SilasDefeat
+	turnobject LOCALID_UNDERPASS_ANORITH_SILAS, DIR_NORTH
+    goto UnderpassRuins_AnorithCradily_AnorithSilasDefeated
     end
 
 UnderpassRuins_AnorithCradily_AnorithSilasDefeated:
@@ -551,20 +555,20 @@ UnderpassRuins_AnorithCradily_TakeAnorithFossil:
     end
 
 UnderpassRuins_AnorithCradily_Text_SilasIntro:
-    .string "HOLD IT! Hands off that FOSSIL!\n"
-    .string "I've spent years digging through\l"
-    .string "these ruins! I found it first!\p"
-    .string "You think you can waltz in and\n"
-    .string "steal my greatest discovery?\p"
-    .string "Not while I'm standing here!$"
+    .string "Hey! Looks like we both found\n"
+    .string "this FOSSIL!\p"
+    .string "But there's only one.\p"
+    .string "How about we settle this with\n"
+    .string "a POKéMON battle?\p"
+    .string "Winner takes the FOSSIL!$"
 
 UnderpassRuins_AnorithCradily_Text_SilasDefeat:
-    .string "My discovery... My precious\n"
-    .string "FOSSIL...$"
+    .string "Well fought!\n"
+    .string "I guess it's yours!$"
 
 UnderpassRuins_AnorithCradily_Text_SilasAfter:
-    .string "Fine! You win. Take the FOSSIL.\p"
-    .string "But don't think I'll forget this!$"
+    .string "A deal's a deal! Go ahead and\n"
+    .string "take the fossil. You earned it!$"
 
 UnderpassRuins_AnorithCradily_AnorithFlygonManiacRun:
     getplayerxy VAR_0x8004, VAR_0x8005
