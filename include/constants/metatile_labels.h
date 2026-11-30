@@ -444,20 +444,11 @@
 #define METATILE_PokemonCenter_Floor_ShadowTop_Alt       0x2DC
 
 // gTileset_Ruins
-#define METATILE_Ruins_CrackedFloor                       0x22F
-#define METATILE_Ruins_CrackedFloor_Hole                  0x206
-#define METATILE_Ruins_EntranceCover                      0x229
-#define METATILE_Ruins_SealedChamberBraille_Mid           0x235
-#define METATILE_Ruins_SealedChamberEntrance_BottomLeft   0x232
-#define METATILE_Ruins_SealedChamberEntrance_BottomMid    0x233
-#define METATILE_Ruins_SealedChamberEntrance_BottomRight  0x234
-#define METATILE_Ruins_SealedChamberEntrance_TopLeft      0x22A
-#define METATILE_Ruins_SealedChamberEntrance_TopMid       0x22B
-#define METATILE_Ruins_SealedChamberEntrance_TopRight     0x22C
-#define METATILE_Ruins_ShoalCave_BlueStone_Large          0x359
-#define METATILE_Ruins_ShoalCave_BlueStone_Small          0x35B
-#define METATILE_Ruins_ShoalCave_DirtPile_Large           0x358
-#define METATILE_Ruins_ShoalCave_DirtPile_Small           0x35A
+#define METATILE_Ruins_CrackedFloor_Hole          0x206
+#define METATILE_Ruins_ShoalCave_BlueStone_Large  0x359
+#define METATILE_Ruins_ShoalCave_BlueStone_Small  0x35B
+#define METATILE_Ruins_ShoalCave_DirtPile_Large   0x358
+#define METATILE_Ruins_ShoalCave_DirtPile_Small   0x35A
 
 // gTileset_Rustboro
 #define METATILE_Rustboro_Door_Gray  0x21F

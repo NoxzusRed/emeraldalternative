@@ -4884,8 +4884,8 @@
     {
       "id": "LAYOUT_UNDERPASS_RUINS_ANORITH_CRADILY",
       "name": "UnderpassRuins_AnorithCradily_Layout",
-      "width": 31,
-      "height": 30,
+      "width": 81,
+      "height": 63,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Ruins",
       "border_filepath": "data/layouts/UnderpassRuins_AnorithCradily/border.bin",
