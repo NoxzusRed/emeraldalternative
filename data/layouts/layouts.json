@@ -4880,6 +4880,16 @@
       "secondary_tileset": "gTileset_PWT",
       "border_filepath": "data/layouts/BattleFrontier_PWTBattleRoom/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_PWTBattleRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_UNDERPASS_RUINS_CRADILY",
+      "name": "UnderpassRuins_Cradily_Layout",
+      "width": 31,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ruins",
+      "border_filepath": "data/layouts/UnderpassRuins_Cradily/border.bin",
+      "blockdata_filepath": "data/layouts/UnderpassRuins_Cradily/map.bin"
     }
   ]
 }

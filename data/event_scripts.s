@@ -1279,3 +1279,5 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/BattleFrontier_PWTLobby/scripts.inc"
 
 	.include "data/maps/BattleFrontier_PWTBattleRoom/scripts.inc"
+
+	.include "data/maps/UnderpassRuins_Cradily/scripts.inc"
