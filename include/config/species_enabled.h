@@ -24,6 +24,7 @@
 
 // Battle gimmick specific Forms.
 #define P_MEGA_EVOLUTIONS                FALSE
+#define P_MEGA_GOLURK                    TRUE // Enable this Mega independently.
 #define P_PRIMAL_REVERSIONS              FALSE // Groudon and Kyogre only.
 #define P_ULTRA_BURST_FORMS              FALSE // Ultra Necrozma only.
 #define P_GIGANTAMAX_FORMS               FALSE

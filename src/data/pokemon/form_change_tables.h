@@ -1315,3 +1315,10 @@ static const struct FormChange sTerapagosFormChangeTable[] = {
 
 #undef WHEN_LEARNED
 #undef WHEN_FORGOTTEN
+
+#if P_FAMILY_GOLETT && P_MEGA_GOLURK
+static const struct FormChange sGolurkFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_GOLURK_MEGA, ITEM_GOLURKITE},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif

@@ -2427,6 +2427,12 @@ gCryTable::
 .endif @ P_CRIES_ENABLED
 
 	.align 2
+.if P_FAMILY_GOLETT == TRUE
+.if P_MEGA_GOLURK == TRUE
+	cry Cry_GolurkMega
+.endif
+.endif
+
 gCryTable_Reverse::
 .if P_CRIES_ENABLED == TRUE
 .if P_FAMILY_BULBASAUR == TRUE
@@ -4853,3 +4859,9 @@ gCryTable_Reverse::
 	cry_reverse Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
 .endif @ P_CRIES_ENABLED
+
+.if P_FAMILY_GOLETT == TRUE
+.if P_MEGA_GOLURK == TRUE
+	cry_reverse Cry_GolurkMega
+.endif
+.endif
