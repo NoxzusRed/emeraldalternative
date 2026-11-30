@@ -72,6 +72,7 @@
 EWRAM_DATA static u8 sParallelBerryAnimBattler;
 EWRAM_DATA static u8 sParallelBerryHealBattler;
 EWRAM_DATA static u8 sParallelIngrainHealBattler;
+EWRAM_DATA static u8 sParallelItemRingHealBattler;
 EWRAM_DATA static u8 sParallelStatAnimBattler;
 EWRAM_DATA static u8 sParallelTrapAnimBattler;
 EWRAM_DATA static u8 sParallelDroughtSunAnimBattler;
@@ -107,6 +108,7 @@ static void CB2_ReturnFromBattleEvolution(void);
 static bool32 TryStartBattleLevelEvolution(u32 partyId);
 
 const u16 gParallelDrainHealMarker = 0;
+const u16 gParallelItemRingHealMarker = 0;
 const u16 gParallelDroughtSunAnimMarker = 0;
 
 static bool8 IsParallelBerryAnimActive(void)
@@ -117,6 +119,7 @@ static bool8 IsParallelBerryAnimActive(void)
     {
         sParallelBerryHealBattler = 0;
         sParallelIngrainHealBattler = 0;
+        sParallelItemRingHealBattler = 0;
         return FALSE;
     }
 
@@ -128,6 +131,7 @@ static bool8 IsParallelBerryAnimActive(void)
         sParallelBerryAnimBattler = 0;
         sParallelBerryHealBattler = 0;
         sParallelIngrainHealBattler = 0;
+        sParallelItemRingHealBattler = 0;
         return FALSE;
     }
 
@@ -141,6 +145,7 @@ static bool8 IsParallelBerryAnimActive(void)
     sParallelBerryAnimBattler = 0;
     sParallelBerryHealBattler = 0;
     sParallelIngrainHealBattler = 0;
+    sParallelItemRingHealBattler = 0;
     return FALSE;
 }
 
@@ -6138,6 +6143,16 @@ static void Cmd_absorb(void)
         return;
 
     u32 battler = GetBattlerForBattleScript(cmd->battler);
+
+    // Leftovers starts healing as the expanding ring appears. If a sprite
+    // could not be allocated, heal normally once the animation ends.
+    if (sParallelItemRingHealBattler == battler + 1)
+    {
+        if (IsParallelBerryAnimActive() && !gBattleAnimFastItemRingStarted)
+            return;
+        sParallelItemRingHealBattler = 0;
+    }
+
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, gBattleStruct->moveDamage[battler]);
     MarkBattlerForControllerExec(battler);
 
@@ -6386,12 +6401,12 @@ static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *n
 
     // Animaciones de curacion en paralelo a la barra de PS.
     // Ingrain conserva sus orbes y espera a los brillos para curar.
-    // Shell Bell usa el efecto rapido sin las tres rotaciones.
-    // Los tests de Shell Bell conservan la ruta normal del controlador.
-    if ((animId == B_ANIM_SIMPLE_HEAL ||
-         animId == B_ANIM_INGRAIN_HEAL ||
-         (animId == B_ANIM_FAST_HELD_ITEM_EFFECT && !gTestRunnerEnabled)) &&
-        argPtr == &gParallelDrainHealMarker)
+    // Shell Bell and Leftovers use the short item effect without rotations.
+    // Keep the normal controller path for their automated tests.
+    if (((animId == B_ANIM_SIMPLE_HEAL || animId == B_ANIM_INGRAIN_HEAL)
+         && argPtr == &gParallelDrainHealMarker)
+     || (animId == B_ANIM_FAST_HELD_ITEM_EFFECT && !gTestRunnerEnabled
+         && (argPtr == &gParallelDrainHealMarker || argPtr == &gParallelItemRingHealMarker)))
     {
         // No mostrar curacion si el efecto inflige
         // dano, el Pokemon tiene PS completos o
@@ -6414,7 +6429,7 @@ static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *n
             return;
         }
 
-        // No sobrescribir un comando del controlador pendiente de Shell Bell.
+        // Do not overwrite a pending controller command for a fast held item.
         if (animId == B_ANIM_FAST_HELD_ITEM_EFFECT && gBattleControllerExecFlags)
             return;
 
@@ -6456,6 +6471,8 @@ gAnimDisableStructPtr = &gDisableStructs[battler];
                 sParallelBerryAnimBattler = battler + 1;
                 if (animId == B_ANIM_INGRAIN_HEAL)
                     sParallelIngrainHealBattler = battler + 1;
+                else if (argPtr == &gParallelItemRingHealMarker)
+                    sParallelItemRingHealBattler = battler + 1;
             }
         }
 

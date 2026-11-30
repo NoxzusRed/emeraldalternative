@@ -15,9 +15,17 @@ SINGLE_BATTLE_TEST("Leftovers recovers 1/16th HP at end of turn")
         TURN {}
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FAST_HELD_ITEM_EFFECT, player);
+        NOT MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
         HP_BAR(player, damage: -maxHP / 16);
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FAST_HELD_ITEM_EFFECT, player);
+            MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
+        }
+    } THEN {
+        EXPECT_EQ(player->hp, 7);
     }
 }
 
@@ -31,6 +39,7 @@ SINGLE_BATTLE_TEST("Leftovers does nothing if max HP")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FAST_HELD_ITEM_EFFECT, player);
             MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
             HP_BAR(player);
         }
@@ -47,6 +56,7 @@ SINGLE_BATTLE_TEST("Leftovers does nothing if Heal Block applies")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FAST_HELD_ITEM_EFFECT, player);
             MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
             HP_BAR(player);
         }

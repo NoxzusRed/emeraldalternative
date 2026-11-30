@@ -31,6 +31,8 @@
 
 #define ANIM_SPRITE_INDEX_COUNT 8
 
+extern const struct SpriteTemplate gThinRingExpandingSpriteTemplate;
+
 static void Cmd_loadspritegfx(void);
 static void Cmd_unloadspritegfx(void);
 static void Cmd_createsprite(void);
@@ -100,6 +102,8 @@ EWRAM_DATA static const u8 *sBattleAnimScriptRetAddr = NULL;
 EWRAM_DATA void (*gAnimScriptCallback)(void) = NULL;
 EWRAM_DATA static s8 sAnimFramesToWait = 0;
 EWRAM_DATA bool8 gAnimScriptActive = FALSE;
+EWRAM_DATA bool8 gBattleAnimFastItemRingStarted = FALSE;
+EWRAM_DATA static bool8 sFastHeldItemAnim = FALSE;
 EWRAM_DATA u8 gAnimVisualTaskCount = 0;
 EWRAM_DATA u8 gAnimSoundTaskCount = 0;
 EWRAM_DATA struct DisableStruct *gAnimDisableStructPtr = NULL;
@@ -275,6 +279,8 @@ void ClearBattleAnimationVars(void)
 
     sAnimFramesToWait = 0;
     gAnimScriptActive = FALSE;
+    gBattleAnimFastItemRingStarted = FALSE;
+    sFastHeldItemAnim = FALSE;
     gAnimVisualTaskCount = 0;
     gAnimSoundTaskCount = 0;
     gAnimDisableStructPtr = NULL;
@@ -323,6 +329,9 @@ static void Nop(void)
 void LaunchBattleAnimation(u32 animType, u32 animId)
 {
     s32 i;
+
+    gBattleAnimFastItemRingStarted = FALSE;
+    sFastHeldItemAnim = (animType == ANIM_TYPE_GENERAL && animId == B_ANIM_FAST_HELD_ITEM_EFFECT);
 
     if (gTestRunnerEnabled)
     {
@@ -641,6 +650,9 @@ static void Cmd_createsprite(void)
         subpriority) != MAX_SPRITES) // Don't increment the task count if the sprite couldn't be created(i.e. there are too many created sprites atm).
      {
          gAnimVisualTaskCount++;
+         // Signal the actual ring creation without changing the shared animation.
+         if (sFastHeldItemAnim && template == &gThinRingExpandingSpriteTemplate)
+             gBattleAnimFastItemRingStarted = TRUE;
      }
 }
 

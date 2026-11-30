@@ -8830,6 +8830,14 @@ BattleScript_ItemHealHP_Ret::
 	datahpupdate BS_ATTACKER
 	return
 
+BattleScript_LeftoversHealEnd2::
+	playanimation BS_ATTACKER, B_ANIM_FAST_HELD_ITEM_EFFECT, gParallelItemRingHealMarker
+	orword gHitMarker, HITMARKER_IGNORE_BIDE | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_IGNORE_DISGUISE | HITMARKER_PASSIVE_DAMAGE
+	absorbhealthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	waitanimation
+	end2
+
 BattleScript_ShellBellHeal::
 	playanimation BS_ATTACKER, B_ANIM_FAST_HELD_ITEM_EFFECT, gParallelDrainHealMarker
 	orword gHitMarker, HITMARKER_IGNORE_BIDE | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_IGNORE_DISGUISE | HITMARKER_PASSIVE_DAMAGE
