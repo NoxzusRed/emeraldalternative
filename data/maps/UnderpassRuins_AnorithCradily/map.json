@@ -238,108 +238,108 @@
       "x": 12,
       "y": 7,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp"
     },
     {
       "type": "trigger",
       "x": 13,
       "y": 7,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp"
     },
     {
       "type": "trigger",
       "x": 14,
       "y": 6,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp"
     },
     {
       "type": "trigger",
       "x": 14,
       "y": 5,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp"
     },
     {
       "type": "trigger",
       "x": 14,
       "y": 4,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp"
     },
     {
       "type": "trigger",
       "x": 14,
       "y": 3,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp"
     },
     {
       "type": "trigger",
       "x": 26,
       "y": 27,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileHelp"
     },
     {
       "type": "trigger",
       "x": 26,
       "y": 28,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileHelp"
     },
     {
       "type": "trigger",
       "x": 27,
       "y": 29,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileHelp"
     },
     {
       "type": "trigger",
       "x": 28,
       "y": 29,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileHelp"
     },
     {
       "type": "trigger",
       "x": 66,
       "y": 29,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_4",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionHelp"
     },
     {
       "type": "trigger",
       "x": 67,
       "y": 29,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "var": "VAR_TEMP_4",
+      "var_value": "1",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionHelp"
     }
   ],
   "bg_events": []

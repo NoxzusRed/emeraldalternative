@@ -15,6 +15,10 @@ UnderpassRuins_AnorithCradily_OnTransition:
 
 UnderpassRuins_AnorithCradily_EnterAnorith:
     setvar VAR_TEMP_0, 2
+    @ Arm each rescue scene once per Anorith visit.
+    setvar VAR_TEMP_1, 1
+    setvar VAR_TEMP_2, 1
+    setvar VAR_TEMP_4, 1
     clearflag FLAG_TEMP_3 @ (28, 27)
     clearflag FLAG_TEMP_4 @ (28, 25)
     clearflag FLAG_TEMP_5 @ (67, 27)
@@ -212,3 +216,62 @@ UnderpassRuins_AnorithCradily_EventScript_CradilyFossil::
     warp MAP_DESERT_UNDERPASS, 1
     waitstate
     end
+
+@ Anorith rescue scenes: 0 = inactive, 1 = armed, 2 = triggered.
+@ Internal warps preserve these variables; a new visit resets them.
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp::
+    lockall
+    setvar VAR_TEMP_1, 2
+    call UnderpassRuins_AnorithCradily_AnorithHelpShake
+    playmoncry SPECIES_FLYGON, CRY_MODE_NORMAL
+    waitstate
+    waitmoncry
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithFlygonHelp, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_Text_AnorithFlygonHelp:
+    .string "HELP! This FLYGON won't let me\n"
+    .string "get away!$"
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileHelp::
+    lockall
+    setvar VAR_TEMP_2, 2
+    call UnderpassRuins_AnorithCradily_AnorithHelpShake
+    playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+    waitstate
+    waitmoncry
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithKrookodileHelp, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_Text_AnorithKrookodileHelp:
+    .string "Somebody, help me! This KROOKODILE\n"
+    .string "has me cornered!$"
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionHelp::
+    lockall
+    setvar VAR_TEMP_4, 2
+    call UnderpassRuins_AnorithCradily_AnorithHelpShake
+    playmoncry SPECIES_DRAPION, CRY_MODE_NORMAL
+    waitstate
+    waitmoncry
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithDrapionHelp, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_Text_AnorithDrapionHelp:
+    .string "Please, help! This DRAPION\n"
+    .string "won't let me pass!$"
+
+UnderpassRuins_AnorithCradily_AnorithHelpShake:
+    setvar VAR_0x8004, 2
+    setvar VAR_0x8005, 2
+    setvar VAR_0x8006, 8
+    setvar VAR_0x8007, 5
+    special ShakeCamera
+    return
