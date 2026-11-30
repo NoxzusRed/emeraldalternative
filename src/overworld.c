@@ -764,6 +764,15 @@ void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 
 void SetWarpDestinationToEscapeWarp(void)
 {
+    // Both ruins entrances and internal warps share the same escape destination.
+    // Keep the saved escape warp intact so Desert Underpass can still exit normally.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERPASS_RUINS_ANORITH_CRADILY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDERPASS_RUINS_ANORITH_CRADILY))
+    {
+        SetWarpDestinationToMapWarp(MAP_GROUP(MAP_DESERT_UNDERPASS), MAP_NUM(MAP_DESERT_UNDERPASS), 1);
+        return;
+    }
+
     sWarpDestination = gSaveBlock1Ptr->escapeWarp;
 }
 
