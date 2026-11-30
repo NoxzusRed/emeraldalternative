@@ -4,7 +4,8 @@ UnderpassRuins_AnorithCradily_MapScripts::
 
 @ VAR_TEMP_0: 0 = uninitialized, 1 = Cradily (warp 0), 2 = Anorith (warp 1).
 @ Each object has its own temporary flag for independent removal.
-@ Golurk (40, 15) and both fossils spawn normally in either visit.
+@ Flygon (12, 5), Ruin Maniac (12, 3), Golurk (40, 15) and both fossils
+@ spawn normally in either visit.
 UnderpassRuins_AnorithCradily_OnTransition:
     goto_if_ne VAR_TEMP_0, 0, UnderpassRuins_AnorithCradily_OnTransitionEnd
     call UnderpassRuins_AnorithCradily_HideSectionObjects
@@ -15,8 +16,6 @@ UnderpassRuins_AnorithCradily_OnTransition:
 
 UnderpassRuins_AnorithCradily_EnterAnorith:
     setvar VAR_TEMP_0, 2
-    clearflag FLAG_TEMP_1 @ (12, 5)
-    clearflag FLAG_TEMP_2 @ (12, 3)
     clearflag FLAG_TEMP_3 @ (28, 27)
     clearflag FLAG_TEMP_4 @ (28, 25)
     clearflag FLAG_TEMP_5 @ (67, 27)
@@ -33,8 +32,6 @@ UnderpassRuins_AnorithCradily_EnterCradily:
     end
 
 UnderpassRuins_AnorithCradily_HideSectionObjects:
-    setflag FLAG_TEMP_1 @ (12, 5)
-    setflag FLAG_TEMP_2 @ (12, 3)
     setflag FLAG_TEMP_3 @ (28, 27)
     setflag FLAG_TEMP_4 @ (28, 25)
     setflag FLAG_TEMP_5 @ (67, 27)
