@@ -15,6 +15,7 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_UNDERPASS_CRADILY_MEGA_GOLURK",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
       "x": 40,
       "y": 15,
@@ -25,10 +26,10 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UnderpassRuins_AnorithCradily_EventScript_MegaGolurk",
-      "flag": "FLAG_TEMP_C",
-      "local_id": "LOCALID_UNDERPASS_CRADILY_MEGA_GOLURK"
+      "flag": "FLAG_TEMP_C"
     },
     {
+      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_EAST",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
       "x": 75,
       "y": 49,
@@ -39,10 +40,10 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UnderpassRuins_AnorithCradily_EventScript_GolurkEast",
-      "flag": "FLAG_TEMP_A",
-      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_EAST"
+      "flag": "FLAG_TEMP_A"
     },
     {
+      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_CENTER",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
       "x": 40,
       "y": 33,
@@ -53,10 +54,10 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UnderpassRuins_AnorithCradily_EventScript_GolurkCenter",
-      "flag": "FLAG_TEMP_9",
-      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_CENTER"
+      "flag": "FLAG_TEMP_9"
     },
     {
+      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_WEST",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
       "x": 9,
       "y": 39,
@@ -67,8 +68,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UnderpassRuins_AnorithCradily_EventScript_GolurkWest",
-      "flag": "FLAG_TEMP_8",
-      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_WEST"
+      "flag": "FLAG_TEMP_8"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_RUIN_MANIAC",
@@ -131,8 +131,8 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
-      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithSunStone",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM104",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithLeechLife",
       "flag": "FLAG_TEMP_7"
     },
     {
@@ -144,8 +144,8 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
-      "script": "UnderpassRuins_AnorithCradily_EventScript_CradilySunStone",
+      "trainer_sight_or_berry_tree_id": "ITEM_BIG_NUGGET",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_CradilyBigNugget",
       "flag": "FLAG_TEMP_B"
     },
     {
@@ -207,15 +207,15 @@
       "x": 42,
       "y": 60,
       "elevation": 0,
-      "dest_map": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_DESERT_UNDERPASS",
+      "dest_warp_id": "1"
     },
     {
       "x": 28,
       "y": 60,
       "elevation": 0,
-      "dest_map": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_DESERT_UNDERPASS",
+      "dest_warp_id": "1"
     },
     {
       "x": 67,

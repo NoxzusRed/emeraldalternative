@@ -19,7 +19,7 @@ UnderpassRuins_AnorithCradily_EnterAnorith:
     clearflag FLAG_TEMP_4 @ (28, 25)
     clearflag FLAG_TEMP_5 @ (67, 27)
     clearflag FLAG_TEMP_6 @ (67, 25)
-    call_if_unset FLAG_UNDERPASS_ANORITH_SUN_STONE_COLLECTED, UnderpassRuins_AnorithCradily_ShowAnorithSunStone
+    call_if_unset FLAG_UNDERPASS_ANORITH_TM_LEECH_LIFE_COLLECTED, UnderpassRuins_AnorithCradily_ShowAnorithLeechLife
     end
 
 UnderpassRuins_AnorithCradily_EnterCradily:
@@ -28,7 +28,7 @@ UnderpassRuins_AnorithCradily_EnterCradily:
     clearflag FLAG_TEMP_9 @ (40, 33)
     clearflag FLAG_TEMP_A @ (75, 49)
     clearflag FLAG_TEMP_C @ (40, 15)
-    call_if_unset FLAG_UNDERPASS_CRADILY_SUN_STONE_COLLECTED, UnderpassRuins_AnorithCradily_ShowCradilySunStone
+    call_if_unset FLAG_UNDERPASS_CRADILY_BIG_NUGGET_COLLECTED, UnderpassRuins_AnorithCradily_ShowCradilyBigNugget
     end
 
 UnderpassRuins_AnorithCradily_HideSectionObjects:
@@ -48,12 +48,11 @@ UnderpassRuins_AnorithCradily_RestoreVisit:
     call_if_eq VAR_TEMP_0, 1, UnderpassRuins_AnorithCradily_TryActivateMegaGolurk
     end
 
-@ Item visibility is temporary; pickup progress is saved permanently.
-UnderpassRuins_AnorithCradily_ShowAnorithSunStone:
+UnderpassRuins_AnorithCradily_ShowAnorithLeechLife:
     clearflag FLAG_TEMP_7
     return
 
-UnderpassRuins_AnorithCradily_ShowCradilySunStone:
+UnderpassRuins_AnorithCradily_ShowCradilyBigNugget:
     clearflag FLAG_TEMP_B
     return
 
@@ -182,20 +181,18 @@ UnderpassRuins_AnorithCradily_MegaGolurkDormant:
 UnderpassRuins_AnorithCradily_Text_MegaGolurkDormant:
     .string "Does not respond.$"
 
-@ Use the standard item-ball pickup, then save the permanent pickup flag only
-@ if the temporary object flag was set (the ball was successfully removed).
-UnderpassRuins_AnorithCradily_EventScript_AnorithSunStone::
+UnderpassRuins_AnorithCradily_EventScript_AnorithLeechLife::
     callnative GetItemBallIdAndAmountFromTemplate
     finditem VAR_RESULT VAR_0x8009
     goto_if_unset FLAG_TEMP_7, UnderpassRuins_AnorithCradily_ItemPickupEnd
-    setflag FLAG_UNDERPASS_ANORITH_SUN_STONE_COLLECTED
+    setflag FLAG_UNDERPASS_ANORITH_TM_LEECH_LIFE_COLLECTED
     end
 
-UnderpassRuins_AnorithCradily_EventScript_CradilySunStone::
+UnderpassRuins_AnorithCradily_EventScript_CradilyBigNugget::
     callnative GetItemBallIdAndAmountFromTemplate
     finditem VAR_RESULT VAR_0x8009
     goto_if_unset FLAG_TEMP_B, UnderpassRuins_AnorithCradily_ItemPickupEnd
-    setflag FLAG_UNDERPASS_CRADILY_SUN_STONE_COLLECTED
+    setflag FLAG_UNDERPASS_CRADILY_BIG_NUGGET_COLLECTED
 UnderpassRuins_AnorithCradily_ItemPickupEnd:
     end
 
