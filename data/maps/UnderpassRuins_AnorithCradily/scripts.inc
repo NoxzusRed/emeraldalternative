@@ -16,6 +16,8 @@ UnderpassRuins_AnorithCradily_OnTransition:
 
 UnderpassRuins_AnorithCradily_EnterAnorith:
     setvar VAR_TEMP_0, 2
+    setvar VAR_TEMP_5, 0
+    cleartrainerflag TRAINER_RUIN_MANIAC_SILAS
     @ Arm each rescue scene once per Anorith visit.
     setvar VAR_TEMP_1, 1
     setvar VAR_TEMP_2, 1
@@ -37,6 +39,7 @@ UnderpassRuins_AnorithCradily_EnterCradily:
     end
 
 UnderpassRuins_AnorithCradily_HideSectionObjects:
+    setflag FLAG_TEMP_12 @ Fossil rival starts offscreen
     setflag FLAG_TEMP_3 @ (28, 27)
     setflag FLAG_TEMP_4 @ (28, 25)
     setflag FLAG_TEMP_5 @ (67, 27)
@@ -51,7 +54,14 @@ UnderpassRuins_AnorithCradily_HideSectionObjects:
 @ Internal warps 2 and 3 preserve temporary flags, but reload object templates.
 UnderpassRuins_AnorithCradily_RestoreVisit:
     call_if_eq VAR_TEMP_0, 1, UnderpassRuins_AnorithCradily_TryActivateMegaGolurk
+    call_if_ge VAR_TEMP_5, 1, UnderpassRuins_AnorithCradily_RestoreSilasPosition
     end
+
+UnderpassRuins_AnorithCradily_RestoreSilasPosition:
+    clearflag FLAG_TEMP_12
+    setobjectxyperm LOCALID_UNDERPASS_ANORITH_SILAS, 71, 6
+    setobjectmovementtype LOCALID_UNDERPASS_ANORITH_SILAS, MOVEMENT_TYPE_FACE_UP
+    return
 
 UnderpassRuins_AnorithCradily_ShowAnorithLeechLife:
     clearflag FLAG_TEMP_7
@@ -208,6 +218,7 @@ UnderpassRuins_AnorithCradily_EventScript_CradilyFossil::
     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
     removeobject LOCALID_UNDERPASS_CRADILY_FOSSIL
     closemessage
+UnderpassRuins_AnorithCradily_FossilCollapse:
     @ Use the original Mirage Tower collapse effects without its story flags.
     setvar VAR_0x8004, 1
     setvar VAR_0x8005, 1
@@ -475,3 +486,82 @@ UnderpassRuins_AnorithCradily_Text_AnorithAllRescued:
     .string "What?! You've already rescued\n"
     .string "the others?!\p"
     .string "Wait here a moment!$"
+
+@ Fossil rival: VAR_TEMP_5 = 0 (not approached), 1 (at fossil), 2 (defeated).
+UnderpassRuins_AnorithCradily_EventScript_AnorithFossil::
+    lockall
+    goto_if_eq VAR_TEMP_5, 2, UnderpassRuins_AnorithCradily_TakeAnorithFossil
+    goto_if_eq VAR_TEMP_5, 1, UnderpassRuins_AnorithCradily_AnorithSilasBattle
+    clearflag FLAG_TEMP_12
+    addobject LOCALID_UNDERPASS_ANORITH_SILAS
+    applymovement LOCALID_UNDERPASS_ANORITH_SILAS, UnderpassRuins_AnorithCradily_Movement_SilasApproach
+    waitmovement LOCALID_UNDERPASS_ANORITH_SILAS
+    setobjectxyperm LOCALID_UNDERPASS_ANORITH_SILAS, 71, 6
+    setvar VAR_TEMP_5, 1
+    playse SE_PIN
+    applymovement LOCALID_UNDERPASS_ANORITH_SILAS, Common_Movement_ExclamationMark
+    waitmovement LOCALID_UNDERPASS_ANORITH_SILAS
+    goto UnderpassRuins_AnorithCradily_AnorithSilasBattle
+    end
+
+UnderpassRuins_AnorithCradily_Movement_SilasApproach:
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    step_end
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithSilas::
+    lockall
+    faceplayer
+    goto_if_eq VAR_TEMP_5, 2, UnderpassRuins_AnorithCradily_AnorithSilasAfter
+    goto UnderpassRuins_AnorithCradily_AnorithSilasBattle
+    end
+
+@ Explicit local ID selects SILAS rather than the fossil that launched this script.
+UnderpassRuins_AnorithCradily_AnorithSilasBattle:
+    cleartrainerflag TRAINER_RUIN_MANIAC_SILAS
+    trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, LOCALID_UNDERPASS_ANORITH_SILAS, TRAINER_RUIN_MANIAC_SILAS, UnderpassRuins_AnorithCradily_Text_SilasIntro, UnderpassRuins_AnorithCradily_Text_SilasDefeat, UnderpassRuins_AnorithCradily_AnorithSilasDefeated, OBJ_ID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithSilasDefeated:
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_ne VAR_RESULT, B_OUTCOME_WON, UnderpassRuins_AnorithCradily_AnorithRescueEnd
+    setvar VAR_TEMP_5, 2
+    cleartrainerflag TRAINER_RUIN_MANIAC_SILAS
+    setobjectxyperm LOCALID_UNDERPASS_ANORITH_SILAS, 71, 6
+    msgbox UnderpassRuins_AnorithCradily_Text_SilasAfter, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithSilasAfter:
+    msgbox UnderpassRuins_AnorithCradily_Text_SilasAfter, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_TakeAnorithFossil:
+    giveitem ITEM_CLAW_FOSSIL
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    removeobject LOCALID_UNDERPASS_ANORITH_FOSSIL
+    closemessage
+    goto UnderpassRuins_AnorithCradily_FossilCollapse
+    end
+
+UnderpassRuins_AnorithCradily_Text_SilasIntro:
+    .string "HOLD IT! Hands off that FOSSIL!\p"
+    .string "I've spent years digging through\n"
+    .string "these ruins! I found it first!\p"
+    .string "You think you can waltz in and\n"
+    .string "steal my greatest discovery?\p"
+    .string "Not while I'm standing here!$"
+
+UnderpassRuins_AnorithCradily_Text_SilasDefeat:
+    .string "My discovery... My precious\n"
+    .string "FOSSIL...$"
+
+UnderpassRuins_AnorithCradily_Text_SilasAfter:
+    .string "Fine! You win. Take the FOSSIL.\p"
+    .string "But don't think I'll forget this!$"
