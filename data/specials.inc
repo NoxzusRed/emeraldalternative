@@ -588,3 +588,7 @@ def_special PwtBeginRegistration
 	def_special PwtSaveResult
 	def_special PwtOpponentCanWalk
 	def_special GetCurrentMapWarpId
+
+	def_special DesertUnderpass_HasRuinsMenu
+	def_special DesertUnderpass_ShowRuinsMenu
+	def_special DesertUnderpass_StartRuinsVisit
