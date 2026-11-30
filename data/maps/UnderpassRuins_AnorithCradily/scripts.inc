@@ -281,7 +281,7 @@ UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionHelp::
 
 UnderpassRuins_AnorithCradily_Text_AnorithDrapionHelp:
     .string "Please, help! This DRAPION\n"
-    .string "won't let me pass!$"
+    .string "won't let me work!$"
 
 UnderpassRuins_AnorithCradily_AnorithHelpShake:
     setvar VAR_0x8004, 2
@@ -319,6 +319,7 @@ UnderpassRuins_AnorithCradily_AnorithFlygonRescued:
     waitmovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC
     msgbox UnderpassRuins_AnorithCradily_Text_AnorithFlygonThanks, MSGBOX_DEFAULT
     closemessage
+    call UnderpassRuins_AnorithCradily_AnorithFlygonManiacRun
     setflag FLAG_TEMP_F
     removeobject LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC
     releaseall
@@ -364,6 +365,7 @@ UnderpassRuins_AnorithCradily_AnorithKrookodileRescued:
     waitmovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC
     msgbox UnderpassRuins_AnorithCradily_Text_AnorithKrookodileThanks, MSGBOX_DEFAULT
     closemessage
+    call UnderpassRuins_AnorithCradily_AnorithKrookodileManiacRun
     setflag FLAG_TEMP_4
     removeobject LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC
     releaseall
@@ -422,11 +424,10 @@ UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionManiac::
     end
 
 UnderpassRuins_AnorithCradily_Text_AnorithDrapionThanks:
-    .string "Thank you! You saved me!\p"
-    .string "Please rescue the other two.\p"
+    .string "Thank you!\p"
+    .string "Please rescue the other two.\n"
     .string "I'll work on opening a passage.$"
 
-@ The third maniac waits until both of the other rescues are complete.
 UnderpassRuins_AnorithCradily_AnorithDrapionWaiting:
     goto_if_ne VAR_TEMP_1, 3, UnderpassRuins_AnorithCradily_AnorithStillWaiting
     goto_if_ne VAR_TEMP_2, 3, UnderpassRuins_AnorithCradily_AnorithStillWaiting
@@ -463,8 +464,6 @@ UnderpassRuins_AnorithCradily_AnorithOpenPassage:
     releaseall
     end
 
-@ Map layouts reload on internal warps. Restore the opened passage only
-@ during this visit; a new entrance resets FLAG_TEMP_10.
 UnderpassRuins_AnorithCradily_OnLoad:
     call_if_set FLAG_TEMP_10, UnderpassRuins_AnorithCradily_AnorithApplyPassageTiles
     end
@@ -483,8 +482,7 @@ UnderpassRuins_AnorithCradily_Text_AnorithStillWaiting:
     .string "I'll work on this passage.$"
 
 UnderpassRuins_AnorithCradily_Text_AnorithAllRescued:
-    .string "What?! You've already rescued\n"
-    .string "the others?!\p"
+    .string "You've already rescued the others?\n"
     .string "Wait here a moment!$"
 
 @ Fossil rival: VAR_TEMP_5 = 0 (not approached), 1 (at fossil), 2 (defeated).
@@ -497,6 +495,7 @@ UnderpassRuins_AnorithCradily_EventScript_AnorithFossil::
     applymovement LOCALID_UNDERPASS_ANORITH_SILAS, UnderpassRuins_AnorithCradily_Movement_SilasApproach
     waitmovement LOCALID_UNDERPASS_ANORITH_SILAS
     setobjectxyperm LOCALID_UNDERPASS_ANORITH_SILAS, 71, 6
+	applymovement LOCALID_UNDERPASS_ANORITH_SILAS, Common_Movement_FaceUp
     setvar VAR_TEMP_5, 1
     playse SE_PIN
     applymovement LOCALID_UNDERPASS_ANORITH_SILAS, Common_Movement_ExclamationMark
@@ -509,6 +508,7 @@ UnderpassRuins_AnorithCradily_Movement_SilasApproach:
     walk_up
     walk_up
     walk_up
+	walk_up
     step_end
 
 UnderpassRuins_AnorithCradily_EventScript_AnorithSilas::
@@ -551,8 +551,8 @@ UnderpassRuins_AnorithCradily_TakeAnorithFossil:
     end
 
 UnderpassRuins_AnorithCradily_Text_SilasIntro:
-    .string "HOLD IT! Hands off that FOSSIL!\p"
-    .string "I've spent years digging through\n"
+    .string "HOLD IT! Hands off that FOSSIL!\n"
+    .string "I've spent years digging through\l"
     .string "these ruins! I found it first!\p"
     .string "You think you can waltz in and\n"
     .string "steal my greatest discovery?\p"
@@ -565,3 +565,71 @@ UnderpassRuins_AnorithCradily_Text_SilasDefeat:
 UnderpassRuins_AnorithCradily_Text_SilasAfter:
     .string "Fine! You win. Take the FOSSIL.\p"
     .string "But don't think I'll forget this!$"
+
+UnderpassRuins_AnorithCradily_AnorithFlygonManiacRun:
+    getplayerxy VAR_0x8004, VAR_0x8005
+    goto_if_eq VAR_0x8004, 12, UnderpassRuins_AnorithCradily_AnorithFlygonManiacRunAlternate
+    applymovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC, UnderpassRuins_AnorithCradily_Movement_FlygonManiacRun
+    waitmovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC
+    return
+
+UnderpassRuins_AnorithCradily_AnorithFlygonManiacRunAlternate:
+    applymovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC, UnderpassRuins_AnorithCradily_Movement_FlygonManiacRunAlternate
+    waitmovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC
+    return
+
+UnderpassRuins_AnorithCradily_Movement_FlygonManiacRun:
+    .rept 4
+    walk_down
+    .endr
+    walk_right
+    .rept 5
+    walk_down
+    .endr
+    walk_left
+    walk_left
+    .rept 3
+    walk_down
+    .endr
+    step_end
+
+UnderpassRuins_AnorithCradily_Movement_FlygonManiacRunAlternate:
+    walk_right
+    .rept 9
+    walk_down
+    .endr
+    walk_left
+    walk_left
+    .rept 3
+    walk_down
+    .endr
+    step_end
+
+UnderpassRuins_AnorithCradily_AnorithKrookodileManiacRun:
+    getplayerxy VAR_0x8004, VAR_0x8005
+    goto_if_eq VAR_0x8004, 28, UnderpassRuins_AnorithCradily_AnorithKrookodileManiacRunAlternate
+    applymovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC, UnderpassRuins_AnorithCradily_Movement_KrookodileManiacRun
+    waitmovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC
+    return
+
+UnderpassRuins_AnorithCradily_AnorithKrookodileManiacRunAlternate:
+    applymovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC, UnderpassRuins_AnorithCradily_Movement_KrookodileManiacRunAlternate
+    waitmovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC
+    return
+
+UnderpassRuins_AnorithCradily_Movement_KrookodileManiacRun:
+    .rept 6
+    walk_down
+    .endr
+    walk_left
+    .rept 7
+    walk_down
+    .endr
+    step_end
+
+UnderpassRuins_AnorithCradily_Movement_KrookodileManiacRunAlternate:
+    walk_left
+    .rept 13
+    walk_down
+    .endr
+    step_end

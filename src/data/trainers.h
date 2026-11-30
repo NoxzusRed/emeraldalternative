@@ -53134,3 +53134,84 @@ F_TRAINER_FEMALE |
             },
         },
     },
+#line 21752
+    [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_SILAS] =
+    {
+#line 21753
+        .trainerName = _("SILAS"),
+#line 21754
+        .trainerClass = TRAINER_CLASS_RUIN_MANIAC,
+#line 21755
+        .trainerPic = TRAINER_PIC_RUIN_MANIAC,
+        .encounterMusic_gender =
+#line 21757
+            TRAINER_ENCOUNTER_MUSIC_HIKER,
+#line 21758
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 21759
+        .aiFlags = AI_FLAG_BASIC_TRAINER,
+        .partySize = 3,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 21761
+            .species = SPECIES_EXCADRILL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 21764
+            .ev = TRAINER_PARTY_EVS(252, 180, 180, 0, 0, 180),
+#line 21763
+            .iv = TRAINER_PARTY_IVS(24, 24, 24, 24, 24, 24),
+#line 21762
+            .lvl = 66,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            .moves = {
+#line 21765
+                MOVE_DIG,
+                MOVE_IRON_HEAD,
+                MOVE_STONE_EDGE,
+                MOVE_HONE_CLAWS,
+            },
+            },
+            {
+#line 21770
+            .species = SPECIES_GARGANACL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 21773
+            .ev = TRAINER_PARTY_EVS(252, 180, 180, 0, 0, 180),
+#line 21772
+            .iv = TRAINER_PARTY_IVS(24, 24, 24, 24, 24, 24),
+#line 21771
+            .lvl = 66,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            .moves = {
+#line 21774
+                MOVE_STONE_EDGE,
+                MOVE_HAMMER_ARM,
+                MOVE_HEAVY_SLAM,
+                MOVE_ICE_PUNCH,
+            },
+            },
+            {
+#line 21779
+            .species = SPECIES_METAGROSS,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 21782
+            .ev = TRAINER_PARTY_EVS(252, 64, 126, 0, 0, 180),
+#line 21781
+            .iv = TRAINER_PARTY_IVS(24, 24, 24, 24, 24, 24),
+#line 21780
+            .lvl = 68,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            .moves = {
+#line 21783
+                MOVE_METEOR_MASH,
+                MOVE_ZEN_HEADBUTT,
+                MOVE_EARTHQUAKE,
+                MOVE_BULLET_PUNCH,
+            },
+            },
+        },
+    },
