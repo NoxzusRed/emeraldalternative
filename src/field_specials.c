@@ -1704,7 +1704,7 @@ u16 GetMysteryGiftCardStat(void)
 bool8 BufferTMHMMoveName(void)
 {
     if ((gSpecialVar_0x8004 >= ITEM_TM01 && gSpecialVar_0x8004 <= ITEM_HM08)
-        || gSpecialVar_0x8004 == ITEM_TM101)
+        || (gSpecialVar_0x8004 >= ITEM_TM101 && gSpecialVar_0x8004 <= ITEM_TM103))
     {
         StringCopy(gStringVar2, GetMoveName(ItemIdToBattleMoveId(gSpecialVar_0x8004)));
         return TRUE;

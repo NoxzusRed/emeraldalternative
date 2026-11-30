@@ -107,7 +107,8 @@
 #define FOREACH_TM(F) \
     FOREACH_TM_ORIGINAL(F) \
     F(VACUUM_WAVE) \
-    F(HYPER_VOICE)
+    F(HYPER_VOICE) \
+    F(ROOST)
 
 #define FOREACH_HM(F) \
     F(CUT) \

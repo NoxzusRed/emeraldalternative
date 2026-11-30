@@ -106,6 +106,7 @@ enum
 
     // Do not renumber existing HMs when adding TM101.
     ITEM_TM_VACUUM_WAVE = ITEM_TM101,
+    ITEM_TM_ROOST = ITEM_TM103,
 };
 #undef ENUM_TM
 #undef ENUM_HM
