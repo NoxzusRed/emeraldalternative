@@ -76,6 +76,9 @@ $(TILESETGFXDIR)/secondary/pokemon_center/tiles.4bpp: %.4bpp: %.png
 $(TILESETGFXDIR)/secondary/cave/tiles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 425 -Wnum_tiles
 
+$(TILESETGFXDIR)/secondary/ruins/tiles.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 425 -Wnum_tiles
+
 $(TILESETGFXDIR)/secondary/pokemon_school/tiles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 278 -Wnum_tiles
 
