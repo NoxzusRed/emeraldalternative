@@ -216,6 +216,7 @@ UnderpassRuins_AnorithCradily_EventScript_CradilyFossil::
     lock
     giveitem ITEM_ROOT_FOSSIL
     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_UNDERPASS_LOWER_FOREST_EXPLORED
     removeobject LOCALID_UNDERPASS_CRADILY_FOSSIL
     closemessage
 UnderpassRuins_AnorithCradily_FossilCollapse:
@@ -549,6 +550,7 @@ UnderpassRuins_AnorithCradily_AnorithSilasAfter:
 UnderpassRuins_AnorithCradily_TakeAnorithFossil:
     giveitem ITEM_CLAW_FOSSIL
     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_UNDERPASS_UPPER_FOREST_EXPLORED
     removeobject LOCALID_UNDERPASS_ANORITH_FOSSIL
     closemessage
     goto UnderpassRuins_AnorithCradily_FossilCollapse

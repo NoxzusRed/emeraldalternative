@@ -136,7 +136,6 @@ u16 DesertUnderpass_StartRuinsVisit(void)
         return FALSE;
 
     destination = &sRuinsDestinations[i];
-    FlagSet(destination->exploredFlag);
     SetWarpDestinationToMapWarp(MAP_GROUP(destination->map), MAP_NUM(destination->map), destination->warpId);
     DoWarp();
     ResetInitialPlayerAvatarState();
