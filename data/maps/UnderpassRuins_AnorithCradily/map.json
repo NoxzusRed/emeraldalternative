@@ -25,7 +25,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UnderpassRuins_AnorithCradily_EventScript_MegaGolurk",
-      "flag": "FLAG_HIDE_CRADILY_MEGA_GOLURK",
+      "flag": "FLAG_TEMP_C",
       "local_id": "LOCALID_UNDERPASS_CRADILY_MEGA_GOLURK"
     },
     {
@@ -132,7 +132,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
-      "script": "Common_EventScript_FindItem",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithSunStone",
       "flag": "FLAG_TEMP_7"
     },
     {
@@ -145,7 +145,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
-      "script": "Common_EventScript_FindItem",
+      "script": "UnderpassRuins_AnorithCradily_EventScript_CradilySunStone",
       "flag": "FLAG_TEMP_B"
     },
     {

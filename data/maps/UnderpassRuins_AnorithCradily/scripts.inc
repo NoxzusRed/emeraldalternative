@@ -6,7 +6,7 @@ UnderpassRuins_AnorithCradily_MapScripts::
 @ VAR_TEMP_0: 0 = uninitialized, 1 = Cradily (warp 0), 2 = Anorith (warp 1).
 
 UnderpassRuins_AnorithCradily_OnTransition:
-    goto_if_ne VAR_TEMP_0, 0, UnderpassRuins_AnorithCradily_OnTransitionEnd
+    goto_if_ne VAR_TEMP_0, 0, UnderpassRuins_AnorithCradily_RestoreVisit
     call UnderpassRuins_AnorithCradily_HideSectionObjects
     specialvar VAR_RESULT, GetCurrentMapWarpId
     goto_if_eq VAR_RESULT, 0, UnderpassRuins_AnorithCradily_EnterCradily
@@ -19,16 +19,16 @@ UnderpassRuins_AnorithCradily_EnterAnorith:
     clearflag FLAG_TEMP_4 @ (28, 25)
     clearflag FLAG_TEMP_5 @ (67, 27)
     clearflag FLAG_TEMP_6 @ (67, 25)
-    clearflag FLAG_TEMP_7 @ (60, 35)
+    call_if_unset FLAG_UNDERPASS_ANORITH_SUN_STONE_COLLECTED, UnderpassRuins_AnorithCradily_ShowAnorithSunStone
     end
 
 UnderpassRuins_AnorithCradily_EnterCradily:
     setvar VAR_TEMP_0, 1
-    call_if_unset FLAG_CRADILY_GOLURK_WEST_DEFEATED, UnderpassRuins_AnorithCradily_ShowGolurkWest
-    call_if_unset FLAG_CRADILY_GOLURK_CENTER_DEFEATED, UnderpassRuins_AnorithCradily_ShowGolurkCenter
-    call_if_unset FLAG_CRADILY_GOLURK_EAST_DEFEATED, UnderpassRuins_AnorithCradily_ShowGolurkEast
-    call UnderpassRuins_AnorithCradily_TryActivateMegaGolurk
-    clearflag FLAG_TEMP_B @ (61, 58)
+    clearflag FLAG_TEMP_8 @ (9, 39)
+    clearflag FLAG_TEMP_9 @ (40, 33)
+    clearflag FLAG_TEMP_A @ (75, 49)
+    clearflag FLAG_TEMP_C @ (40, 15)
+    call_if_unset FLAG_UNDERPASS_CRADILY_SUN_STONE_COLLECTED, UnderpassRuins_AnorithCradily_ShowCradilySunStone
     end
 
 UnderpassRuins_AnorithCradily_HideSectionObjects:
@@ -43,20 +43,18 @@ UnderpassRuins_AnorithCradily_HideSectionObjects:
     setflag FLAG_TEMP_B @ (61, 58)
     return
 
-UnderpassRuins_AnorithCradily_OnTransitionEnd:
+@ Internal warps 2 and 3 preserve temporary flags, but reload object templates.
+UnderpassRuins_AnorithCradily_RestoreVisit:
+    call_if_eq VAR_TEMP_0, 1, UnderpassRuins_AnorithCradily_TryActivateMegaGolurk
     end
 
-@ Keep the section visibility flags separate from the saved battle progress.
-UnderpassRuins_AnorithCradily_ShowGolurkWest:
-    clearflag FLAG_TEMP_8
+@ Item visibility is temporary; pickup progress is saved permanently.
+UnderpassRuins_AnorithCradily_ShowAnorithSunStone:
+    clearflag FLAG_TEMP_7
     return
 
-UnderpassRuins_AnorithCradily_ShowGolurkCenter:
-    clearflag FLAG_TEMP_9
-    return
-
-UnderpassRuins_AnorithCradily_ShowGolurkEast:
-    clearflag FLAG_TEMP_A
+UnderpassRuins_AnorithCradily_ShowCradilySunStone:
+    clearflag FLAG_TEMP_B
     return
 
 @ Remove successful encounters before the field fades back in.
@@ -78,25 +76,22 @@ UnderpassRuins_AnorithCradily_RemoveDefeatedGolurk:
     return
 
 UnderpassRuins_AnorithCradily_RemoveGolurkWest:
-    setflag FLAG_CRADILY_GOLURK_WEST_DEFEATED
     setflag FLAG_TEMP_8
     removeobject LOCALID_UNDERPASS_CRADILY_GOLURK_WEST
     return
 
 UnderpassRuins_AnorithCradily_RemoveGolurkCenter:
-    setflag FLAG_CRADILY_GOLURK_CENTER_DEFEATED
     setflag FLAG_TEMP_9
     removeobject LOCALID_UNDERPASS_CRADILY_GOLURK_CENTER
     return
 
 UnderpassRuins_AnorithCradily_RemoveGolurkEast:
-    setflag FLAG_CRADILY_GOLURK_EAST_DEFEATED
     setflag FLAG_TEMP_A
     removeobject LOCALID_UNDERPASS_CRADILY_GOLURK_EAST
     return
 
 UnderpassRuins_AnorithCradily_RemoveMegaGolurk:
-    setflag FLAG_HIDE_CRADILY_MEGA_GOLURK
+    setflag FLAG_TEMP_C
     removeobject LOCALID_UNDERPASS_CRADILY_MEGA_GOLURK
     return
 
@@ -120,9 +115,9 @@ UnderpassRuins_AnorithCradily_EventScript_GolurkEast::
 
 UnderpassRuins_AnorithCradily_GolurkDefeated:
     call UnderpassRuins_AnorithCradily_RemoveDefeatedGolurk
-    goto_if_unset FLAG_CRADILY_GOLURK_WEST_DEFEATED, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
-    goto_if_unset FLAG_CRADILY_GOLURK_CENTER_DEFEATED, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
-    goto_if_unset FLAG_CRADILY_GOLURK_EAST_DEFEATED, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
+    goto_if_unset FLAG_TEMP_8, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
+    goto_if_unset FLAG_TEMP_9, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
+    goto_if_unset FLAG_TEMP_A, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
     call UnderpassRuins_AnorithCradily_TryActivateMegaGolurk
     setvar VAR_0x8004, 3
     setvar VAR_0x8005, 3
@@ -146,20 +141,23 @@ UnderpassRuins_AnorithCradily_ShakeAfterGolurk:
     end
 
 @ The boss is outside the object spawn range of all three guardians.
-@ Updating its template here also preserves the movement on subsequent visits.
+@ Reapply its movement after internal warps, but never carry it into a new visit.
 UnderpassRuins_AnorithCradily_TryActivateMegaGolurk:
-    goto_if_unset FLAG_CRADILY_GOLURK_WEST_DEFEATED, UnderpassRuins_AnorithCradily_Return
-    goto_if_unset FLAG_CRADILY_GOLURK_CENTER_DEFEATED, UnderpassRuins_AnorithCradily_Return
-    goto_if_unset FLAG_CRADILY_GOLURK_EAST_DEFEATED, UnderpassRuins_AnorithCradily_Return
+    goto_if_ne VAR_TEMP_0, 1, UnderpassRuins_AnorithCradily_Return
+    goto_if_set FLAG_TEMP_C, UnderpassRuins_AnorithCradily_Return
+    goto_if_unset FLAG_TEMP_8, UnderpassRuins_AnorithCradily_Return
+    goto_if_unset FLAG_TEMP_9, UnderpassRuins_AnorithCradily_Return
+    goto_if_unset FLAG_TEMP_A, UnderpassRuins_AnorithCradily_Return
     setobjectmovementtype LOCALID_UNDERPASS_CRADILY_MEGA_GOLURK, MOVEMENT_TYPE_WALK_IN_PLACE_DOWN
 UnderpassRuins_AnorithCradily_Return:
     return
 
 UnderpassRuins_AnorithCradily_EventScript_MegaGolurk::
     lockall
-    goto_if_unset FLAG_CRADILY_GOLURK_WEST_DEFEATED, UnderpassRuins_AnorithCradily_MegaGolurkDormant
-    goto_if_unset FLAG_CRADILY_GOLURK_CENTER_DEFEATED, UnderpassRuins_AnorithCradily_MegaGolurkDormant
-    goto_if_unset FLAG_CRADILY_GOLURK_EAST_DEFEATED, UnderpassRuins_AnorithCradily_MegaGolurkDormant
+    goto_if_ne VAR_TEMP_0, 1, UnderpassRuins_AnorithCradily_MegaGolurkDormant
+    goto_if_unset FLAG_TEMP_8, UnderpassRuins_AnorithCradily_MegaGolurkDormant
+    goto_if_unset FLAG_TEMP_9, UnderpassRuins_AnorithCradily_MegaGolurkDormant
+    goto_if_unset FLAG_TEMP_A, UnderpassRuins_AnorithCradily_MegaGolurkDormant
     playmoncry SPECIES_GOLURK_MEGA, CRY_MODE_NORMAL
     waitmoncry
     setwildbattle SPECIES_GOLURK_MEGA, 70
@@ -183,3 +181,20 @@ UnderpassRuins_AnorithCradily_MegaGolurkDormant:
 
 UnderpassRuins_AnorithCradily_Text_MegaGolurkDormant:
     .string "Does not respond.$"
+
+@ Use the standard item-ball pickup, then save the permanent pickup flag only
+@ if the temporary object flag was set (the ball was successfully removed).
+UnderpassRuins_AnorithCradily_EventScript_AnorithSunStone::
+    callnative GetItemBallIdAndAmountFromTemplate
+    finditem VAR_RESULT VAR_0x8009
+    goto_if_unset FLAG_TEMP_7, UnderpassRuins_AnorithCradily_ItemPickupEnd
+    setflag FLAG_UNDERPASS_ANORITH_SUN_STONE_COLLECTED
+    end
+
+UnderpassRuins_AnorithCradily_EventScript_CradilySunStone::
+    callnative GetItemBallIdAndAmountFromTemplate
+    finditem VAR_RESULT VAR_0x8009
+    goto_if_unset FLAG_TEMP_B, UnderpassRuins_AnorithCradily_ItemPickupEnd
+    setflag FLAG_UNDERPASS_CRADILY_SUN_STONE_COLLECTED
+UnderpassRuins_AnorithCradily_ItemPickupEnd:
+    end
