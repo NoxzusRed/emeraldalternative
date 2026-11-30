@@ -39,7 +39,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_DESERT_UNDERPASS_SCIENTIST"
     }
   ],
   "warp_events": [
@@ -49,6 +50,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE114_FOSSIL_MANIACS_TUNNEL",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 132,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
