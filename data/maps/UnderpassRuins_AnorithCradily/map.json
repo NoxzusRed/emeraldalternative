@@ -1,7 +1,7 @@
 {
-  "id": "MAP_UNDERPASS_RUINS_CRADILY",
-  "name": "UnderpassRuins_Cradily",
-  "layout": "LAYOUT_UNDERPASS_RUINS_CRADILY",
+  "id": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
+  "name": "UnderpassRuins_AnorithCradily",
+  "layout": "LAYOUT_UNDERPASS_RUINS_ANORITH_CRADILY",
   "music": "MUS_DUMMY",
   "region_map_section": "MAPSEC_DESERT_UNDERPASS",
   "requires_flash": false,
