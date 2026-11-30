@@ -944,6 +944,11 @@ void ShowFieldMessageStringVar4(void)
     ShowFieldMessage(gStringVar4);
 }
 
+u16 GetCurrentMapWarpId(void)
+{
+    return (u16)gSaveBlock1Ptr->location.warpId;
+}
+
 void StorePlayerCoordsInVars(void)
 {
     gSpecialVar_0x8004 = gSaveBlock1Ptr->pos.x;

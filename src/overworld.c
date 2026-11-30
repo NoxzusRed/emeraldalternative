@@ -1016,7 +1016,15 @@ static void LoadMapFromWarp(bool32 a1)
 
     CheckLeftFriendsSecretBase();
     TrySetMapSaveWarpStatus();
-    ClearTempFieldEventData();
+    // Warps 2 and 3 remain within the same ruins visit.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERPASS_RUINS_ANORITH_CRADILY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDERPASS_RUINS_ANORITH_CRADILY)
+     && gLastUsedWarp.mapGroup == gSaveBlock1Ptr->location.mapGroup
+     && gLastUsedWarp.mapNum == gSaveBlock1Ptr->location.mapNum
+     && (gSaveBlock1Ptr->location.warpId == 2 || gSaveBlock1Ptr->location.warpId == 3))
+        ClearTempFieldEventDataPreserveMapState();
+    else
+        ClearTempFieldEventData();
     ResetDexNavSearch();
     // reset hours override on every warp
     sHoursOverride = 0; 

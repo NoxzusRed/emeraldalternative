@@ -587,3 +587,4 @@ def_special PwtBeginRegistration
 	def_special PwtBufferLastWins
 	def_special PwtSaveResult
 	def_special PwtOpponentCanWalk
+	def_special GetCurrentMapWarpId
