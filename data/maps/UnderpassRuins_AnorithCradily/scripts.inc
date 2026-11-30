@@ -202,6 +202,15 @@ UnderpassRuins_AnorithCradily_EventScript_CradilyFossil::
     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
     removeobject LOCALID_UNDERPASS_CRADILY_FOSSIL
     closemessage
+    @ Use the original Mirage Tower collapse effects without its story flags.
+    setvar VAR_0x8004, 1
+    setvar VAR_0x8005, 1
+    setvar VAR_0x8006, 32
+    setvar VAR_0x8007, 2
+    special ShakeCamera
+    waitstate
+    special DoMirageTowerCeilingCrumble
+    waitstate
     warp MAP_DESERT_UNDERPASS, 1
     waitstate
     end
