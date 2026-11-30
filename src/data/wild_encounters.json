@@ -12962,7 +12962,7 @@
           "map": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
           "base_label": "gUnderpassRuins_AnorithCradily",
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 4,
             "mons": [
               {
                 "min_level": 55,
