@@ -14336,6 +14336,21 @@ const struct Item gItemsInfo[] =
         .secondaryId = MOVE_ROOST,
     },
 
+    [ITEM_TM104] =
+    {
+        .name = _("TM104"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Drains the foe's\n"
+            "HP to restore the\n"
+            "user's own HP."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+        .secondaryId = MOVE_LEECH_LIFE,
+    },
+
     [ITEM_GOLURKITE] =
     {
         .name = _("Golurkite"),

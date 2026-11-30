@@ -104,9 +104,11 @@ enum
     ENUM_HM_START_ = ITEM_HM01 - 1,
     FOREACH_HM(ENUM_HM)
 
-    // Do not renumber existing HMs when adding TM101.
+    // Extra TMs use explicit IDs to preserve existing items and HMs.
     ITEM_TM_VACUUM_WAVE = ITEM_TM101,
+    ITEM_TM_HYPER_VOICE = ITEM_TM102,
     ITEM_TM_ROOST = ITEM_TM103,
+    ITEM_TM_LEECH_LIFE = ITEM_TM104,
 };
 #undef ENUM_TM
 #undef ENUM_HM

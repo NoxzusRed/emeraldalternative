@@ -1003,7 +1003,8 @@
 // LEGEND PLATE
 
 #define ITEM_GOLURKITE 832
-#define ITEMS_COUNT 833
+#define ITEM_TM104 833
+#define ITEMS_COUNT 834
 #define ITEM_FIELD_ARROW ITEMS_COUNT
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations
@@ -1033,7 +1034,7 @@
 #define MAIL_NONE 0xFF
 #define ITEM_TO_MULCH(itemId)(((itemId) - ITEM_GROWTH_MULCH) + 1)
 
-#define NUM_TECHNICAL_MACHINES 103
+#define NUM_TECHNICAL_MACHINES 104
 #define NUM_HIDDEN_MACHINES 8
 
 #define MAX_BAG_ITEM_CAPACITY         999
