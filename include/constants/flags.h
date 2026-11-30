@@ -83,10 +83,10 @@
 #define FLAG_HIDE_ROUTE112_RESCUED_HIKER		    0x46 //
 #define FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER	    0x47 //
 #define FLAG_HIDE_ROUTE111_EAST_KROOKODILE   		0x48 //
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
+#define FLAG_CRADILY_GOLURK_WEST_DEFEATED 0x49
+#define FLAG_CRADILY_GOLURK_CENTER_DEFEATED 0x4A
+#define FLAG_CRADILY_GOLURK_EAST_DEFEATED 0x4B
+#define FLAG_HIDE_CRADILY_MEGA_GOLURK 0x4C
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
@@ -1648,7 +1648,8 @@
 #define FLAG_STORING_ITEMS_IN_PYRAMID_BAG       (SPECIAL_FLAGS_START + 0x4)
 #define FLAG_SAFE_FOLLOWER_MOVEMENT             (SPECIAL_FLAGS_START + 0x5) // When set, applymovement does not put the follower inside a pokeball
                                                                             // Also, scripted movements on the player will move follower(s), too
-// FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
+#define FLAG_BATTLE_NO_CATCHING                 (SPECIAL_FLAGS_START + 0x6)
+// FLAG_SPECIAL_FLAG_0x4007 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
 #define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
 

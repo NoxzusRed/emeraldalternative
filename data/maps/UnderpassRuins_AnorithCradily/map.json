@@ -24,8 +24,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_MegaGolurk",
+      "flag": "FLAG_HIDE_CRADILY_MEGA_GOLURK",
+      "local_id": "LOCALID_UNDERPASS_CRADILY_MEGA_GOLURK"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
@@ -37,8 +38,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_A"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_GolurkEast",
+      "flag": "FLAG_TEMP_A",
+      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_EAST"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
@@ -50,8 +52,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_9"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_GolurkCenter",
+      "flag": "FLAG_TEMP_9",
+      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_CENTER"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLURK)",
@@ -63,8 +66,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_8"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_GolurkWest",
+      "flag": "FLAG_TEMP_8",
+      "local_id": "LOCALID_UNDERPASS_CRADILY_GOLURK_WEST"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_RUIN_MANIAC",
