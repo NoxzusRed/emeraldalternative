@@ -86,20 +86,21 @@
       "flag": "FLAG_ITEM_ROUTE_111_EAST_BOTTLE_CAP"
     },
     {
+      "local_id": "LOCALID_ROUTE111_EAST_KROOKODILE",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(KROOKODILE)",
       "x": 16,
       "y": 105,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route111_East_EventScript_Krookodile",
-      "flag": "FLAG_HIDE_ROUTE111_EAST_KROOKODILE",
-      "local_id": "LOCALID_ROUTE111_EAST_KROOKODILE"
+      "flag": "FLAG_HIDE_ROUTE111_EAST_KROOKODILE"
     },
     {
+      "local_id": "LOCALID_ROUTE111_EAST_HIKER",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
       "x": 16,
       "y": 108,
@@ -110,8 +111,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route111_East_EventScript_Hiker",
-      "flag": "FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER",
-      "local_id": "LOCALID_ROUTE111_EAST_HIKER"
+      "flag": "FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER"
     }
   ],
   "warp_events": [

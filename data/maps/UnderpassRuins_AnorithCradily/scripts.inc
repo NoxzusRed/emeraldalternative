@@ -139,8 +139,6 @@ UnderpassRuins_AnorithCradily_ShakeAfterGolurk:
     releaseall
     end
 
-@ The boss is outside the object spawn range of all three guardians.
-@ Reapply its movement after internal warps, but never carry it into a new visit.
 UnderpassRuins_AnorithCradily_TryActivateMegaGolurk:
     goto_if_ne VAR_TEMP_0, 1, UnderpassRuins_AnorithCradily_Return
     goto_if_set FLAG_TEMP_C, UnderpassRuins_AnorithCradily_Return

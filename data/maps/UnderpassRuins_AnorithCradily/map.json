@@ -2,7 +2,7 @@
   "id": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
   "name": "UnderpassRuins_AnorithCradily",
   "layout": "LAYOUT_UNDERPASS_RUINS_ANORITH_CRADILY",
-  "music": "MUS_DUMMY",
+  "music": "MUS_PETALBURG_WOODS",
   "region_map_section": "MAPSEC_DESERT_UNDERPASS",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -175,6 +175,7 @@
       "flag": "FLAG_TEMP_5"
     },
     {
+      "local_id": "LOCALID_UNDERPASS_CRADILY_FOSSIL",
       "graphics_id": "OBJ_EVENT_GFX_FOSSIL",
       "x": 40,
       "y": 6,
@@ -185,8 +186,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UnderpassRuins_AnorithCradily_EventScript_CradilyFossil",
-      "flag": "0",
-      "local_id": "LOCALID_UNDERPASS_CRADILY_FOSSIL"
+      "flag": "0"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FOSSIL",
