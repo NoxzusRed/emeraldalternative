@@ -39,6 +39,7 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_Cave(u16);
+static void TilesetAnim_Ruins(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
 static void TilesetAnim_BikeShop(u16);
@@ -71,6 +72,7 @@ static void QueueAnimTiles_Pacifidlog_WaterCurrents(u8);
 static void QueueAnimTiles_Sootopolis_StormyWater(u16);
 static void QueueAnimTiles_Underwater_Seaweed(u8);
 static void QueueAnimTiles_Cave_Lava(u16);
+static void QueueAnimTiles_Ruins_Lava(u16);
 static void QueueAnimTiles_BattleFrontierOutsideWest_Flag(u16);
 static void QueueAnimTiles_BattleFrontierOutsideNorth_Flag(u16);
 static void QueueAnimTiles_BattleFrontierOutsideEast_Flag(u16);
@@ -342,6 +344,18 @@ const u16 *const gTilesetAnims_Lavaridge_Cave_Lava[] = {
     gTilesetAnims_Lavaridge_Cave_Lava_Frame1,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame2,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame3
+};
+
+static const u16 sTilesetAnims_Ruins_Lava_Frame0[] = INCBIN_U16("data/tilesets/secondary/ruins/anim/lava/0.4bpp");
+static const u16 sTilesetAnims_Ruins_Lava_Frame1[] = INCBIN_U16("data/tilesets/secondary/ruins/anim/lava/1.4bpp");
+static const u16 sTilesetAnims_Ruins_Lava_Frame2[] = INCBIN_U16("data/tilesets/secondary/ruins/anim/lava/2.4bpp");
+static const u16 sTilesetAnims_Ruins_Lava_Frame3[] = INCBIN_U16("data/tilesets/secondary/ruins/anim/lava/3.4bpp");
+
+static const u16 *const sTilesetAnims_Ruins_Lava[] = {
+    sTilesetAnims_Ruins_Lava_Frame0,
+    sTilesetAnims_Ruins_Lava_Frame1,
+    sTilesetAnims_Ruins_Lava_Frame2,
+    sTilesetAnims_Ruins_Lava_Frame3
 };
 
 const u16 gTilesetAnims_EverGrande_Flowers_Frame0[] = INCBIN_U16("data/tilesets/secondary/ever_grande/anim/flowers/0.4bpp");
@@ -830,6 +844,13 @@ void InitTilesetAnim_Cave(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Cave;
 }
 
+void InitTilesetAnim_Ruins(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Ruins;
+}
+
 void InitTilesetAnim_EliteFour(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -981,6 +1002,12 @@ static void TilesetAnim_Cave(u16 timer)
         QueueAnimTiles_Cave_Lava(timer / 16);
 }
 
+static void TilesetAnim_Ruins(u16 timer)
+{
+    if (timer % 16 == 1)
+        QueueAnimTiles_Ruins_Lava(timer / 16);
+}
+
 static void TilesetAnim_BattleFrontierOutsideWest(u16 timer)
 {
     if (timer % 8 == 0)
@@ -1081,6 +1108,12 @@ static void QueueAnimTiles_Cave_Lava(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_Lavaridge_Cave_Lava);
     AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Cave_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 416)), 4 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_Ruins_Lava(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_Ruins_Lava);
+    AppendTilesetAnimToBuffer(sTilesetAnims_Ruins_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 416)), 4 * TILE_SIZE_4BPP);
 }
 
 static void QueueAnimTiles_Dewford_Flag(u16 timer)

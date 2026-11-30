@@ -25,6 +25,7 @@ void InitTilesetAnim_BattleFrontierOutsideNorth(void);
 void InitTilesetAnim_BattleFrontierOutsideEast(void);
 void InitTilesetAnim_Building(void);
 void InitTilesetAnim_Cave(void);
+void InitTilesetAnim_Ruins(void);
 void InitTilesetAnim_BikeShop(void);
 void InitTilesetAnim_Underwater(void);
 void InitTilesetAnim_SootopolisGym(void);
