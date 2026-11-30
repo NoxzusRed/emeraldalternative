@@ -21,6 +21,7 @@ MauvilleCity_TMShop_EventScript_Clerk::
 
 	.align 2
 MauvilleCity_TMShop_Clerk:
+	.2byte ITEM_TM40
 	.2byte ITEM_TM58
 	.2byte ITEM_TM59
 	.2byte ITEM_TM65
