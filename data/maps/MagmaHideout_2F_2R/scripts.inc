@@ -76,3 +76,37 @@ MagmaHideout_2F_2R_Text_Grunt8PostBattle:
 	.string "I'm getting this feeling that our plan\n"
 	.string "is going to end in failure…$"
 
+MagmaHideout_2F_2R_EventScript_MusharnaHeal::
+    lock
+    faceplayer
+    playmoncry SPECIES_MUSHARNA, CRY_MODE_NORMAL
+    msgbox MagmaHideout_2F_2R_Text_MusharnaHealQuestion, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, MagmaHideout_2F_2R_EventScript_MusharnaHealYes
+    goto MagmaHideout_2F_2R_EventScript_MusharnaHealNo
+    end
+
+MagmaHideout_2F_2R_EventScript_MusharnaHealYes::
+    closemessage
+    waitmoncry
+    call Common_EventScript_OutOfCenterPartyHeal
+    playmoncry SPECIES_MUSHARNA, CRY_MODE_NORMAL
+    msgbox MagmaHideout_2F_2R_Text_MusharnaHealDone, MSGBOX_DEFAULT
+    release
+    end
+
+MagmaHideout_2F_2R_EventScript_MusharnaHealNo::
+    closemessage
+    waitmoncry
+    playmoncry SPECIES_MUSHARNA, CRY_MODE_NORMAL
+    msgbox MagmaHideout_2F_2R_Text_MusharnaHealDecline, MSGBOX_DEFAULT
+    release
+    end
+
+MagmaHideout_2F_2R_Text_MusharnaHealQuestion:
+    .string "Muuun...?$"
+
+MagmaHideout_2F_2R_Text_MusharnaHealDone:
+    .string "Mushaaa!$"
+
+MagmaHideout_2F_2R_Text_MusharnaHealDecline:
+    .string "Muuu...$"

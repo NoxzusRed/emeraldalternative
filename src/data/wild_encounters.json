@@ -1463,12 +1463,12 @@
             "mons": [
               {
                 "min_level": 14,
-                "max_level": 14,
+                "max_level": 15,
                 "species": "SPECIES_POOCHYENA"
               },
               {
                 "min_level": 14,
-                "max_level": 14,
+                "max_level": 16,
                 "species": "SPECIES_ROSELIA"
               },
               {
@@ -1483,7 +1483,7 @@
               },
               {
                 "min_level": 14,
-                "max_level": 14,
+                "max_level": 15,
                 "species": "SPECIES_MARILL"
               },
               {
@@ -1493,13 +1493,13 @@
               },
               {
                 "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_VENONAT"
+                "max_level": 15,
+                "species": "SPECIES_FLABEBE_YELLOW"
               },
               {
-                "min_level": 15,
+                "min_level": 14,
                 "max_level": 15,
-                "species": "SPECIES_VENONAT"
+                "species": "SPECIES_FLABEBE_WHITE"
               },
               {
                 "min_level": 14,
@@ -5134,6 +5134,71 @@
         {
           "map": "MAP_ROUTE129",
           "base_label": "gRoute129",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_ORANGE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_BLUE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_RED"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_RED"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_YELLOW"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_YELLOW"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_WHITE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_WHITE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_WHITE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_WHITE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_WHITE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_FLOETTE_WHITE"
+              }
+            ]
+          },
           "water_mons": {
             "encounter_rate": 4,
             "mons": [
@@ -7157,27 +7222,27 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_FLABEBE_RED"
+                "species": "SPECIES_VENONAT"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_FLABEBE_ORANGE"
+                "species": "SPECIES_VENONAT"
               },
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_FLABEBE_YELLOW"
+                "species": "SPECIES_VENONAT"
               },
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_FLABEBE_WHITE"
+                "species": "SPECIES_VENONAT"
               },
               {
                 "min_level": 29,
                 "max_level": 29,
-                "species": "SPECIES_FLABEBE_BLUE"
+                "species": "SPECIES_VENONAT"
               }
             ]
           },
@@ -9344,32 +9409,32 @@
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_SCATTERBUG"
+                "species": "SPECIES_FLABEBE_RED"
               },
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_SCATTERBUG"
+                "species": "SPECIES_FLABEBE_RED"
               },
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_ZIGZAGOON"
+                "species": "SPECIES_FLABEBE_RED"
               },
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_EEVEE"
+                "species": "SPECIES_FLABEBE_RED"
               },
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_SCATTERBUG"
+                "species": "SPECIES_FLABEBE_RED"
               },
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_SCATTERBUG"
+                "species": "SPECIES_FLABEBE_RED"
               }
             ]
           },

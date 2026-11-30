@@ -21390,13 +21390,11 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Absorb
 - Growth
 
-Hoppip @ Oran Berry
+Floette @ Oran Berry
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Absorb
+- Vine Whip
 - Fairy Wind
-- Growth
-- Leech Seed
 
 === TRAINER_EMMA ===
 Name: EMMA

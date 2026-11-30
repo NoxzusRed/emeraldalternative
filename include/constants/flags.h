@@ -78,11 +78,11 @@
 #define FLAG_RECEIVED_TM_HYPER_VOICE 				0x41 //
 #define FLAG_HIDE_PETALBURG_CITY_BEFORE_SCOTT_EEVEE_SCENE 0x42 // Hide Eevee and Girl_2 after Scott
 #define FLAG_HIDE_PETALBURG_CITY_AFTER_SCOTT_SYLVEON_SCENE 0x43 // Hide Sylveon and Girl_2 before Scott
-#define FLAG_PWT_CYNTHIA_SCENE_DONE 0x44 // Cynthia left Lounge10 for the PWT plaza
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
+#define FLAG_PWT_CYNTHIA_SCENE_DONE 				0x44 //
+#define FLAG_ROUTE112_SHORTCUT_OPEN    				0x45 //
+#define FLAG_HIDE_ROUTE112_RESCUED_HIKER		    0x46 //
+#define FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER	    0x47 //
+#define FLAG_HIDE_ROUTE111_EAST_KROOKODILE   		0x48 //
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag
@@ -1273,11 +1273,11 @@
 #define FLAG_ITEM_ROUTE_114_FULL_HEAL                               0x4C4 //
 #define FLAG_ITEM_ROUTE_102_ANTIDOTE                                0x4C5 //
 #define FLAG_ITEM_ROUTE_104_POTION_2                                0x4C6 //
-#define FLAG_HIDE_ROUTE111_EAST_KROOKODILE                         0x4C7
-#define FLAG_HIDE_ROUTE111_EAST_RESCUED_HIKER                       0x4C8
-#define FLAG_HIDE_ROUTE112_RESCUED_HIKER                           0x4C9
-#define FLAG_ROUTE112_SHORTCUT_OPEN                                0x4CA
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
+#define FLAG_ITEM_ROUTE_129_BIG_ROOT		                        0x4C7 //
+#define FLAG_UNUSED4							                    0x4C8 //
+#define FLAG_UNUSED3                          						0x4C9 //
+#define FLAG_UNUSED2                                 				0x4CA //
+#define FLAG_UNUSED1                                				0x4CB //
 #define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
 #define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
 #define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
