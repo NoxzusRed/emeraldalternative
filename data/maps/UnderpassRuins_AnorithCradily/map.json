@@ -80,8 +80,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_4"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileManiac",
+      "flag": "FLAG_TEMP_4",
+      "local_id": "LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(FLYGON)",
@@ -93,8 +94,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonBattle",
+      "flag": "FLAG_TEMP_D",
+      "local_id": "LOCALID_UNDERPASS_ANORITH_FLYGON"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_RUIN_MANIAC",
@@ -106,8 +108,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonManiac",
+      "flag": "FLAG_TEMP_F",
+      "local_id": "LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(KROOKODILE)",
@@ -119,8 +122,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_3"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileBattle",
+      "flag": "FLAG_TEMP_3",
+      "local_id": "LOCALID_UNDERPASS_ANORITH_KROOKODILE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -158,8 +162,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_6"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionManiac",
+      "flag": "FLAG_TEMP_6",
+      "local_id": "LOCALID_UNDERPASS_ANORITH_DRAPION_MANIAC"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(DRAPION)",
@@ -171,8 +176,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_5"
+      "script": "UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionBattle",
+      "flag": "FLAG_TEMP_5",
+      "local_id": "LOCALID_UNDERPASS_ANORITH_DRAPION"
     },
     {
       "local_id": "LOCALID_UNDERPASS_CRADILY_FOSSIL",

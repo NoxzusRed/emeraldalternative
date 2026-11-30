@@ -1,6 +1,7 @@
 UnderpassRuins_AnorithCradily_MapScripts::
     map_script MAP_SCRIPT_ON_TRANSITION, UnderpassRuins_AnorithCradily_OnTransition
     map_script MAP_SCRIPT_ON_RESUME, UnderpassRuins_AnorithCradily_OnResume
+    map_script MAP_SCRIPT_ON_LOAD, UnderpassRuins_AnorithCradily_OnLoad
     .byte 0
 
 @ VAR_TEMP_0: 0 = uninitialized, 1 = Cradily (warp 0), 2 = Anorith (warp 1).
@@ -62,16 +63,19 @@ UnderpassRuins_AnorithCradily_ShowCradilyBigNugget:
 
 @ Remove successful encounters before the field fades back in.
 UnderpassRuins_AnorithCradily_OnResume:
-    call_if_set FLAG_SYS_CTRL_OBJ_DELETE, UnderpassRuins_AnorithCradily_TryRemoveDefeatedGolurk
+    call_if_set FLAG_SYS_CTRL_OBJ_DELETE, UnderpassRuins_AnorithCradily_TryRemoveDefeatedEncounter
     end
 
-UnderpassRuins_AnorithCradily_TryRemoveDefeatedGolurk:
+UnderpassRuins_AnorithCradily_TryRemoveDefeatedEncounter:
     specialvar VAR_RESULT, GetBattleOutcome
-    goto_if_eq VAR_RESULT, B_OUTCOME_WON, UnderpassRuins_AnorithCradily_RemoveDefeatedGolurk
-    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, UnderpassRuins_AnorithCradily_RemoveDefeatedGolurk
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, UnderpassRuins_AnorithCradily_RemoveDefeatedEncounter
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, UnderpassRuins_AnorithCradily_RemoveDefeatedEncounter
     return
 
-UnderpassRuins_AnorithCradily_RemoveDefeatedGolurk:
+UnderpassRuins_AnorithCradily_RemoveDefeatedEncounter:
+    goto_if_eq VAR_LAST_TALKED, LOCALID_UNDERPASS_ANORITH_FLYGON, UnderpassRuins_AnorithCradily_RemoveAnorithFlygon
+    goto_if_eq VAR_LAST_TALKED, LOCALID_UNDERPASS_ANORITH_KROOKODILE, UnderpassRuins_AnorithCradily_RemoveAnorithKrookodile
+    goto_if_eq VAR_LAST_TALKED, LOCALID_UNDERPASS_ANORITH_DRAPION, UnderpassRuins_AnorithCradily_RemoveAnorithDrapion
     goto_if_eq VAR_LAST_TALKED, LOCALID_UNDERPASS_CRADILY_GOLURK_WEST, UnderpassRuins_AnorithCradily_RemoveGolurkWest
     goto_if_eq VAR_LAST_TALKED, LOCALID_UNDERPASS_CRADILY_GOLURK_CENTER, UnderpassRuins_AnorithCradily_RemoveGolurkCenter
     goto_if_eq VAR_LAST_TALKED, LOCALID_UNDERPASS_CRADILY_GOLURK_EAST, UnderpassRuins_AnorithCradily_RemoveGolurkEast
@@ -117,7 +121,7 @@ UnderpassRuins_AnorithCradily_EventScript_GolurkEast::
     end
 
 UnderpassRuins_AnorithCradily_GolurkDefeated:
-    call UnderpassRuins_AnorithCradily_RemoveDefeatedGolurk
+    call UnderpassRuins_AnorithCradily_RemoveDefeatedEncounter
     goto_if_unset FLAG_TEMP_8, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
     goto_if_unset FLAG_TEMP_9, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
     goto_if_unset FLAG_TEMP_A, UnderpassRuins_AnorithCradily_ShakeAfterGolurk
@@ -217,7 +221,7 @@ UnderpassRuins_AnorithCradily_EventScript_CradilyFossil::
     waitstate
     end
 
-@ Anorith rescue scenes: 0 = inactive, 1 = armed, 2 = triggered.
+@ Anorith rescue scenes: 0 = inactive, 1 = armed, 2 = triggered, 3 = rescued.
 @ Internal warps preserve these variables; a new visit resets them.
 
 UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonHelp::
@@ -275,3 +279,199 @@ UnderpassRuins_AnorithCradily_AnorithHelpShake:
     setvar VAR_0x8007, 5
     special ShakeCamera
     return
+
+UnderpassRuins_AnorithCradily_RemoveAnorithFlygon:
+    setvar VAR_TEMP_1, 3
+    setflag FLAG_TEMP_D
+    removeobject LOCALID_UNDERPASS_ANORITH_FLYGON
+    return
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonBattle::
+    lockall
+    playmoncry SPECIES_FLYGON, CRY_MODE_NORMAL
+    waitmoncry
+    setwildbattle SPECIES_FLYGON, 65
+    setflag FLAG_BATTLE_NO_RUNNING
+    setflag FLAG_SYS_CTRL_OBJ_DELETE
+    dowildbattle
+    clearflag FLAG_SYS_CTRL_OBJ_DELETE
+    clearflag FLAG_BATTLE_NO_RUNNING
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, UnderpassRuins_AnorithCradily_AnorithFlygonRescued
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, UnderpassRuins_AnorithCradily_AnorithFlygonRescued
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithFlygonRescued:
+    call UnderpassRuins_AnorithCradily_RemoveAnorithFlygon
+    applymovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC, Common_Movement_FacePlayer
+    waitmovement LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithFlygonThanks, MSGBOX_DEFAULT
+    closemessage
+    setflag FLAG_TEMP_F
+    removeobject LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithFlygonManiac::
+    lockall
+    faceplayer
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithFlygonHelp, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_Text_AnorithFlygonThanks:
+    .string "Thank you for saving me!\p"
+    .string "I'm getting out of here!$"
+
+UnderpassRuins_AnorithCradily_RemoveAnorithKrookodile:
+    setvar VAR_TEMP_2, 3
+    setflag FLAG_TEMP_3
+    removeobject LOCALID_UNDERPASS_ANORITH_KROOKODILE
+    return
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileBattle::
+    lockall
+    playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
+    waitmoncry
+    setwildbattle SPECIES_KROOKODILE, 65
+    setflag FLAG_BATTLE_NO_RUNNING
+    setflag FLAG_SYS_CTRL_OBJ_DELETE
+    dowildbattle
+    clearflag FLAG_SYS_CTRL_OBJ_DELETE
+    clearflag FLAG_BATTLE_NO_RUNNING
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, UnderpassRuins_AnorithCradily_AnorithKrookodileRescued
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, UnderpassRuins_AnorithCradily_AnorithKrookodileRescued
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithKrookodileRescued:
+    call UnderpassRuins_AnorithCradily_RemoveAnorithKrookodile
+    applymovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC, Common_Movement_FacePlayer
+    waitmovement LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithKrookodileThanks, MSGBOX_DEFAULT
+    closemessage
+    setflag FLAG_TEMP_4
+    removeobject LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithKrookodileManiac::
+    lockall
+    faceplayer
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithKrookodileHelp, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_Text_AnorithKrookodileThanks:
+    .string "That was a close call! Thank you!\p"
+    .string "I'm heading back outside.$"
+
+UnderpassRuins_AnorithCradily_RemoveAnorithDrapion:
+    setvar VAR_TEMP_4, 3
+    setflag FLAG_TEMP_5
+    removeobject LOCALID_UNDERPASS_ANORITH_DRAPION
+    return
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionBattle::
+    lockall
+    playmoncry SPECIES_DRAPION, CRY_MODE_NORMAL
+    waitmoncry
+    setwildbattle SPECIES_DRAPION, 65
+    setflag FLAG_BATTLE_NO_RUNNING
+    setflag FLAG_SYS_CTRL_OBJ_DELETE
+    dowildbattle
+    clearflag FLAG_SYS_CTRL_OBJ_DELETE
+    clearflag FLAG_BATTLE_NO_RUNNING
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, UnderpassRuins_AnorithCradily_AnorithDrapionRescued
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, UnderpassRuins_AnorithCradily_AnorithDrapionRescued
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithDrapionRescued:
+    call UnderpassRuins_AnorithCradily_RemoveAnorithDrapion
+    applymovement LOCALID_UNDERPASS_ANORITH_DRAPION_MANIAC, Common_Movement_FacePlayer
+    waitmovement LOCALID_UNDERPASS_ANORITH_DRAPION_MANIAC
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithDrapionThanks, MSGBOX_DEFAULT
+    closemessage
+    goto UnderpassRuins_AnorithCradily_AnorithCheckRescues
+    end
+
+UnderpassRuins_AnorithCradily_EventScript_AnorithDrapionManiac::
+    lockall
+    faceplayer
+    goto_if_eq VAR_TEMP_4, 3, UnderpassRuins_AnorithCradily_AnorithDrapionWaiting
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithDrapionHelp, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_Text_AnorithDrapionThanks:
+    .string "Thank you! You saved me!\p"
+    .string "Please rescue the other two.\p"
+    .string "I'll work on opening a passage.$"
+
+@ The third maniac waits until both of the other rescues are complete.
+UnderpassRuins_AnorithCradily_AnorithDrapionWaiting:
+    goto_if_ne VAR_TEMP_1, 3, UnderpassRuins_AnorithCradily_AnorithStillWaiting
+    goto_if_ne VAR_TEMP_2, 3, UnderpassRuins_AnorithCradily_AnorithStillWaiting
+    goto UnderpassRuins_AnorithCradily_AnorithOpenPassage
+
+UnderpassRuins_AnorithCradily_AnorithStillWaiting:
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithStillWaiting, MSGBOX_DEFAULT
+    closemessage
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithCheckRescues:
+    goto_if_ne VAR_TEMP_1, 3, UnderpassRuins_AnorithCradily_AnorithRescueEnd
+    goto_if_ne VAR_TEMP_2, 3, UnderpassRuins_AnorithCradily_AnorithRescueEnd
+    goto UnderpassRuins_AnorithCradily_AnorithOpenPassage
+
+UnderpassRuins_AnorithCradily_AnorithRescueEnd:
+    releaseall
+    end
+
+UnderpassRuins_AnorithCradily_AnorithOpenPassage:
+    playse SE_PIN
+    applymovement LOCALID_UNDERPASS_ANORITH_DRAPION_MANIAC, Common_Movement_ExclamationMark
+    waitmovement LOCALID_UNDERPASS_ANORITH_DRAPION_MANIAC
+    msgbox UnderpassRuins_AnorithCradily_Text_AnorithAllRescued, MSGBOX_DEFAULT
+    closemessage
+    fadescreenswapbuffers FADE_TO_BLACK
+    setflag FLAG_TEMP_10
+    setflag FLAG_TEMP_6
+    removeobject LOCALID_UNDERPASS_ANORITH_DRAPION_MANIAC
+    call UnderpassRuins_AnorithCradily_AnorithApplyPassageTiles
+    special DrawWholeMapView
+    fadescreenswapbuffers FADE_FROM_BLACK
+    releaseall
+    end
+
+@ Map layouts reload on internal warps. Restore the opened passage only
+@ during this visit; a new entrance resets FLAG_TEMP_10.
+UnderpassRuins_AnorithCradily_OnLoad:
+    call_if_set FLAG_TEMP_10, UnderpassRuins_AnorithCradily_AnorithApplyPassageTiles
+    end
+
+UnderpassRuins_AnorithCradily_AnorithApplyPassageTiles:
+    setmetatile 66, 23, 0x20B, TRUE
+    setmetatile 67, 23, 0x20C, TRUE
+    setmetatile 68, 23, 0x20D, TRUE
+    setmetatile 66, 24, 0x213, TRUE
+    setmetatile 67, 24, 0x214, FALSE
+    setmetatile 68, 24, 0x215, TRUE
+    return
+
+UnderpassRuins_AnorithCradily_Text_AnorithStillWaiting:
+    .string "Please rescue the other two.\n"
+    .string "I'll work on this passage.$"
+
+UnderpassRuins_AnorithCradily_Text_AnorithAllRescued:
+    .string "What?! You've already rescued\n"
+    .string "the others?!\p"
+    .string "Wait here a moment!$"
