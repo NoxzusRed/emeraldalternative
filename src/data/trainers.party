@@ -5996,16 +5996,17 @@ EVs: 252 HP / 140 Def / 140 SpD / 126 Spe
 - Shadow Ball
 - Flamethrower
 - Hyper Voice
-- Nasty Plot
+- Ice Beam
 
 Chandelure @ Sitrus Berry
 Level: 59
+Ability: Flame Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 252 SpD
 - Shadow Ball
 - Flamethrower
 - Energy Ball
-- Confuse Ray
+- Clear Smog
 
 Dusknoir @ Sitrus Berry
 Level: 59
@@ -14688,6 +14689,7 @@ Cascoon
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
+- Harden
 
 Spewpa
 Level: 9

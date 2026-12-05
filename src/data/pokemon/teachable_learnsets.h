@@ -75062,6 +75062,7 @@ static const u16 sZoroarkHisuiTeachableLearnset[] = {
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
     MOVE_HYPER_VOICE,
+	MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IMPRISON,
     MOVE_KNOCK_OFF,

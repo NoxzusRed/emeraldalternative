@@ -14354,7 +14354,7 @@ const struct Item gItemsInfo[] =
     [ITEM_TM105] =
     {
         .name = _("TM105"),
-        .price = 3000,
+        .price = 10000,
         .description = COMPOUND_STRING(
             "Doubles in power\n"
             "if the foe has a\n"

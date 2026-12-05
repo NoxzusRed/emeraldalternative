@@ -7304,6 +7304,7 @@ static const struct LevelUpMove sWurmpleLevelUpLearnset[] = {
 static const struct LevelUpMove sSilcoonLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
+	LEVEL_UP_MOVE( 9, MOVE_PROTECT),
     LEVEL_UP_END
 };
 
@@ -7315,6 +7316,7 @@ static const struct LevelUpMove sBeautiflyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
+	LEVEL_UP_MOVE( 1, MOVE_PROTECT),
     LEVEL_UP_MOVE(12, MOVE_ABSORB),
     LEVEL_UP_MOVE(14, MOVE_STUN_SPORE),
 	LEVEL_UP_MOVE(16, MOVE_SILVER_WIND),
@@ -7326,7 +7328,7 @@ static const struct LevelUpMove sBeautiflyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_WHIRLWIND),
     LEVEL_UP_MOVE(32, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(35, MOVE_BUG_BUZZ),
-    LEVEL_UP_MOVE(37, MOVE_PROTECT),
+    LEVEL_UP_MOVE(37, MOVE_ROOST),
     LEVEL_UP_MOVE(40, MOVE_QUIVER_DANCE),
     LEVEL_UP_END
 };
@@ -7334,6 +7336,7 @@ static const struct LevelUpMove sBeautiflyLevelUpLearnset[] = {
 static const struct LevelUpMove sCascoonLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
+	LEVEL_UP_MOVE( 9, MOVE_PROTECT),
     LEVEL_UP_END
 };
 
@@ -7345,6 +7348,7 @@ static const struct LevelUpMove sDustoxLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
+	LEVEL_UP_MOVE( 1, MOVE_PROTECT),
     LEVEL_UP_MOVE(12, MOVE_CONFUSION),
     LEVEL_UP_MOVE(14, MOVE_POISON_POWDER),
 	LEVEL_UP_MOVE(16, MOVE_STRUGGLE_BUG),
@@ -7356,7 +7360,7 @@ static const struct LevelUpMove sDustoxLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_WHIRLWIND),
     LEVEL_UP_MOVE(32, MOVE_TOXIC),
     LEVEL_UP_MOVE(35, MOVE_BUG_BUZZ),
-    LEVEL_UP_MOVE(37, MOVE_PROTECT),
+    LEVEL_UP_MOVE(37, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE(40, MOVE_QUIVER_DANCE),
     LEVEL_UP_END
 };
