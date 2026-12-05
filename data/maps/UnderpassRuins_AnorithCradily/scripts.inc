@@ -557,20 +557,18 @@ UnderpassRuins_AnorithCradily_TakeAnorithFossil:
     end
 
 UnderpassRuins_AnorithCradily_Text_SilasIntro:
-    .string "Hey! Looks like we both found\n"
-    .string "this FOSSIL!\p"
-    .string "But there's only one.\p"
-    .string "How about we settle this with\n"
-    .string "a POKéMON battle?\p"
-    .string "Winner takes the FOSSIL!$"
+    .string "Hey! Looks like we both found this\n"
+    .string "fossil! But there's only one.\p"
+    .string "How about we settle this with a Pokémon\n"
+    .string "battle? Winner takes the fossil!$"
 
 UnderpassRuins_AnorithCradily_Text_SilasDefeat:
     .string "Well fought!\n"
     .string "I guess it's yours!$"
 
 UnderpassRuins_AnorithCradily_Text_SilasAfter:
-    .string "A deal's a deal! Go ahead and\n"
-    .string "take the fossil. You earned it!$"
+    .string "A deal's a deal! Go ahead and take the\n"
+    .string "fossil. You earned it!$"
 
 UnderpassRuins_AnorithCradily_AnorithFlygonManiacRun:
     getplayerxy VAR_0x8004, VAR_0x8005

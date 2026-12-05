@@ -14477,25 +14477,25 @@ F_TRAINER_FEMALE |
             },
             {
 #line 5983
-            .species = SPECIES_SABLEYE,
+            .species = SPECIES_TYPHLOSION_HISUI,
             .gender = TRAINER_MON_RANDOM_GENDER,
 #line 5988
             .ev = TRAINER_PARTY_EVS(252, 0, 180, 0, 180, 180),
 #line 5987
             .iv = TRAINER_PARTY_IVS(30, 30, 30, 30, 30, 30),
 #line 5986
-            .ability = ABILITY_MAGIC_BOUNCE,
+            .ability = ABILITY_BLAZE,
 #line 5984
             .lvl = 57,
 #line 5985
-            .nature = NATURE_MODEST,
+            .nature = NATURE_TIMID,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 5989
-                MOVE_SHADOW_BALL,
-                MOVE_DOUBLE_TEAM,
-                MOVE_DARK_PULSE,
-                MOVE_POWER_GEM,
+                MOVE_INFERNAL_PARADE,
+                MOVE_FLAMETHROWER,
+                MOVE_NASTY_PLOT,
+                MOVE_EXTRASENSORY,
             },
             },
             {
