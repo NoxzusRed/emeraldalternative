@@ -33732,7 +33732,7 @@ F_TRAINER_FEMALE |
 #line 13757
             .iv = TRAINER_PARTY_IVS(18, 18, 18, 18, 18, 18),
 #line 13756
-            .lvl = 13,
+            .lvl = 15,
             .nature = NATURE_HARDY,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
