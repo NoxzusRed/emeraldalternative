@@ -12959,8 +12959,8 @@
           }
         },
         {
-          "map": "MAP_UNDERPASS_RUINS_ANORITH_CRADILY",
-          "base_label": "gUnderpassRuins_AnorithCradily",
+          "map": "MAP_UNDERPASS_FOREST",
+          "base_label": "gUnderpassForest",
           "land_mons": {
             "encounter_rate": 4,
             "mons": [

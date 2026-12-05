@@ -1280,4 +1280,4 @@ EventScript_VsSeekerChargingDone::
 
 	.include "data/maps/BattleFrontier_PWTBattleRoom/scripts.inc"
 
-	.include "data/maps/UnderpassRuins_AnorithCradily/scripts.inc"
+	.include "data/maps/UnderpassForest/scripts.inc"

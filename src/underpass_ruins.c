@@ -28,8 +28,8 @@ static const u8 sText_UpperForest[] = _("Upper Forest");
 
 static const struct RuinsDestination sRuinsDestinations[] =
 {
-    {sText_LowerForest, FLAG_UNDERPASS_LOWER_FOREST_EXPLORED, MAP_UNDERPASS_RUINS_ANORITH_CRADILY, 0},
-    {sText_UpperForest, FLAG_UNDERPASS_UPPER_FOREST_EXPLORED, MAP_UNDERPASS_RUINS_ANORITH_CRADILY, 1},
+    {sText_LowerForest, FLAG_UNDERPASS_LOWER_FOREST_EXPLORED, MAP_UNDERPASS_FOREST, 0},
+    {sText_UpperForest, FLAG_UNDERPASS_UPPER_FOREST_EXPLORED, MAP_UNDERPASS_FOREST, 1},
 };
 
 STATIC_ASSERT(ARRAY_COUNT(sRuinsDestinations) < MULTI_B_PRESSED, RuinsMenuIdsFit);

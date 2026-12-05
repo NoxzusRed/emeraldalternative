@@ -766,8 +766,8 @@ void SetWarpDestinationToEscapeWarp(void)
 {
     // Both ruins entrances and internal warps share the same escape destination.
     // Keep the saved escape warp intact so Desert Underpass can still exit normally.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERPASS_RUINS_ANORITH_CRADILY)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDERPASS_RUINS_ANORITH_CRADILY))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERPASS_FOREST)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDERPASS_FOREST))
     {
         SetWarpDestinationToMapWarp(MAP_GROUP(MAP_DESERT_UNDERPASS), MAP_NUM(MAP_DESERT_UNDERPASS), 1);
         return;
@@ -1026,8 +1026,8 @@ static void LoadMapFromWarp(bool32 a1)
     CheckLeftFriendsSecretBase();
     TrySetMapSaveWarpStatus();
     // Warps 2 and 3 remain within the same ruins visit.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERPASS_RUINS_ANORITH_CRADILY)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDERPASS_RUINS_ANORITH_CRADILY)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERPASS_FOREST)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDERPASS_FOREST)
      && gLastUsedWarp.mapGroup == gSaveBlock1Ptr->location.mapGroup
      && gLastUsedWarp.mapNum == gSaveBlock1Ptr->location.mapNum
      && (gSaveBlock1Ptr->location.warpId == 2 || gSaveBlock1Ptr->location.warpId == 3))

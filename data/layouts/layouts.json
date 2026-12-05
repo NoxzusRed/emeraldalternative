@@ -4882,14 +4882,14 @@
       "blockdata_filepath": "data/layouts/BattleFrontier_PWTBattleRoom/map.bin"
     },
     {
-      "id": "LAYOUT_UNDERPASS_RUINS_ANORITH_CRADILY",
-      "name": "UnderpassRuins_AnorithCradily_Layout",
+      "id": "LAYOUT_UNDERPASS_FOREST",
+      "name": "UnderpassForest_Layout",
       "width": 81,
       "height": 63,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Ruins",
-      "border_filepath": "data/layouts/UnderpassRuins_AnorithCradily/border.bin",
-      "blockdata_filepath": "data/layouts/UnderpassRuins_AnorithCradily/map.bin"
+      "border_filepath": "data/layouts/UnderpassForest/border.bin",
+      "blockdata_filepath": "data/layouts/UnderpassForest/map.bin"
     }
   ]
 }

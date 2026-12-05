@@ -1702,6 +1702,22 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_OLDALE_RUINS",
+      "name": "OLDALE RUINS",
+      "x": 4,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_UNDERPASS_FOREST",
+      "name": "UNDERPASS FOREST",
+      "x": 2,
+      "y": 0,
+      "width": 1,
+      "height": 1
     }
   ]
 }
