@@ -268,7 +268,6 @@ static void ShowSaveMessage(const u8 *message, u8 (*saveCallback)(void));
 static void HideSaveMessageWindow(void);
 static void HideSaveInfoWindow(void);
 static void SaveStartTimer(void);
-static bool8 SaveSuccesTimer(void);
 static bool8 SaveErrorTimer(void);
 static void InitBattlePyramidRetire(void);
 static void VBlankCB_LinkBattleSave(void);
@@ -1009,23 +1008,6 @@ static void SaveStartTimer(void)
     sSaveDialogTimer = 60;
 }
 
-static bool8 SaveSuccesTimer(void)
-{
-    sSaveDialogTimer--;
-
-    if (JOY_HELD(A_BUTTON))
-    {
-        PlaySE(SE_SELECT);
-        return TRUE;
-    }
-    if (sSaveDialogTimer == 0)
-    {
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
 static bool8 SaveErrorTimer(void)
 {
     if (sSaveDialogTimer != 0)
@@ -1168,9 +1150,10 @@ static u8 SaveDoSaveCallback(void)
     if (saveStatus == SAVE_STATUS_OK)
         ShowSaveMessage(gText_PlayerSavedGame, SaveSuccessCallback);
     else
+    {
         ShowSaveMessage(gText_SaveError, SaveErrorCallback);
-
-    SaveStartTimer();
+        SaveStartTimer();
+    }
     return SAVE_IN_PROGRESS;
 }
 
@@ -1187,7 +1170,8 @@ static u8 SaveSuccessCallback(void)
 
 static u8 SaveReturnSuccessCallback(void)
 {
-    if (!IsSEPlaying() && SaveSuccesTimer())
+    // Saving has already completed successfully; no additional pause is needed.
+    if (!IsSEPlaying())
     {
         HideSaveInfoWindow();
         return SAVE_SUCCESS;
