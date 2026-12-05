@@ -2930,6 +2930,9 @@ AI: Check Bad Move
 Eevee @ Nugget
 Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Covet
+- Quick Attack
+- Tail Whip
 
 === TRAINER_DAPHNE ===
 Name: DAPHNE
@@ -3403,6 +3406,9 @@ AI: Check Bad Move
 Eevee @ Nugget
 Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Covet
+- Quick Attack
+- Tail Whip
 
 === TRAINER_MOLLIE ===
 Name: MOLLIE
@@ -13747,7 +13753,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Mienfoo
-Level: 13
+Level: 15
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Aerial Ace
 - Force Palm
