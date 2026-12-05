@@ -602,10 +602,10 @@ static u16 GetTMHMSortKey(u16 itemId)
 {
     if (itemId >= ITEM_TM101 && itemId <= ITEM_TM103)
         return ITEM_HM01 + itemId - ITEM_TM101;
-    if (itemId == ITEM_TM104)
-        return ITEM_HM01 + 3;
+    if (itemId >= ITEM_TM104 && itemId <= ITEM_TM105)
+        return ITEM_HM01 + 3 + itemId - ITEM_TM104;
     if (itemId >= ITEM_HM01 && itemId <= ITEM_HM08)
-        return itemId + 4;
+        return itemId + 5;
     return itemId;
 }
 

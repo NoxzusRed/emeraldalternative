@@ -109,7 +109,8 @@
     F(VACUUM_WAVE) \
     F(HYPER_VOICE) \
     F(ROOST) \
-    F(LEECH_LIFE)
+    F(LEECH_LIFE) \
+    F(HEX)
 
 #define FOREACH_HM(F) \
     F(CUT) \
