@@ -1870,8 +1870,8 @@
               },
               {
                 "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_BURMY_PLANT"
+                "max_level": 6,
+                "species": "SPECIES_WURMPLE"
               },
               {
                 "min_level": 5,
@@ -1886,17 +1886,17 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_BURMY_SANDY"
-              },
-              {
-                "min_level": 5,
-                "max_level": 5,
                 "species": "SPECIES_EEVEE"
               },
               {
-                "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_BURMY_TRASH"
+                "min_level": 7,
+                "max_level": 7,
+                "species": "SPECIES_SILCOON"
+              },
+              {
+                "min_level": 7,
+                "max_level": 7,
+                "species": "SPECIES_CASCOON"
               },
               {
                 "min_level": 5,

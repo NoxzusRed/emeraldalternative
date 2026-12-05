@@ -2090,11 +2090,13 @@ AI: Basic Trainer
 
 Sceptile
 Level: 52
+Ability: Sharpness
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Dragon Pulse
-- Energy Ball
-- Sludge Bomb
+EVs: 180 HP / 124 Atk / 100 Def / 100 SpD
+- Dragon Claw
+- Leaf Blade
+- Cross Poison
+- Night Slash
 
 Haxorus
 Level: 52
@@ -2103,6 +2105,7 @@ EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 
 Florges
 Level: 52
+Ability: Natural Cure
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 
@@ -5106,7 +5109,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-SPECIES_WORMADAM_SANDY
+Dustox
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -5162,13 +5165,13 @@ EVs: 126 SpA / 252 Atk
 - Psybeam
 - Poison Fang
 
-Mothim
+Frosmoth
 Level: 33
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 Spe
-- Lunge
-- Aerial Ace
-- Roost
+- Aurora Beam
+- Struggle Bug
+- Air Slash
 
 Masquerain
 Level: 33
@@ -5213,13 +5216,14 @@ EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
 - Psybeam
 - Poison Fang
 
-Mothim
+Frosmoth
 Level: 37
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Lunge
-- Aerial Ace
-- Roost
+- Ice Beam
+- Bug Buzz
+- Air Slash
+- Quiver Dance
 
 Masquerain
 Level: 37
@@ -5247,13 +5251,14 @@ EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
 - Psychic
 - Poison Fang
 
-Mothim
+Frosmoth
 Level: 41
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Lunge
-- Aerial Ace
-- Roost
+- Ice Beam
+- Bug Buzz
+- Dazzling Gleam
+- Quiver Dance
 
 Masquerain
 Level: 41
@@ -5281,13 +5286,14 @@ EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
 - Psychic
 - Poison Fang
 
-Mothim
+Frosmoth
 Level: 45
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Lunge
-- Aerial Ace
-- Roost
+- Ice Beam
+- Bug Buzz
+- Dazzling Gleam
+- Quiver Dance
 
 Masquerain
 Level: 45
@@ -5296,15 +5302,6 @@ EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Air Slash
 - Giga Drain
 - Surf
-- Quiver Dance
-
-Frosmoth
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Ice Beam
-- Bug Buzz
-- Dazzling Gleam
 - Quiver Dance
 
 === TRAINER_JEFFREY_5 ===
@@ -5324,13 +5321,14 @@ EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
 - Psychic
 - Poison Fang
 
-Mothim
+Frosmoth
 Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Lunge
-- Aerial Ace
-- Roost
+- Ice Beam
+- Bug Buzz
+- Dazzling Gleam
+- Quiver Dance
 
 Masquerain
 Level: 49
@@ -5339,15 +5337,6 @@ EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Air Slash
 - Giga Drain
 - Surf
-- Quiver Dance
-
-Frosmoth
-Level: 49
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Ice Beam
-- Bug Buzz
-- Dazzling Gleam
 - Quiver Dance
 
 === TRAINER_EDWARD ===
@@ -6767,7 +6756,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Wormadam (F)
+Beautifly (F)
 Level: 26
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -6786,7 +6775,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Wormadam (F)
+Beautifly (F)
 Level: 34
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -6805,7 +6794,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Wormadam (F)
+Beautifly (F)
 Level: 42
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -6824,7 +6813,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Wormadam (F)
+Beautifly (F)
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
@@ -9125,11 +9114,12 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Sceptile
+Grovyle
 Level: 38
+Ability: Sharpness
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 180 Atk / 126 SpA
-- Dragon Pulse
+- Dragon Claw
 - Leaf Blade
 - Dragon Dance
 
@@ -10723,7 +10713,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Wormadam
+Beautifly (F)
 Level: 20
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -10918,7 +10908,7 @@ Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
-Mothim
+Beautifly
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -11330,13 +11320,15 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Sceptile
+Grovyle
 Level: 36
+Ability: Sharpness
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 252 HP / 64 Atk / 126 SpA
 - Leaf Blade
 - Dragon Claw
-- Leech Seed
+- Psycho Cut
+- Night Slash
 
 Toxicroak
 Level: 36
@@ -11511,7 +11503,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-SPECIES_WORMADAM_TRASH
+Dustox
 Level: 22
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -14640,12 +14632,12 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-SPECIES_WORMADAM_SANDY
+Dustox
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
-Mothim
+Venomoth
 Level: 29
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -14692,7 +14684,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Burmy
+Cascoon
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
@@ -14711,7 +14703,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mothim
+Dustox
 Level: 27
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -14730,7 +14722,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mothim
+Dustox
 Level: 35
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -14754,7 +14746,7 @@ Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
-Mothim
+Dustox
 Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -14783,7 +14775,7 @@ Level: 51
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
-Mothim
+Dustox
 Level: 51
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -15685,7 +15677,7 @@ Music: Girl
 Double Battle: Yes
 AI: Check Bad Move
 
-Mothim
+Dustox
 Level: 28
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
