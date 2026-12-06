@@ -1024,7 +1024,11 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     case MAP_TYPE_UNDERGROUND:
     case MAP_TYPE_UNKNOWN:
-        if (gMapHeader.allowEscaping)
+        // Keep both underpass areas at their shared Route 114 landmark,
+        // even when the saved escape warp points to another map.
+        if (gMapHeader.allowEscaping
+         && gMapHeader.regionMapSectionId != MAPSEC_DESERT_UNDERPASS
+         && gMapHeader.regionMapSectionId != MAPSEC_UNDERPASS_FOREST)
         {
             mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum);
             sRegionMap->mapSecId = mapHeader->regionMapSectionId;
