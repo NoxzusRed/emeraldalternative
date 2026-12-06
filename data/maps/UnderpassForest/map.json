@@ -72,7 +72,7 @@
     },
     {
       "local_id": "LOCALID_UNDERPASS_ANORITH_KROOKODILE_MANIAC",
-      "graphics_id": "OBJ_EVENT_GFX_RUIN_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
       "x": 28,
       "y": 25,
       "elevation": 0,
@@ -100,7 +100,7 @@
     },
     {
       "local_id": "LOCALID_UNDERPASS_ANORITH_FLYGON_MANIAC",
-      "graphics_id": "OBJ_EVENT_GFX_RUIN_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
       "x": 12,
       "y": 3,
       "elevation": 0,

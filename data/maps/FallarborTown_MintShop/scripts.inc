@@ -101,38 +101,36 @@ FallarborTown_MintShop_AromaLadyCompleted:
     end
 
 FallarborTown_MintShop_Text_AromaLadyRequest:
-    .string "The volcanic ash around FALLARBOR\n"
+    .string "The volcanic ash around Fallarbor\n"
     .string "makes it hard for flowers to grow.\p"
-    .string "Flower POKéMON like FLOETTE and\n"
-    .string "ROSELIA don't grow around here.\p"
-    .string "I've always wanted to meet one\n"
-    .string "and smell its lovely flowers!\p"
-    .string "Would you show me a FLOETTE\n"
-    .string "or a ROSELIA?$"
+    .string "Flower Pokémon like Floette and Roselia\n"
+    .string "don't grow around here.\p"
+    .string "I've always wanted to meet one and\n"
+    .string "smell its lovely flowers!\p"
+    .string "Would you show me a Floette or a\n"
+    .string "Roselia?$"
 
 FallarborTown_MintShop_Text_AromaLadyWrongMon:
     .string "What a lovely POKéMON!\p"
-    .string "But I'd love to see a FLOETTE\n"
-    .string "or a ROSELIA.$"
+    .string "But it doesn't smell like Floette or\n"
+    .string "Roselia...$"
 
 FallarborTown_MintShop_Text_AromaLadyComeBack:
     .string "I hope you'll bring one to see me\n"
     .string "someday!$"
 
 FallarborTown_MintShop_Text_AromaLadyThanks:
-    .string "Oh, a {STR_VAR_1}!\n"
-    .string "What beautiful flowers!\p"
+    .string "Oh, a {STR_VAR_1}! What beautiful flowers!\n"
     .string "And such a wonderful fragrance!\p"
-    .string "Thank you for bringing it here.\n"
-    .string "Please accept this as my thanks.$"
+    .string "Thank you for bringing it here. Please\n"
+    .string "accept this as my thanks.$"
 
 FallarborTown_MintShop_Text_AromaLadyGift:
-    .string "A SHINY STONE can help certain\n"
-    .string "flower POKéMON bloom even more\l"
-    .string "beautifully!$"
+    .string "A Shiny Stone can help certain flower\n"
+    .string "Pokémon bloom even more beautifully!$"
 
 FallarborTown_MintShop_Text_AromaLadyAfter:
-    .string "I'll never forget those lovely\n"
-    .string "flowers and their fragrance.\p"
-    .string "Thank you for showing me a\n"
-    .string "little of the world beyond here!$"
+    .string "I'll never forget those lovely flowers\n"
+    .string "and their fragrance.\p"
+    .string "Thank you for showing me a little of the\n"
+    .string "world beyond here!$"

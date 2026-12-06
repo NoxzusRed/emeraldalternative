@@ -34739,7 +34739,7 @@ F_TRAINER_FEMALE |
         {
             {
 #line 14165
-            .species = SPECIES_HOUNDOUR,
+            .species = SPECIES_HOUNDOOM,
             .gender = TRAINER_MON_RANDOM_GENDER,
 #line 14168
             .ev = TRAINER_PARTY_EVS(126, 68, 68, 0, 0, 68),
