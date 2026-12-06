@@ -2945,22 +2945,22 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc @ Nugget
-Level: 60
+Level: 52
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Attract
 - Sweet Kiss
-- Flail
-- Water Pulse
+- Draining Kiss
+- Surf
 
 Luvdisc @ Nugget
-Level: 60
+Level: 52
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Attract
 - Safeguard
-- Take Down
-- Water Pulse
+- Draining Kiss
+- Surf
 
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: GRUNT
@@ -4067,7 +4067,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-SPECIES_BASCULIN_WHITE_STRIPED
+Basculegion (M)
 Level: 38
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -6548,9 +6548,9 @@ EVs: 180 HP / 252 Spe / 126 Def
 
 Luvdisc @ Assault Vest
 Modest Nature
-Level: 80
+Level: 54
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 252 HP / 80 Def / 80 SpA / 80 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -10214,17 +10214,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 45
+Level: 40
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
-- Surf
-- Ice Beam
-- Draining Kiss
-
-Luvdisc
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -10309,17 +10301,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 45
+Level: 40
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
-- Surf
-- Ice Beam
-- Draining Kiss
-
-Luvdisc
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -10362,23 +10346,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 45
+Level: 38
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
-- Surf
-- Ice Beam
-- Draining Kiss
-
-Luvdisc
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
 
 Lumineon
-Level: 36
+Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 252 HP
 
@@ -10444,20 +10420,20 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 45
+Level: 38
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
 
-Luvdisc
-Level: 45
+Primarina
+Level: 38
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
-- Ice Beam
-- Draining Kiss
+- Dazzling Gleam
+- Energy Ball
 
 === TRAINER_CARLEE ===
 Name: CARLEE
@@ -10540,9 +10516,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 60
+Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -10558,7 +10534,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
 Gorebyss
-Level: 45
+Level: 50
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
@@ -14545,9 +14521,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 65
+Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -15120,17 +15096,17 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Luvdisc
-Level: 65
+Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 252 SpA / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
 
 Luvdisc
-Level: 65
+Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 252 SpA / 252 Spe
+EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -19038,9 +19014,9 @@ AI: Basic Trainer
 
 Luvdisc @ Assault Vest
 Modest Nature
-Level: 86
+Level: 61
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 252 HP / 252 Def / 252 SpA / 252 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -19103,9 +19079,9 @@ AI: Basic Trainer
 
 Luvdisc @ Assault Vest
 Modest Nature
-Level: 92
+Level: 66
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 252 HP / 252 Def / 252 SpA / 252 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -19168,7 +19144,7 @@ AI: Basic Trainer
 
 Luvdisc @ Assault Vest
 Modest Nature
-Level: 98
+Level: 71
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 252 SpA / 252 SpD / 252 Spe
 - Surf
@@ -20387,9 +20363,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 45
+Level: 38
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -20414,9 +20390,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 55
+Level: 44
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 - Surf
 - Ice Beam
 - Draining Kiss
@@ -20441,9 +20417,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 65
+Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 Def / 252 SpA / 252 SpD / 252 Spe
+EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 - Surf
 - Ice Beam
 - Draining Kiss

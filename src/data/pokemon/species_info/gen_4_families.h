@@ -4812,7 +4812,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     [SPECIES_SKORUPI] =
     {
         .baseHP        = 40,
-        .baseAttack    = 50,
+        .baseAttack    = 55,
         .baseDefense   = 90,
         .baseSpeed     = 65,
         .baseSpAttack  = 30,
