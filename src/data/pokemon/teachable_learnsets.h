@@ -29803,6 +29803,7 @@ static const u16 sMiloticTeachableLearnset[] = {
 
 static const u16 sCastformTeachableLearnset[] = {
     MOVE_AMNESIA,
+	MOVE_AURORA_BEAM,
     MOVE_ATTRACT,
     MOVE_BLIZZARD,
     MOVE_BODY_SLAM,
@@ -29832,6 +29833,7 @@ static const u16 sCastformTeachableLearnset[] = {
     MOVE_HYDRO_PUMP,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
+	MOVE_INCINERATE,
     MOVE_LAST_RESORT,
     MOVE_LUCKY_CHANT,
     MOVE_MIMIC,

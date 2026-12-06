@@ -2593,6 +2593,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     #endif
         .evYield_Defense = 2,
         .itemCommon = ITEM_PRETTY_FEATHER,
+		.itemRare = ITEM_LUCKY_EGG,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -8508,10 +8509,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     [SPECIES_BALTOY] =
     {
         .baseHP        = 50,
-        .baseAttack    = 40,
+        .baseAttack    = 50,
         .baseDefense   = 55,
         .baseSpeed     = 55,
-        .baseSpAttack  = 40,
+        .baseSpAttack  = 55,
         .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_GROUND, TYPE_PSYCHIC),
         .catchRate = 255,
@@ -9142,11 +9143,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     [SPECIES_CASTFORM_NORMAL] =
     {
         .baseHP        = 80,
-        .baseAttack    = 70,
-        .baseDefense   = 80,
+        .baseAttack    = 40,
+        .baseDefense   = 90,
         .baseSpeed     = 80,
-        .baseSpAttack  = 90,
-        .baseSpDefense = 80,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 147 : 145,
