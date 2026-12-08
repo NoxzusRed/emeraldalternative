@@ -75,10 +75,10 @@ RusturfTunnel_High_EventScript_BugManiacAfter::
     end
 
 RusturfTunnel_High_Text_BugManiacIntro:
-    .string "DUSTOX and BEAUTIFLY may look alike\n"
-    .string "at first, but they're very different!\p"
-    .string "Let me show you what makes each\n"
-    .string "of them special!$"
+    .string "Dustox and Beautifly may look\n"
+    .string "strong at first, but they are!\p"
+    .string "Let me show you what makes each of\n"
+    .string "them special!$"
 
 RusturfTunnel_High_Text_BugManiacDefeat:
     .string "Both of my beauties lost!$"
