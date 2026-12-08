@@ -14382,4 +14382,40 @@ const struct Item gItemsInfo[] =
         .iconPic = gItemIcon_Golurkite,
         .iconPalette = gItemIconPalette_Golurkite,
     },
+
+    [ITEM_SILVER_WING] =
+    {
+        .name = _("Silver Wing"),
+        .price = 1000,
+        .holdEffect = HOLD_EFFECT_SILVER_WING,
+        .description = COMPOUND_STRING(
+            "Beautifly: Atk, Sp.\n"
+            "Atk & Speed +25%.\n"
+            "Grants Fairy STAB."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_PrettyFeather,
+        .iconPalette = gItemIconPalette_PrettyFeather,
+    },
+
+    [ITEM_BRIGHT_POLLEN] =
+    {
+        .name = _("Bright Pollen"),
+        .pluralName = _("Bright Pollen"),
+        .price = 1000,
+        .holdEffect = HOLD_EFFECT_BRIGHT_POLLEN,
+        .description = COMPOUND_STRING(
+            "Dustox: Def, Sp.Def\n"
+            "& Speed +25%.\n"
+            "Grants Psychic STAB."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_BrightPowder,
+        .iconPalette = gItemIconPalette_BrightPowder,
+    },
+
 };

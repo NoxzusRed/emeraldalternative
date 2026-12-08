@@ -1005,7 +1005,9 @@
 #define ITEM_GOLURKITE 832
 #define ITEM_TM104 833
 #define ITEM_TM105 834
-#define ITEMS_COUNT 835
+#define ITEM_SILVER_WING 835
+#define ITEM_BRIGHT_POLLEN 836
+#define ITEMS_COUNT 837
 #define ITEM_FIELD_ARROW ITEMS_COUNT
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations

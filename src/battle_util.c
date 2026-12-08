@@ -8874,6 +8874,13 @@ static inline u32 CalcAttackStat(struct DamageCalculationData *damageCalcData, u
     // attacker's hold effect
     switch (holdEffectAtk)
     {
+    case HOLD_EFFECT_SILVER_WING:
+        if (gBattleMons[battlerAtk].species == SPECIES_BEAUTIFLY
+         && !(gBattleMons[battlerAtk].status2 & STATUS2_TRANSFORMED)
+         && moveEffect != EFFECT_BODY_PRESS
+         && moveEffect != EFFECT_FOUL_PLAY)
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.25));
+        break;
     case HOLD_EFFECT_THICK_CLUB:
         if ((atkBaseSpeciesId == SPECIES_CUBONE || atkBaseSpeciesId == SPECIES_MAROWAK) && IsBattleMovePhysical(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
@@ -9038,6 +9045,11 @@ static inline u32 CalcDefenseStat(struct DamageCalculationData *damageCalcData, 
     // target's hold effects
     switch (holdEffectDef)
     {
+    case HOLD_EFFECT_BRIGHT_POLLEN:
+        if (gBattleMons[battlerDef].species == SPECIES_DUSTOX
+         && !(gBattleMons[battlerDef].status2 & STATUS2_TRANSFORMED))
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.25));
+        break;
     case HOLD_EFFECT_DEEP_SEA_SCALE:
         if (gBattleMons[battlerDef].species == SPECIES_CLAMPERL && !usesDefStat)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
@@ -9101,7 +9113,21 @@ static inline uq4_12_t GetParentalBondModifier(u32 battlerAtk)
     return B_PARENTAL_BOND_DMG >= GEN_7 ? UQ_4_12(0.25) : UQ_4_12(0.5);
 }
 
-static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageCalculationData *damageCalcData, u32 abilityAtk)
+// These held items grant an extra offensive STAB type without changing
+// the battler's actual types (including resistances and immunities).
+static bool32 HasSpeciesItemStab(u32 species, enum ItemHoldEffect holdEffect, u32 moveType)
+{
+    return (species == SPECIES_BEAUTIFLY && holdEffect == HOLD_EFFECT_SILVER_WING && moveType == TYPE_FAIRY)
+        || (species == SPECIES_DUSTOX && holdEffect == HOLD_EFFECT_BRIGHT_POLLEN && moveType == TYPE_PSYCHIC);
+}
+
+static bool32 HasBattlerSpeciesItemStab(u32 battler, enum ItemHoldEffect holdEffect, u32 moveType)
+{
+    return !(gBattleMons[battler].status2 & STATUS2_TRANSFORMED)
+        && HasSpeciesItemStab(gBattleMons[battler].species, holdEffect, moveType);
+}
+
+static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageCalculationData *damageCalcData, u32 abilityAtk, enum ItemHoldEffect holdEffectAtk)
 {
     u32 battlerAtk = damageCalcData->battlerAtk;
     u32 move = damageCalcData->move;
@@ -9111,7 +9137,9 @@ static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageCalculationDa
         return UQ_4_12(1.0);
     else if (gBattleStruct->pledgeMove && IS_BATTLER_OF_TYPE(BATTLE_PARTNER(battlerAtk), moveType))
         return (abilityAtk == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
-    else if (!IS_BATTLER_OF_TYPE(battlerAtk, moveType) || move == MOVE_STRUGGLE || move == MOVE_NONE)
+    else if ((!IS_BATTLER_OF_TYPE(battlerAtk, moveType)
+           && !HasBattlerSpeciesItemStab(battlerAtk, holdEffectAtk, moveType))
+          || move == MOVE_STRUGGLE || move == MOVE_NONE)
         return UQ_4_12(1.0);
     return (abilityAtk == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
 }
@@ -9462,9 +9490,17 @@ static inline s32 DoMoveDamageCalcVars(struct DamageCalculationData *damageCalcD
 s32 ApplyModifiersAfterDmgRoll(s32 dmg, struct DamageCalculationData *damageCalcData, uq4_12_t typeEffectivenessModifier, u32 abilityAtk, u32 abilityDef, enum ItemHoldEffect holdEffectAtk, enum ItemHoldEffect holdEffectDef)
 {
     if (GetActiveGimmick(damageCalcData->battlerAtk) == GIMMICK_TERA)
-        DAMAGE_APPLY_MODIFIER(GetTeraMultiplier(damageCalcData->battlerAtk, damageCalcData->moveType));
+    {
+        uq4_12_t stabModifier = GetTeraMultiplier(damageCalcData->battlerAtk, damageCalcData->moveType);
+        // Grant the extra STAB once; preserve a stronger existing Tera STAB.
+        if (damageCalcData->move != MOVE_STRUGGLE && damageCalcData->move != MOVE_NONE
+         && HasBattlerSpeciesItemStab(damageCalcData->battlerAtk, holdEffectAtk, damageCalcData->moveType)
+         && stabModifier < UQ_4_12(1.5))
+            stabModifier = UQ_4_12(1.5);
+        DAMAGE_APPLY_MODIFIER(stabModifier);
+    }
     else
-        DAMAGE_APPLY_MODIFIER(GetSameTypeAttackBonusModifier(damageCalcData, abilityAtk));
+        DAMAGE_APPLY_MODIFIER(GetSameTypeAttackBonusModifier(damageCalcData, abilityAtk, holdEffectAtk));
     DAMAGE_APPLY_MODIFIER(typeEffectivenessModifier);
     DAMAGE_APPLY_MODIFIER(GetBurnOrFrostBiteModifier(damageCalcData, abilityAtk));
     DAMAGE_APPLY_MODIFIER(GetZMaxMoveAgainstProtectionModifier(damageCalcData));
@@ -9558,8 +9594,12 @@ static inline s32 DoFutureSightAttackDamageCalcVars(struct DamageCalculationData
         dmg /= 100;
     }
 
-    // Same type attack bonus
-    if (gSpeciesInfo[partyMonSpecies].types[0] == moveType || gSpeciesInfo[partyMonSpecies].types[1] == moveType)
+    // Same type attack bonus, including a still-held species-specific item
+    // for the original Future Sight user if it has switched out.
+    if (gSpeciesInfo[partyMonSpecies].types[0] == moveType
+     || gSpeciesInfo[partyMonSpecies].types[1] == moveType
+     || (!(gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
+      && HasSpeciesItemStab(partyMonSpecies, GetItemHoldEffect(GetMonData(partyMon, MON_DATA_HELD_ITEM, NULL)), moveType)))
         DAMAGE_APPLY_MODIFIER(UQ_4_12(1.5));
     else
         DAMAGE_APPLY_MODIFIER(UQ_4_12(1.0));

@@ -5304,6 +5304,10 @@ u32 GetBattlerTotalSpeedStatArgs(u32 battler, u32 ability, enum ItemHoldEffect h
         speed = (speed * 150) / 100;
     else if (holdEffect == HOLD_EFFECT_QUICK_POWDER && gBattleMons[battler].species == SPECIES_DITTO && !(gBattleMons[battler].status2 & STATUS2_TRANSFORMED))
         speed *= 2;
+    else if (!(gBattleMons[battler].status2 & STATUS2_TRANSFORMED)
+          && ((holdEffect == HOLD_EFFECT_SILVER_WING && gBattleMons[battler].species == SPECIES_BEAUTIFLY)
+           || (holdEffect == HOLD_EFFECT_BRIGHT_POLLEN && gBattleMons[battler].species == SPECIES_DUSTOX)))
+        speed = (speed * 125) / 100;
 
     // various effects
     if (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND)
