@@ -273,10 +273,11 @@
 #define OBJ_EVENT_GFX_RANGER_F                   266
 #define OBJ_EVENT_GFX_AROMA_LADY                 267
 #define OBJ_EVENT_GFX_MR_STONE                   268
+#define OBJ_EVENT_GFX_BUG_MANIAC                 269
 // NOTE: The maximum amount of object events has been expanded from 255 to 65535.
 // Since dynamic graphics ids still require at least 16 free values, the actual limit
 // is 65519, but even considering follower Pokémon, this should be more than enough :)
-#define NUM_OBJ_EVENT_GFX                        269
+#define NUM_OBJ_EVENT_GFX                        270
 
 
 // These are dynamic object gfx ids.
@@ -443,6 +444,8 @@
 #define OBJ_EVENT_PAL_TAG_RANGER_REFLECTION      0x114A
 #define OBJ_EVENT_PAL_TAG_AROMA_LADY             0x114B
 #define OBJ_EVENT_PAL_TAG_AROMA_LADY_REFLECTION  0x114C
+#define OBJ_EVENT_PAL_TAG_BUG_MANIAC             0x114D
+#define OBJ_EVENT_PAL_TAG_BUG_MANIAC_REFLECTION  0x114E
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
