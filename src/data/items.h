@@ -14414,8 +14414,8 @@ const struct Item gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
-        .iconPic = gItemIcon_BrightPowder,
-        .iconPalette = gItemIconPalette_BrightPowder,
+        .iconPic = gItemIcon_MagicPollen,
+        .iconPalette = gItemIconPalette_MagicPollen,
     },
 
 };

@@ -2105,3 +2105,6 @@ const u16 gItemIconPalette_Golurkite[] = INCBIN_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_BeautyWing[] = INCBIN_U32("graphics/items/icons/beauty_wing.4bpp.lz");
 const u16 gItemIconPalette_BeautyWing[] = INCBIN_U16("graphics/items/icon_palettes/beauty_wing.gbapal");
+
+const u32 gItemIcon_MagicPollen[] = INCBIN_U32("graphics/items/icons/magic_pollen.4bpp.lz");
+const u16 gItemIconPalette_MagicPollen[] = INCBIN_U16("graphics/items/icon_palettes/magic_pollen.gbapal");
