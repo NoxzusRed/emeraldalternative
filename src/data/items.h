@@ -14386,7 +14386,7 @@ const struct Item gItemsInfo[] =
     [ITEM_BEAUTY_WING] =
     {
         .name = _("Beauty Wing"),
-        .price = 1000,
+        .price = 15000,
         .holdEffect = HOLD_EFFECT_SILVER_WING,
         .description = COMPOUND_STRING(
             "Beautifly: Atk, Sp.\n"
@@ -14404,7 +14404,7 @@ const struct Item gItemsInfo[] =
     {
         .name = _("Magic Pollen"),
         .pluralName = _("Magic Pollen"),
-        .price = 1000,
+        .price = 15000,
         .holdEffect = HOLD_EFFECT_BRIGHT_POLLEN,
         .description = COMPOUND_STRING(
             "Dustox: Def, Sp.Def\n"
