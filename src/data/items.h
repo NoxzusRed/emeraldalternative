@@ -14383,9 +14383,9 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_Golurkite,
     },
 
-    [ITEM_SILVER_WING] =
+    [ITEM_BEAUTY_WING] =
     {
-        .name = _("Silver Wing"),
+        .name = _("Beauty Wing"),
         .price = 1000,
         .holdEffect = HOLD_EFFECT_SILVER_WING,
         .description = COMPOUND_STRING(
@@ -14400,10 +14400,10 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_PrettyFeather,
     },
 
-    [ITEM_BRIGHT_POLLEN] =
+    [ITEM_MAGIC_POLLEN] =
     {
-        .name = _("Bright Pollen"),
-        .pluralName = _("Bright Pollen"),
+        .name = _("Magic Pollen"),
+        .pluralName = _("Magic Pollen"),
         .price = 1000,
         .holdEffect = HOLD_EFFECT_BRIGHT_POLLEN,
         .description = COMPOUND_STRING(
