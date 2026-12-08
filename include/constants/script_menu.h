@@ -132,6 +132,7 @@
 #define MULTI_HYPER_TRAINING_BP_SHOP        121
 #define MULTI_BRINEY_FROM_PETALBURG         122
 #define MULTI_BRINEY_FROM_SLATEPORT         123
+#define MULTI_BUG_MANIAC_FAVORITE           124
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

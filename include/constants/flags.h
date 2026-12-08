@@ -1278,7 +1278,7 @@
 #define FLAG_UNUSED3                          						0x4C9 //
 #define FLAG_UNUSED2                                 				0x4CA //
 #define FLAG_UNUSED1                                				0x4CB //
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
+#define FLAG_RUSTURF_HIGH_BUG_MANIAC_REWARD                         0x4CC
 #define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
 #define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
 #define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag

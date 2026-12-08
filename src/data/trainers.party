@@ -21777,3 +21777,22 @@ EVs: 252 HP / 64 Atk / 126 Def / 180 SpD
 - Zen Headbutt
 - Earthquake
 - Bullet Punch
+
+=== TRAINER_BUG_MANIAC_RUSTURF_HIGH ===
+Name: MILO
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Dustox
+Level: 28
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+
+Beautifly
+Level: 28
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD

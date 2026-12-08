@@ -92,6 +92,12 @@ static const struct MenuAction MultichoiceList_BrineyFromSlateport[] =
     {gText_Exit},
 };
 
+static const struct MenuAction MultichoiceList_BugManiacFavorite[] =
+{
+    {COMPOUND_STRING("DUSTOX")},
+    {COMPOUND_STRING("BEAUTIFLY")},
+};
+
 static const struct MenuAction MultichoiceList_ViewedPaintings[] =
 {
     {COMPOUND_STRING("Saw it")},
@@ -980,6 +986,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HYPER_TRAINING_CAPS] = MULTICHOICE(MultichoiceList_HyperTrainingCaps),
     [MULTI_HYPER_TRAINING_STATS] = MULTICHOICE(MultichoiceList_HyperTrainingStats),
     [MULTI_HYPER_TRAINING_BP_SHOP] = MULTICHOICE(MultichoiceList_HyperTrainingBPShop),
+    [MULTI_BUG_MANIAC_FAVORITE] = MULTICHOICE(MultichoiceList_BugManiacFavorite),
 };
 
 const u8 *const gStdStrings[] =
