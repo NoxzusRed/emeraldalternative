@@ -14396,8 +14396,8 @@ const struct Item gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
-        .iconPic = gItemIcon_PrettyFeather,
-        .iconPalette = gItemIconPalette_PrettyFeather,
+        .iconPic = gItemIcon_BeautyWing,
+        .iconPalette = gItemIconPalette_BeautyWing,
     },
 
     [ITEM_MAGIC_POLLEN] =

@@ -990,6 +990,8 @@ extern const u32 gItemIcon_Diancite[];
 extern const u16 gItemIconPalette_Diancite[];
 extern const u32 gItemIcon_Golurkite[];
 extern const u16 gItemIconPalette_Golurkite[];
+extern const u32 gItemIcon_BeautyWing[];
+extern const u16 gItemIconPalette_BeautyWing[];
 // Gems
 extern const u32 gItemIcon_NormalGem[];
 extern const u16 gItemIconPalette_NormalGem[];
