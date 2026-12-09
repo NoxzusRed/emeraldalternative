@@ -799,9 +799,9 @@ F_TRAINER_FEMALE |
             .species = SPECIES_POOCHYENA,
             .gender = TRAINER_MON_RANDOM_GENDER,
 #line 406
-            .ev = TRAINER_PARTY_EVS(252, 0, 0, 0, 0, 0),
+            .ev = TRAINER_PARTY_EVS(252, 80, 0, 0, 0, 0),
 #line 405
-            .iv = TRAINER_PARTY_IVS(31, 0, 0, 0, 0, 0),
+            .iv = TRAINER_PARTY_IVS(31, 18, 18, 0, 0, 18),
 #line 404
             .lvl = 16,
             .nature = NATURE_HARDY,
@@ -809,7 +809,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 407
                 MOVE_BITE,
-                MOVE_TACKLE,
+                MOVE_ICE_FANG,
                 MOVE_SAND_ATTACK,
             },
             },
@@ -53185,6 +53185,69 @@ F_TRAINER_FEMALE |
                 MOVE_ZEN_HEADBUTT,
                 MOVE_EARTHQUAKE,
                 MOVE_BULLET_PUNCH,
+            },
+            },
+        },
+    },
+#line 21781
+    [DIFFICULTY_NORMAL][TRAINER_BUG_MANIAC_RUSTURF_HIGH] =
+    {
+#line 21782
+        .trainerName = _("MILO"),
+#line 21783
+        .trainerClass = TRAINER_CLASS_BUG_MANIAC,
+#line 21784
+        .trainerPic = TRAINER_PIC_BUG_MANIAC,
+        .encounterMusic_gender =
+#line 21786
+            TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS,
+#line 21787
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 21788
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 21790
+            .species = SPECIES_DUSTOX,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 21790
+            .heldItem = ITEM_MAGIC_POLLEN,
+#line 21793
+            .ev = TRAINER_PARTY_EVS(252, 252, 126, 0, 64, 64),
+#line 21792
+            .iv = TRAINER_PARTY_IVS(18, 31, 24, 18, 18, 18),
+#line 21791
+            .lvl = 30,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            .moves = {
+#line 21794
+                MOVE_PSYBEAM,
+                MOVE_STRUGGLE_BUG,
+                MOVE_POISON_STING,
+            },
+            },
+            {
+#line 21798
+            .species = SPECIES_BEAUTIFLY,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 21798
+            .heldItem = ITEM_BEAUTY_WING,
+#line 21801
+            .ev = TRAINER_PARTY_EVS(252, 64, 64, 64, 64, 64),
+#line 21800
+            .iv = TRAINER_PARTY_IVS(18, 18, 18, 18, 18, 18),
+#line 21799
+            .lvl = 30,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            .moves = {
+#line 21802
+                MOVE_FAIRY_WIND,
+                MOVE_SILVER_WIND,
+                MOVE_AIR_CUTTER,
             },
             },
         },

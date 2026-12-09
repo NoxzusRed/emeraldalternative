@@ -402,10 +402,10 @@ AI: Check Bad Move
 
 Poochyena
 Level: 16
-IVs: 31 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-EVs: 252 HP
+IVs: 31 HP / 18 Atk / 18 Def / 0 SpA / 18 SpD / 0 Spe
+EVs: 252 HP / 80 Atk
 - Bite
-- Tackle
+- Ice Fang
 - Sand Attack
 
 === TRAINER_GRUNT_WEATHER_INST_1 ===

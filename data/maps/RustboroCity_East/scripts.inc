@@ -130,7 +130,7 @@ RustboroCity_East_Text_RioluQuestPartyFull:
     .string "Make room for the EGG first.$"
 
 RustboroCity_East_Text_RioluQuestDone:
-    .string "Thank you again!\p"
+    .string "Thank you again!\n"
     .string "Please raise that Pokemon with care.$"
 
 RustboroCity_East_Text_Lucario:
