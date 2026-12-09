@@ -501,6 +501,10 @@ $(OBJEVENTGFXDIR)/people/scott.4bpp: %.4bpp: %.png
 $(OBJEVENTGFXDIR)/people/steven.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
+# Mr. Stone's 144x32 sheet has nine 16x32 frames. Rebuild on rule updates.
+$(OBJEVENTGFXDIR)/people/mr_stone.4bpp: %.4bpp: %.png spritesheet_rules.mk
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
 $(OBJEVENTGFXDIR)/people/swimmer_f.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
