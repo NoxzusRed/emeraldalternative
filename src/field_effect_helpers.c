@@ -424,6 +424,8 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
         #else
         sprite->y = linkedSprite->y + sprite->sYOffset;
         #endif
+		if (objectEvent->graphicsId == OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES)
+			sprite->y += linkedSprite->y2;
         sprite->invisible = linkedSprite->invisible;
         if (objectEvent->jumpDone)
         {
