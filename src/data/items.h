@@ -14389,9 +14389,9 @@ const struct Item gItemsInfo[] =
         .price = 15000,
         .holdEffect = HOLD_EFFECT_SILVER_WING,
         .description = COMPOUND_STRING(
-            "Beautifly: Atk, Sp.\n"
-            "Atk & Speed +25%.\n"
-            "Grants Fairy STAB."),
+            "Beautifly: Offensive\n"
+            "stats & Speed up.\n"
+            "Fairy power up."),
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14407,9 +14407,9 @@ const struct Item gItemsInfo[] =
         .price = 15000,
         .holdEffect = HOLD_EFFECT_BRIGHT_POLLEN,
         .description = COMPOUND_STRING(
-            "Dustox: Def, Sp.Def\n"
-            "& Speed +25%.\n"
-            "Grants Psychic STAB."),
+            "Dustox: Defensive\n"
+            "stats & Speed up.\n"
+            "Psychic power up."),
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
