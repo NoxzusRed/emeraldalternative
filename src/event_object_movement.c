@@ -4466,7 +4466,11 @@ void MovementType_BerryTreeGrowth(struct Sprite *sprite)
             objectEvent->currentCoords.x,
             objectEvent->currentCoords.y);
 
-        if (metatileId == 0x14C)
+        // The Lilycove tileset has matching end pieces for the upper soil row.
+        extern const struct Tileset gTileset_Lilycove;
+        if (metatileId == 0x14C
+         || (gMapHeader.mapLayout->secondaryTileset == &gTileset_Lilycove
+          && (metatileId == 0x273 || metatileId == 0x275)))
             sprite->y2 = 0;
         else
             sprite->y2 = -8;
