@@ -4460,10 +4460,21 @@ void MovementType_BerryTreeGrowth(struct Sprite *sprite)
         sprite->sBerryTreeFlags |= BERRY_FLAG_SET_GFX;
     }
     UpdateObjectEventCurrentMovement(objectEvent, sprite, ObjectEventCB2_BerryTree);
-	if (objectEvent->graphicsId == OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES)
-		sprite->y2 = -8;
-	else
-		sprite->y2 = 0;
+    if (objectEvent->graphicsId == OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES)
+    {
+        u16 metatileId = MapGridGetMetatileIdAt(
+            objectEvent->currentCoords.x,
+            objectEvent->currentCoords.y);
+
+        if (metatileId == 0x14C)
+            sprite->y2 = 0;
+        else
+            sprite->y2 = -8;
+    }
+    else
+    {
+        sprite->y2 = 0;
+    }
 }
 static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
