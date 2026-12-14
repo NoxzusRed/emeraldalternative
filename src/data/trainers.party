@@ -4743,7 +4743,7 @@ Level: 22
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
-Wingull
+Fletchinder
 Level: 22
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
@@ -21793,7 +21793,8 @@ IVs: 18 HP / 31 Atk / 24 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP / 252 Atk / 64 SpA / 126 Def / 64 SpD
 - Psybeam
 - Struggle Bug
-- Poison Sting
+- Venoshock
+- Toxic
 
 Beautifly @ Beauty Wing
 Level: 30
@@ -21802,3 +21803,4 @@ EVs: 252 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD / 64 Spe
 - Fairy Wind
 - Silver Wind
 - Air Cutter
+- Stun Spore

@@ -11465,7 +11465,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 4746
-            .species = SPECIES_WINGULL,
+            .species = SPECIES_FLETCHINDER,
             .gender = TRAINER_MON_RANDOM_GENDER,
 #line 4749
             .ev = TRAINER_PARTY_EVS(126, 64, 64, 0, 64, 64),
@@ -53226,28 +53226,30 @@ F_TRAINER_FEMALE |
 #line 21794
                 MOVE_PSYBEAM,
                 MOVE_STRUGGLE_BUG,
-                MOVE_POISON_STING,
+                MOVE_VENOSHOCK,
+                MOVE_TOXIC,
             },
             },
             {
-#line 21798
+#line 21799
             .species = SPECIES_BEAUTIFLY,
             .gender = TRAINER_MON_RANDOM_GENDER,
-#line 21798
-            .heldItem = ITEM_BEAUTY_WING,
-#line 21801
-            .ev = TRAINER_PARTY_EVS(252, 64, 64, 64, 64, 64),
-#line 21800
-            .iv = TRAINER_PARTY_IVS(18, 18, 18, 18, 18, 18),
 #line 21799
+            .heldItem = ITEM_BEAUTY_WING,
+#line 21802
+            .ev = TRAINER_PARTY_EVS(252, 64, 64, 64, 64, 64),
+#line 21801
+            .iv = TRAINER_PARTY_IVS(18, 18, 18, 18, 18, 18),
+#line 21800
             .lvl = 30,
             .nature = NATURE_HARDY,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
-#line 21802
+#line 21803
                 MOVE_FAIRY_WIND,
                 MOVE_SILVER_WIND,
                 MOVE_AIR_CUTTER,
+                MOVE_STUN_SPORE,
             },
             },
         },
