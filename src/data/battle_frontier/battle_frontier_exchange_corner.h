@@ -57,6 +57,7 @@ static const u16 sFrontierExchangeCorner_EvoItems[] =
 	ITEM_ICE_STONE,
 	ITEM_DEEP_SEA_SCALE,
 	ITEM_DEEP_SEA_TOOTH,
+	ITEM_PEAT_BLOCK,
     ITEM_LIST_END
 };
 
@@ -120,5 +121,6 @@ static const u8 *const sFrontierExchangeCorner_EvoItemsDescriptions[] =
 	BattleFrontier_ExchangeServiceCorner_Text_IceStoneDesc,
 	BattleFrontier_ExchangeServiceCorner_Text_DeepSeaScaleDesc,
 	BattleFrontier_ExchangeServiceCorner_Text_DeepSeaToothDesc,
+	BattleFrontier_ExchangeServiceCorner_Text_PeatBlockDesc,
     gText_Exit
 };

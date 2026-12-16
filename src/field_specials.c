@@ -2406,7 +2406,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_EVO_ITEM_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 9;
+        task->tNumItems = 10;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2560,6 +2560,7 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
 		COMPOUND_STRING("ICE STONE{CLEAR_TO 0x5E}32BP"),
 		COMPOUND_STRING("DEEP SEA SCALE{CLEAR_TO 0x5E}32BP"),
 		COMPOUND_STRING("DEEP SEA TOOTH{CLEAR_TO 0x5E}32BP"),
+		COMPOUND_STRING("PEAT BLOCK{CLEAR_TO 0x5E}32BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =

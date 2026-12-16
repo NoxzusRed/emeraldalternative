@@ -617,6 +617,7 @@ extern const u8 BattleFrontier_ExchangeServiceCorner_Text_DawnStoneDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_IceStoneDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_DeepSeaScaleDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_DeepSeaToothDesc[];
+extern const u8 BattleFrontier_ExchangeServiceCorner_Text_PeatBlockDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_LeftoversDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_WhiteHerbDesc[];
 extern const u8 BattleFrontier_ExchangeServiceCorner_Text_QuickClawDesc[];

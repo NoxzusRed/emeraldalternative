@@ -437,7 +437,8 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseEvoItem::
 	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_IceStone
 	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_DeepSeaScale
 	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_DeepSeaTooth
-	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_PeatBlock
+	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -502,6 +503,14 @@ BattleFrontier_ExchangeServiceCorner_EventScript_DeepSeaTooth::
 	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseEvoItem
 	setvar VAR_0x8008, 32
 	setvar VAR_0x8009, ITEM_DEEP_SEA_TOOTH
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PeatBlock::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPeatBlock, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseEvoItem
+	setvar VAR_0x8008, 32
+	setvar VAR_0x8009, ITEM_PEAT_BLOCK
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
 	end
 
@@ -849,6 +858,10 @@ BattleFrontier_ExchangeServiceCorner_Text_ConfirmDeepSeaTooth::
 	.string "You've chosen the DEEP SEA TOOTH.\n"
 	.string "Is that correct?$"
 
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmPeatBlock::
+	.string "You've chosen the PEAT BLOCK.\n"
+	.string "Is that correct?$"
+
 BattleFrontier_ExchangeServiceCorner_Text_MoonStoneDesc::
 	.string "Makes certain species evolve.$"
 
@@ -873,3 +886,7 @@ BattleFrontier_ExchangeServiceCorner_Text_DeepSeaScaleDesc::
 BattleFrontier_ExchangeServiceCorner_Text_DeepSeaToothDesc::
 	.string "A hold item that raises the SP. ATK.\n"
 	.string "of CLAMPERL.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_PeatBlockDesc::
+	.string "A block of peat that makes\n"
+	.string "certain species evolve.$"
