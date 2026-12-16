@@ -104,6 +104,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->regionMapZoom = FALSE;
     gSaveBlock2Ptr->optionsRandomCallsOff = FALSE;
     gSaveBlock2Ptr->optionsRubyPlayerSprites = FALSE;
+    gSaveBlock2Ptr->optionsExpShareOff = FALSE;
 }
 
 static void ClearPokedexFlags(void)

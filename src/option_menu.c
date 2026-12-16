@@ -32,6 +32,7 @@
 #define tWindowFrameType data[6]
 #define tRandomCallsOff data[7]
 #define tPlayerSpriteStyle data[9]
+#define tExpShareOff data[10]
 
 enum
 {
@@ -43,6 +44,7 @@ enum
     MENUITEM_FRAMETYPE,
     MENUITEM_RANDOM_CALLS,
     MENUITEM_PLAYER_SPRITES,
+    MENUITEM_EXP_SHARE,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -64,6 +66,7 @@ enum
 #define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * OPTION_ROW_HEIGHT)
 #define YPOS_RANDOM_CALLS (MENUITEM_RANDOM_CALLS * OPTION_ROW_HEIGHT)
 #define YPOS_PLAYER_SPRITES (MENUITEM_PLAYER_SPRITES * OPTION_ROW_HEIGHT)
+#define YPOS_EXP_SHARE (MENUITEM_EXP_SHARE * OPTION_ROW_HEIGHT)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -85,6 +88,7 @@ static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
 static void RandomCalls_DrawChoices(u8 selection);
 static void PlayerSprites_DrawChoices(u8 selection);
+static void ExpShare_DrawChoices(u8 selection);
 static void RedrawOptionChoices(u8 taskId);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
@@ -119,6 +123,7 @@ static const u16 sOptionMenuText_Pal[] = INCBIN_U16("graphics/interface/option_m
 static const u8 sEqualSignGfx[] = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
 static const u8 sText_RandomCalls[] = _("RANDOM CALLS");
 static const u8 sText_PlayerSprites[] = _("SPRITES");
+static const u8 sText_ExpShare[] = _("EXP SHARE");
 static const u8 sText_Emerald[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}EMERALD");
 static const u8 sText_Ruby[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}RUBY");
 static u8 sOptionMenuScrollOffset;
@@ -134,6 +139,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_FRAMETYPE]   = gText_Frame,
     [MENUITEM_RANDOM_CALLS] = sText_RandomCalls,
     [MENUITEM_PLAYER_SPRITES] = sText_PlayerSprites,
+    [MENUITEM_EXP_SHARE] = sText_ExpShare,
     [MENUITEM_CANCEL]      = gText_OptionMenuCancel,
 };
 
@@ -364,6 +370,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tRandomCallsOff = gSaveBlock2Ptr->optionsRandomCallsOff;
         gTasks[taskId].tPlayerSpriteStyle = gSaveBlock2Ptr->optionsRubyPlayerSprites;
+        gTasks[taskId].tExpShareOff = gSaveBlock2Ptr->optionsExpShareOff;
 
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
@@ -373,6 +380,7 @@ void CB2_InitOptionMenu(void)
         FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
         RandomCalls_DrawChoices(gTasks[taskId].tRandomCallsOff);
         PlayerSprites_DrawChoices(gTasks[taskId].tPlayerSpriteStyle);
+        ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
 
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
@@ -480,6 +488,7 @@ void CB2_InitFieldOptionMenu(void)
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tRandomCallsOff = gSaveBlock2Ptr->optionsRandomCallsOff;
         gTasks[taskId].tPlayerSpriteStyle = gSaveBlock2Ptr->optionsRubyPlayerSprites;
+        gTasks[taskId].tExpShareOff = gSaveBlock2Ptr->optionsExpShareOff;
 
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
@@ -489,6 +498,7 @@ void CB2_InitFieldOptionMenu(void)
         FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
         RandomCalls_DrawChoices(gTasks[taskId].tRandomCallsOff);
         PlayerSprites_DrawChoices(gTasks[taskId].tPlayerSpriteStyle);
+        ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
 
         // Upload the complete header, all eight option rows and the
@@ -550,6 +560,7 @@ static void Task_PrepareInlineOptions(u8 taskId)
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tRandomCallsOff = gSaveBlock2Ptr->optionsRandomCallsOff;
         gTasks[taskId].tPlayerSpriteStyle = gSaveBlock2Ptr->optionsRubyPlayerSprites;
+        gTasks[taskId].tExpShareOff = gSaveBlock2Ptr->optionsExpShareOff;
         PutWindowTilemap(WIN_HEADER);
         PutWindowTilemap(WIN_OPTIONS);
         DrawHeaderText();
@@ -566,6 +577,7 @@ static void Task_PrepareInlineOptions(u8 taskId)
         FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
         RandomCalls_DrawChoices(gTasks[taskId].tRandomCallsOff);
         PlayerSprites_DrawChoices(gTasks[taskId].tPlayerSpriteStyle);
+        ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
         DrawMainMenuWindowBorder(&sInlineOptionWindowTemplates[WIN_HEADER], INLINE_OPTION_FRAME_TILE);
         DrawMainMenuWindowBorder(&sInlineOptionWindowTemplates[WIN_OPTIONS], INLINE_OPTION_FRAME_TILE);
@@ -689,13 +701,18 @@ static void Task_OptionMenuProcessInput(u8 taskId)
 
             if (previousOption != gTasks[taskId].tRandomCallsOff)
                 RandomCalls_DrawChoices(gTasks[taskId].tRandomCallsOff);
-        PlayerSprites_DrawChoices(gTasks[taskId].tPlayerSpriteStyle);
             break;
         case MENUITEM_PLAYER_SPRITES:
             previousOption = gTasks[taskId].tPlayerSpriteStyle;
             gTasks[taskId].tPlayerSpriteStyle = BattleScene_ProcessInput(gTasks[taskId].tPlayerSpriteStyle);
             if (previousOption != gTasks[taskId].tPlayerSpriteStyle)
                 PlayerSprites_DrawChoices(gTasks[taskId].tPlayerSpriteStyle);
+            break;
+        case MENUITEM_EXP_SHARE:
+            previousOption = gTasks[taskId].tExpShareOff;
+            gTasks[taskId].tExpShareOff = BattleScene_ProcessInput(gTasks[taskId].tExpShareOff);
+            if (previousOption != gTasks[taskId].tExpShareOff)
+                ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
             break;
         default:
             return;
@@ -747,6 +764,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->optionsRandomCallsOff = gTasks[taskId].tRandomCallsOff;
+    gSaveBlock2Ptr->optionsExpShareOff = gTasks[taskId].tExpShareOff;
     if (gSaveBlock2Ptr->optionsRubyPlayerSprites != gTasks[taskId].tPlayerSpriteStyle)
     {
         gSaveBlock2Ptr->optionsRubyPlayerSprites = gTasks[taskId].tPlayerSpriteStyle;
@@ -1012,6 +1030,12 @@ static void PlayerSprites_DrawChoices(u8 selection)
                          YPOS_PLAYER_SPRITES, selection == 1);
 }
 
+static void ExpShare_DrawChoices(u8 selection)
+{
+    DrawOptionMenuChoice(gText_BattleSceneOn, 104, YPOS_EXP_SHARE, selection == 0);
+    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), YPOS_EXP_SHARE, selection == 1);
+}
+
 static void RedrawOptionChoices(u8 taskId)
 {
     TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
@@ -1022,6 +1046,7 @@ static void RedrawOptionChoices(u8 taskId)
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
     RandomCalls_DrawChoices(gTasks[taskId].tRandomCallsOff);
     PlayerSprites_DrawChoices(gTasks[taskId].tPlayerSpriteStyle);
+    ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
 }
 
 static u8 BattleStyle_ProcessInput(u8 selection)

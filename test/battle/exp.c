@@ -1,5 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
+#include "config/caps.h"
+#include "pokemon.h"
 
 #if B_EXP_CATCH >= GEN_6
 
@@ -55,6 +57,7 @@ WILD_BATTLE_TEST("Lucky Egg boosts gained exp points by 50%", s32 exp)
     PARAMETRIZE { item = ITEM_NONE; }
 
     GIVEN {
+        gSaveBlock2Ptr->optionsExpShareOff = TRUE;
         PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(item); }
         OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
     } WHEN {
@@ -129,6 +132,7 @@ WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not partici
     PARAMETRIZE { item = ITEM_EXP_SHARE; }
 
     GIVEN {
+        gSaveBlock2Ptr->optionsExpShareOff = TRUE;
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT) { Level(40); Item(item); }
         OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
@@ -148,3 +152,52 @@ WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not partici
 }
 
 #endif // I_EXP_SHARE_ITEM
+
+#if B_SCALED_EXP < GEN_5 && B_EXP_CAP_TYPE == EXP_CAP_NONE
+
+WILD_BATTLE_TEST("Team Exp Share distributes experience and stacks Lucky Eggs")
+{
+    u32 shares = 0;
+    u32 eggs = 0;
+
+    PARAMETRIZE { shares = 0; eggs = 0; }
+    PARAMETRIZE { shares = 1; eggs = 0; }
+    PARAMETRIZE { shares = 0; eggs = 1; }
+    PARAMETRIZE { shares = 0; eggs = 2; }
+    PARAMETRIZE { shares = 1; eggs = 2; }
+    PARAMETRIZE { shares = 2; eggs = 4; }
+    PARAMETRIZE { shares = 0; eggs = 6; }
+
+    GIVEN {
+        gSaveBlock2Ptr->optionsExpShareOff = FALSE;
+        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+        {
+            u32 item = ITEM_NONE;
+            // First Exp. Share is on a benched Pokemon, second on the lead.
+            if ((shares >= 1 && slot == 1) || (shares >= 2 && slot == 0))
+                item = ITEM_EXP_SHARE;
+            else if (slot >= PARTY_SIZE - eggs)
+                item = ITEM_LUCKY_EGG;
+            PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(item); }
+        }
+        OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 10 / 7;
+        u32 startingExp = gExperienceTables[gSpeciesInfo[SPECIES_WOBBUFFET].growthRate][20];
+
+        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+        {
+            u32 item = GetMonData(&gPlayerParty[slot], MON_DATA_HELD_ITEM);
+            u32 percent = item == ITEM_EXP_SHARE ? 100 : (shares != 0 ? 20 : 55);
+            u32 expected = max(1u, baseExp * (percent + 20 * eggs) / 100);
+
+            if (IsTradedMon(&gPlayerParty[slot]))
+                expected = expected * 150 / 100;
+            EXPECT_EQ(GetMonData(&gPlayerParty[slot], MON_DATA_EXP), startingExp + expected);
+        }
+    }
+}
+
+#endif

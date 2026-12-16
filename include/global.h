@@ -579,7 +579,8 @@ struct SaveBlock2
              u16 regionMapZoom:1; // whether the map is zoomed in
              u16 optionsRandomCallsOff:1; // Suppress unsolicited Match Call popups
              u16 optionsRubyPlayerSprites:1; // 0=Emerald, 1=Ruby. Reuses a reserved bit.
-             //u16 padding1:2;
+             u16 optionsExpShareOff:1; // 0=ON (also the default for existing saves), 1=OFF.
+             //u16 padding1:1;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 filler_90[0x8];

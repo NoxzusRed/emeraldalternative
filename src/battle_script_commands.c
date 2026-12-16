@@ -5342,16 +5342,36 @@ static void Cmd_getexp(void)
             u32 expShareBits = 0;
             s32 viaSentIn = 0;
             s32 viaExpShare = 0;
+            bool32 teamExpShare = !gSaveBlock2Ptr->optionsExpShareOff;
+            bool32 hasHeldExpShare = FALSE;
+            u32 luckyEggCount = 0;
 
             for (i = 0; i < PARTY_SIZE; i++)
             {
+                if (teamExpShare)
+                {
+                    u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+
+                    // Only the player's actual party contributes held-item effects.
+                    // Fainted members still contribute, but cannot receive EXP.
+                    if (species == SPECIES_NONE || species == SPECIES_EGG
+                     || (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && i >= MULTI_PARTY_SIZE))
+                        continue;
+
+                    holdEffect = GetMonHoldEffect(&gPlayerParty[i]);
+                    if (holdEffect == HOLD_EFFECT_EXP_SHARE)
+                        hasHeldExpShare = TRUE;
+                    else if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+                        luckyEggCount++;
+                }
+
                 if (!IsValidForBattle(&gPlayerParty[i]))
                     continue;
                 if ((1u << i) & sentInBits)
                     viaSentIn++;
 
                 holdEffect = GetMonHoldEffect(&gPlayerParty[i]);
-                if (holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
+                if (teamExpShare || holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
                 {
                     expShareBits |= 1u << i;
                     viaExpShare++;
@@ -5380,7 +5400,17 @@ static void Cmd_getexp(void)
             if (B_TRAINER_EXP_MULTIPLIER <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                 calculatedExp = (calculatedExp * 150) / 100;
 
-            if (B_SPLIT_EXP < GEN_6)
+            if (teamExpShare)
+            {
+                // Snapshot both rewards for this defeated Pokemon. Lucky Eggs
+                // add percentage points of the FULL, unsplit experience reward.
+                u32 bonus = 20 * luckyEggCount;
+                u32 teamPercent = hasHeldExpShare ? 20 : 55;
+
+                *exp = max(1u, calculatedExp * (100 + bonus) / 100);
+                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (teamPercent + bonus) / 100);
+            }
+            else if (B_SPLIT_EXP < GEN_6)
             {
                 if (viaExpShare) // at least one mon is getting exp via exp share
                 {
@@ -5420,7 +5450,7 @@ static void Cmd_getexp(void)
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
             holdEffect = GetMonHoldEffect(&gPlayerParty[*expMonId]);
 
-            if ((holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
+            if ((gSaveBlock2Ptr->optionsExpShareOff && holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
              || GetMonData(&gPlayerParty[*expMonId], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
             {
                 gBattleScripting.getexpState = 5;
@@ -5450,15 +5480,26 @@ static void Cmd_getexp(void)
 
                 if (IsValidForBattle(&gPlayerParty[*expMonId]))
                 {
-                    if (wasSentOut)
-                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, gBattleStruct->expValue);
-                    else
-                        gBattleStruct->battlerExpReward = 0;
-
-                    if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
-                        && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
+                    if (!gSaveBlock2Ptr->optionsExpShareOff)
                     {
-                        gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, gBattleStruct->expShareExpValue);;
+                        u32 reward = holdEffect == HOLD_EFFECT_EXP_SHARE
+                                   ? gBattleStruct->expValue
+                                   : gBattleStruct->expShareExpValue;
+
+                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, reward);
+                    }
+                    else
+                    {
+                        if (wasSentOut)
+                            gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, gBattleStruct->expValue);
+                        else
+                            gBattleStruct->battlerExpReward = 0;
+
+                        if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
+                            && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
+                        {
+                            gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, gBattleStruct->expShareExpValue);
+                        }
                     }
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
@@ -5512,7 +5553,7 @@ static void Cmd_getexp(void)
                     {
                         PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
                     }
-                    else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                    else if ((!gSaveBlock2Ptr->optionsExpShareOff || IsGen6ExpShareEnabled()) && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
                     {
                         gLastUsedItem = ITEM_EXP_SHARE;
                         PrepareStringBattle(STRINGID_TEAMGAINEDEXP, gBattleStruct->expGetterBattlerId);
@@ -17768,7 +17809,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
     if (IsTradedMon(&gPlayerParty[expGetterMonId]))
         *expAmount = (*expAmount * 150) / 100;
-    if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+    if (gSaveBlock2Ptr->optionsExpShareOff && holdEffect == HOLD_EFFECT_LUCKY_EGG)
         *expAmount = (*expAmount * 150) / 100;
     if (B_UNEVOLVED_EXP_MULTIPLIER >= GEN_6 && IsMonPastEvolutionLevel(&gPlayerParty[expGetterMonId]))
         *expAmount = (*expAmount * 4915) / 4096;

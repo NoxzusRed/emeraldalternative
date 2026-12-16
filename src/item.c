@@ -932,8 +932,25 @@ u32 GetItemHoldEffectParam(u32 itemId)
     return gItemsInfo[SanitizeItemId(itemId)].holdEffectParam;
 }
 
+static const u8 sTeamExpShareDescription[] = _(
+    "Full Exp. for its\n"
+    "holder; less for\n"
+    "other team members.");
+
+static const u8 sTeamLuckyEggDescription[] = _(
+    "Boosts team Exp.\n"
+    "More Lucky Eggs\n"
+    "raise it further.");
+
 const u8 *GetItemDescription(u16 itemId)
 {
+    if (gSaveBlock2Ptr != NULL && !gSaveBlock2Ptr->optionsExpShareOff)
+    {
+        if (itemId == ITEM_EXP_SHARE)
+            return sTeamExpShareDescription;
+        if (itemId == ITEM_LUCKY_EGG)
+            return sTeamLuckyEggDescription;
+    }
     return gItemsInfo[SanitizeItemId(itemId)].description;
 }
 
