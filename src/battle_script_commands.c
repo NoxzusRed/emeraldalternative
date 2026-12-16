@@ -5307,20 +5307,20 @@ static bool32 TryStartBattleLevelEvolution(u32 partyId)
     return TRUE;
 }
 
-static bool32 HasMultipleExpSharePartyMembers(void)
+static u32 CountAliveExpSharePartyMembers(void)
 {
     u32 count = 0;
     u32 partySize = (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER) ? MULTI_PARTY_SIZE : PARTY_SIZE;
 
-    // Count actual party members, including fainted Pokemon, but not eggs.
+    // Eggs and fainted Pokemon don't count toward the held Exp. Share split.
     for (u32 i = 0; i < partySize; i++)
     {
         u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
-        if (species != SPECIES_NONE && species != SPECIES_EGG && ++count >= 2)
-            return TRUE;
+        if (species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_HP) != 0)
+            count++;
     }
 
-    return FALSE;
+    return count;
 }
 
 static void Cmd_getexp(void)
@@ -5359,7 +5359,7 @@ static void Cmd_getexp(void)
             s32 viaSentIn = 0;
             s32 viaExpShare = 0;
             bool32 teamExpShare = !gSaveBlock2Ptr->optionsExpShareOff;
-            bool32 heldExpShareAllowed = teamExpShare && HasMultipleExpSharePartyMembers();
+            u32 alivePartyCount = teamExpShare ? CountAliveExpSharePartyMembers() : 0;
             bool32 hasHeldExpShare = FALSE;
             u32 luckyEggCount = 0;
 
@@ -5370,13 +5370,13 @@ static void Cmd_getexp(void)
                     u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
 
                     // Only the player's actual party contributes held-item effects.
-                    // Fainted members still contribute, but cannot receive EXP.
+                    // Exp. Share requires a living holder; Lucky Eggs retain their team-wide bonus.
                     if (species == SPECIES_NONE || species == SPECIES_EGG
                      || (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && i >= MULTI_PARTY_SIZE))
                         continue;
 
                     holdEffect = GetMonHoldEffect(&gPlayerParty[i]);
-                    if (heldExpShareAllowed && holdEffect == HOLD_EFFECT_EXP_SHARE)
+                    if (alivePartyCount >= 2 && holdEffect == HOLD_EFFECT_EXP_SHARE && GetMonData(&gPlayerParty[i], MON_DATA_HP) != 0)
                         hasHeldExpShare = TRUE;
                     else if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
                         luckyEggCount++;
@@ -5429,7 +5429,7 @@ static void Cmd_getexp(void)
                     {
                         u8 monId = originalOrder[orderPos];
                         u32 rewardGroup = 1;
-                        if (GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE)
+                        if (GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE && GetMonData(&gPlayerParty[monId], MON_DATA_HP) != 0)
                             rewardGroup = (activePartyBits & (1u << monId)) ? 0 : 2;
                         if (rewardGroup == group)
                             gBattleStruct->expGettersOrder[orderId++] = monId;
@@ -5453,10 +5453,12 @@ static void Cmd_getexp(void)
                 // Snapshot both rewards for this defeated Pokemon. Lucky Eggs
                 // add percentage points of the FULL, unsplit experience reward.
                 u32 bonus = 20 * luckyEggCount;
-                u32 teamPercent = hasHeldExpShare ? 20 : 55;
+                // Shift the holder's 45 extra percentage points away from the
+                // other living members equally. Basis points preserve 32.5% and 43.75%.
+                u32 teamBasisPoints = hasHeldExpShare ? 5500 - 4500 / (alivePartyCount - 1) : 5500;
 
                 *exp = max(1u, calculatedExp * (100 + bonus) / 100);
-                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (teamPercent + bonus) / 100);
+                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (teamBasisPoints + 100 * bonus) / 10000);
             }
             else if (B_SPLIT_EXP < GEN_6)
             {
@@ -5497,8 +5499,8 @@ static void Cmd_getexp(void)
         {
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
             holdEffect = GetMonHoldEffect(&gPlayerParty[*expMonId]);
-            // A solo Pokemon uses the regular team reward and team message.
-            if (!gSaveBlock2Ptr->optionsExpShareOff && holdEffect == HOLD_EFFECT_EXP_SHARE && !HasMultipleExpSharePartyMembers())
+            // A lone living Pokemon uses the regular team reward and team message.
+            if (!gSaveBlock2Ptr->optionsExpShareOff && holdEffect == HOLD_EFFECT_EXP_SHARE && CountAliveExpSharePartyMembers() < 2)
                 holdEffect = HOLD_EFFECT_NONE;
 
             if ((gSaveBlock2Ptr->optionsExpShareOff && holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
