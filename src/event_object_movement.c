@@ -4475,7 +4475,14 @@ void MovementType_BerryTreeGrowth(struct Sprite *sprite)
          || (objectEvent->mapGroup == MAP_GROUP(MAP_ROUTE102)
           && objectEvent->mapNum == MAP_NUM(MAP_ROUTE102)
           && (objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_102_ORAN
-           || objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_102_PECHA)))
+           || objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_102_PECHA))
+         // The four vertically arranged soil patches on Route 104 use the same offset.
+         || (objectEvent->mapGroup == MAP_GROUP(MAP_ROUTE104)
+          && objectEvent->mapNum == MAP_NUM(MAP_ROUTE104)
+          && (objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_104_SOIL_1
+           || objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_104_ORAN_1
+           || objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_104_SOIL_4
+           || objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_104_CHERI_2)))
             sprite->y2 = 0;
         else
             sprite->y2 = -8;
