@@ -5391,17 +5391,31 @@ static void Cmd_getexp(void)
 
             if (teamExpShare)
             {
-                // Process held Exp. Share recipients before the rest of the team,
-                // preserving the existing order within both groups.
-                u32 holderCount = 0;
-                for (u32 orderPos = 0; orderPos < orderId; orderPos++)
+                u32 activePartyBits = 0;
+                u32 originalCount = orderId;
+                u8 originalOrder[PARTY_SIZE];
+
+                for (u32 battlerId = 0; battlerId < gBattlersCount; battlerId++)
                 {
-                    u8 monId = gBattleStruct->expGettersOrder[orderPos];
-                    if (GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE)
+                    if (IsOnPlayerSide(battlerId) && IsBattlerAlive(battlerId))
+                        activePartyBits |= 1u << gBattlerPartyIndexes[battlerId];
+                }
+
+                // Announce active Exp. Share holders, then the shared team
+                // reward, then reserve Exp. Share holders. A mon that switched
+                // out is in reserve even if it participated against this foe.
+                memcpy(originalOrder, gBattleStruct->expGettersOrder, originalCount);
+                orderId = 0;
+                for (u32 group = 0; group < 3; group++)
+                {
+                    for (u32 orderPos = 0; orderPos < originalCount; orderPos++)
                     {
-                        for (u32 j = orderPos; j > holderCount; j--)
-                            gBattleStruct->expGettersOrder[j] = gBattleStruct->expGettersOrder[j - 1];
-                        gBattleStruct->expGettersOrder[holderCount++] = monId;
+                        u8 monId = originalOrder[orderPos];
+                        u32 rewardGroup = 1;
+                        if (GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE)
+                            rewardGroup = (activePartyBits & (1u << monId)) ? 0 : 2;
+                        if (rewardGroup == group)
+                            gBattleStruct->expGettersOrder[orderId++] = monId;
                     }
                 }
             }

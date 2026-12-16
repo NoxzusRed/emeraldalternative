@@ -200,59 +200,94 @@ WILD_BATTLE_TEST("Team Exp Share distributes experience and stacks Lucky Eggs")
     }
 }
 
-WILD_BATTLE_TEST("Team Exp Share announces holders before one shared team reward")
+WILD_BATTLE_TEST("Team Exp Share announces active holders before the team and reserve holders after it")
 {
-    u32 shares = 0;
+    u32 heldSlots = 0;
     bool32 luckyEgg = FALSE;
+    bool32 switchOut = FALSE;
 
-    PARAMETRIZE { shares = 0; luckyEgg = FALSE; }
-    PARAMETRIZE { shares = 1; luckyEgg = FALSE; }
-    PARAMETRIZE { shares = 1; luckyEgg = TRUE; }
-    PARAMETRIZE { shares = 2; luckyEgg = FALSE; }
+    PARAMETRIZE { heldSlots = 0; luckyEgg = FALSE; switchOut = FALSE; }
+    PARAMETRIZE { heldSlots = 1; luckyEgg = FALSE; switchOut = FALSE; }
+    PARAMETRIZE { heldSlots = 2; luckyEgg = FALSE; switchOut = FALSE; }
+    PARAMETRIZE { heldSlots = 2; luckyEgg = TRUE;  switchOut = FALSE; }
+    PARAMETRIZE { heldSlots = 3; luckyEgg = FALSE; switchOut = FALSE; }
+    PARAMETRIZE { heldSlots = 6; luckyEgg = FALSE; switchOut = FALSE; }
+    PARAMETRIZE { heldSlots = 1; luckyEgg = FALSE; switchOut = TRUE; }
 
     GIVEN {
         gSaveBlock2Ptr->optionsExpShareOff = FALSE;
         memset(gSaveBlock2Ptr->playerTrainerId, 0, sizeof(gSaveBlock2Ptr->playerTrainerId));
-        PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(luckyEgg ? ITEM_LUCKY_EGG : ITEM_NONE); }
-        PLAYER(SPECIES_WYNAUT) { Level(20); Item(shares >= 1 ? ITEM_EXP_SHARE : ITEM_NONE); }
-        PLAYER(SPECIES_PIKACHU) { Level(20); Item(shares >= 2 ? ITEM_EXP_SHARE : ITEM_NONE); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); Item((heldSlots & 1) ? ITEM_EXP_SHARE : (luckyEgg ? ITEM_LUCKY_EGG : ITEM_NONE)); }
+        PLAYER(SPECIES_WYNAUT) { Level(20); Item((heldSlots & 2) ? ITEM_EXP_SHARE : ITEM_NONE); }
+        PLAYER(SPECIES_PIKACHU) { Level(20); Item((heldSlots & 4) ? ITEM_EXP_SHARE : ITEM_NONE); }
         OPPONENT(SPECIES_CATERPIE) { Level(7); HP(1); }
     } WHEN {
+        if (switchOut)
+            TURN { SWITCH(player, 1); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         MESSAGE("The wild Caterpie fainted!");
         if (gSpeciesInfo[SPECIES_CATERPIE].expYield == 39)
         {
-            if (shares == 0)
+            if (heldSlots == 0)
+            {
                 MESSAGE("Your team gained 21 Exp. Points!");
+                NOT MESSAGE("Your team gained 21 Exp. Points!");
+            }
             else if (luckyEgg)
             {
-                MESSAGE("Wynaut gained 46 Exp. Points!");
+                NOT MESSAGE("Wynaut gained 46 Exp. Points!");
                 MESSAGE("Your team gained 15 Exp. Points!");
+                MESSAGE("Wynaut gained 46 Exp. Points!");
             }
             else
             {
-                MESSAGE("Wynaut gained 39 Exp. Points!");
-                if (shares == 2)
-                    MESSAGE("Pikachu gained 39 Exp. Points!");
+                if ((heldSlots & 1) && !switchOut)
+                {
+                    NOT MESSAGE("Your team gained 7 Exp. Points!");
+                    MESSAGE("Wobbuffet gained 39 Exp. Points!");
+                }
+                if (switchOut || (heldSlots & 6))
+                {
+                    NONE_OF {
+                        if (switchOut)
+                            MESSAGE("Wobbuffet gained 39 Exp. Points!");
+                        if (heldSlots & 2)
+                            MESSAGE("Wynaut gained 39 Exp. Points!");
+                        if (heldSlots & 4)
+                            MESSAGE("Pikachu gained 39 Exp. Points!");
+                    }
+                }
                 MESSAGE("Your team gained 7 Exp. Points!");
+                if (switchOut)
+                    MESSAGE("Wobbuffet gained 39 Exp. Points!");
+                if (heldSlots & 2)
+                    MESSAGE("Wynaut gained 39 Exp. Points!");
+                if (heldSlots & 4)
+                    MESSAGE("Pikachu gained 39 Exp. Points!");
+                NOT MESSAGE("Your team gained 7 Exp. Points!");
             }
         }
         else
         {
-            if (shares == 0)
+            if (heldSlots == 0)
                 MESSAGE("Your team gained 29 Exp. Points!");
             else if (luckyEgg)
             {
-                MESSAGE("Wynaut gained 63 Exp. Points!");
                 MESSAGE("Your team gained 21 Exp. Points!");
+                MESSAGE("Wynaut gained 63 Exp. Points!");
             }
             else
             {
-                MESSAGE("Wynaut gained 53 Exp. Points!");
-                if (shares == 2)
-                    MESSAGE("Pikachu gained 53 Exp. Points!");
+                if ((heldSlots & 1) && !switchOut)
+                    MESSAGE("Wobbuffet gained 53 Exp. Points!");
                 MESSAGE("Your team gained 10 Exp. Points!");
+                if (switchOut)
+                    MESSAGE("Wobbuffet gained 53 Exp. Points!");
+                if (heldSlots & 2)
+                    MESSAGE("Wynaut gained 53 Exp. Points!");
+                if (heldSlots & 4)
+                    MESSAGE("Pikachu gained 53 Exp. Points!");
             }
         }
     }
