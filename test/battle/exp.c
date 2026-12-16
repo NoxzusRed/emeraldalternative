@@ -200,4 +200,62 @@ WILD_BATTLE_TEST("Team Exp Share distributes experience and stacks Lucky Eggs")
     }
 }
 
+WILD_BATTLE_TEST("Team Exp Share announces holders before one shared team reward")
+{
+    u32 shares = 0;
+    bool32 luckyEgg = FALSE;
+
+    PARAMETRIZE { shares = 0; luckyEgg = FALSE; }
+    PARAMETRIZE { shares = 1; luckyEgg = FALSE; }
+    PARAMETRIZE { shares = 1; luckyEgg = TRUE; }
+    PARAMETRIZE { shares = 2; luckyEgg = FALSE; }
+
+    GIVEN {
+        gSaveBlock2Ptr->optionsExpShareOff = FALSE;
+        memset(gSaveBlock2Ptr->playerTrainerId, 0, sizeof(gSaveBlock2Ptr->playerTrainerId));
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(luckyEgg ? ITEM_LUCKY_EGG : ITEM_NONE); }
+        PLAYER(SPECIES_WYNAUT) { Level(20); Item(shares >= 1 ? ITEM_EXP_SHARE : ITEM_NONE); }
+        PLAYER(SPECIES_PIKACHU) { Level(20); Item(shares >= 2 ? ITEM_EXP_SHARE : ITEM_NONE); }
+        OPPONENT(SPECIES_CATERPIE) { Level(7); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        MESSAGE("The wild Caterpie fainted!");
+        if (gSpeciesInfo[SPECIES_CATERPIE].expYield == 39)
+        {
+            if (shares == 0)
+                MESSAGE("Your team gained 21 Exp. Points!");
+            else if (luckyEgg)
+            {
+                MESSAGE("Wynaut gained 46 Exp. Points!");
+                MESSAGE("Your team gained 15 Exp. Points!");
+            }
+            else
+            {
+                MESSAGE("Wynaut gained 39 Exp. Points!");
+                if (shares == 2)
+                    MESSAGE("Pikachu gained 39 Exp. Points!");
+                MESSAGE("Your team gained 7 Exp. Points!");
+            }
+        }
+        else
+        {
+            if (shares == 0)
+                MESSAGE("Your team gained 29 Exp. Points!");
+            else if (luckyEgg)
+            {
+                MESSAGE("Wynaut gained 63 Exp. Points!");
+                MESSAGE("Your team gained 21 Exp. Points!");
+            }
+            else
+            {
+                MESSAGE("Wynaut gained 53 Exp. Points!");
+                if (shares == 2)
+                    MESSAGE("Pikachu gained 53 Exp. Points!");
+                MESSAGE("Your team gained 10 Exp. Points!");
+            }
+        }
+    }
+}
+
 #endif

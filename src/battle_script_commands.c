@@ -5377,7 +5377,7 @@ static void Cmd_getexp(void)
                     viaExpShare++;
                 }
             }
-            // Get order of mons getting exp: 1. all mons via sent in, 2. all mons via exp share
+            // Get order of mons getting exp: 1. all mons via sent in, 2. all mons via exp share.
             for (i = 0; i < PARTY_SIZE; i++)
             {
                 if ((1u << i) & sentInBits)
@@ -5387,6 +5387,23 @@ static void Cmd_getexp(void)
             {
                 if (!((1u << i) & sentInBits) && (1u << i) & expShareBits)
                     gBattleStruct->expGettersOrder[orderId++] = i;
+            }
+
+            if (teamExpShare)
+            {
+                // Process held Exp. Share recipients before the rest of the team,
+                // preserving the existing order within both groups.
+                u32 holderCount = 0;
+                for (u32 orderPos = 0; orderPos < orderId; orderPos++)
+                {
+                    u8 monId = gBattleStruct->expGettersOrder[orderPos];
+                    if (GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE)
+                    {
+                        for (u32 j = orderPos; j > holderCount; j--)
+                            gBattleStruct->expGettersOrder[j] = gBattleStruct->expGettersOrder[j - 1];
+                        gBattleStruct->expGettersOrder[holderCount++] = monId;
+                    }
+                }
             }
             if (orderId < PARTY_SIZE)
                 gBattleStruct->expGettersOrder[orderId] = PARTY_SIZE;
@@ -5549,11 +5566,34 @@ static void Cmd_getexp(void)
                     PREPARE_STRING_BUFFER(gBattleTextBuff2, i);
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
 
-                    if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                    if (!gSaveBlock2Ptr->optionsExpShareOff)
+                    {
+                        if (gBattleStruct->battlerExpReward != 0)
+                        {
+                            if (holdEffect == HOLD_EFFECT_EXP_SHARE)
+                            {
+                                // Show the holder's actual reward, without the individual boosted wording.
+                                PREPARE_STRING_BUFFER(gBattleTextBuff2, STRINGID_EMPTYSTRING4);
+                                PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
+                            }
+                            else if (!gBattleStruct->teamGotExpMsgPrinted)
+                            {
+                                // Show the common per-mon reward (including team-wide bonuses),
+                                // not the first recipient's personal modifiers.
+                                u32 teamReward = gBattleStruct->expShareExpValue;
+                                if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
+                                    teamReward = (teamReward * 150) / 100;
+                                PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, teamReward);
+                                PrepareStringBattle(STRINGID_TEAMGAINEDEXPWITHVALUE, gBattleStruct->expGetterBattlerId);
+                                gBattleStruct->teamGotExpMsgPrinted = TRUE;
+                            }
+                        }
+                    }
+                    else if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
                     {
                         PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
                     }
-                    else if ((!gSaveBlock2Ptr->optionsExpShareOff || IsGen6ExpShareEnabled()) && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                    else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted)
                     {
                         gLastUsedItem = ITEM_EXP_SHARE;
                         PrepareStringBattle(STRINGID_TEAMGAINEDEXP, gBattleStruct->expGetterBattlerId);
