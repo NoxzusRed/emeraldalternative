@@ -47,7 +47,7 @@
 #line 18
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 17
-            .lvl = 48,
+            .lvl = 56,
 #line 16
             .nature = NATURE_BRAVE,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
@@ -56,7 +56,7 @@
                 MOVE_LIGHT_SCREEN,
                 MOVE_ZEN_HEADBUTT,
                 MOVE_REFLECT,
-                MOVE_METAL_CLAW,
+                MOVE_METEOR_MASH,
             },
             },
             {
@@ -68,7 +68,7 @@
 #line 28
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 27
-            .lvl = 48,
+            .lvl = 57,
 #line 26
             .nature = NATURE_IMPISH,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
@@ -89,7 +89,7 @@
 #line 38
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 37
-            .lvl = 48,
+            .lvl = 59,
 #line 36
             .nature = NATURE_ADAMANT,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,

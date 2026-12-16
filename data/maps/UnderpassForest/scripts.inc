@@ -118,7 +118,7 @@ UnderpassForest_EventScript_GolurkEast::
     lockall
     playmoncry SPECIES_GOLURK, CRY_MODE_NORMAL
     waitmoncry
-    setwildbattle SPECIES_GOLURK, 65
+    setwildbattle SPECIES_GOLURK, 80
     setflag FLAG_BATTLE_NO_RUNNING
     setflag FLAG_SYS_CTRL_OBJ_DELETE
     dowildbattle
@@ -175,7 +175,7 @@ UnderpassForest_EventScript_MegaGolurk::
     goto_if_unset FLAG_TEMP_A, UnderpassForest_MegaGolurkDormant
     playmoncry SPECIES_GOLURK_MEGA, CRY_MODE_NORMAL
     waitmoncry
-    setwildbattle SPECIES_GOLURK_MEGA, 70
+    setwildbattle SPECIES_GOLURK_MEGA, 85
     setflag FLAG_BATTLE_NO_RUNNING
     setflag FLAG_BATTLE_NO_CATCHING
     setflag FLAG_SYS_CTRL_OBJ_DELETE
