@@ -5406,7 +5406,7 @@ static void Cmd_getexp(void)
                     gBattleStruct->expGettersOrder[orderId++] = i;
             }
 
-            if (hasHeldExpShare)
+            if (teamExpShare)
             {
                 u32 activePartyBits = 0;
                 u32 originalCount = orderId;
@@ -5417,20 +5417,20 @@ static void Cmd_getexp(void)
                     if (IsOnPlayerSide(battlerId) && IsBattlerAlive(battlerId))
                         activePartyBits |= 1u << gBattlerPartyIndexes[battlerId];
                 }
+                gBattleStruct->expActivePartyBits = activePartyBits;
 
-                // Announce active Exp. Share holders, then the shared team
-                // reward, then reserve Exp. Share holders. A mon that switched
-                // out is in reserve even if it participated against this foe.
+                // Active holders first, then other active Pokémon, reserve
+                // holders, and finally the reserves receiving EXP silently.
                 memcpy(originalOrder, gBattleStruct->expGettersOrder, originalCount);
                 orderId = 0;
-                for (u32 group = 0; group < 3; group++)
+                for (u32 group = 0; group < 4; group++)
                 {
                     for (u32 orderPos = 0; orderPos < originalCount; orderPos++)
                     {
                         u8 monId = originalOrder[orderPos];
-                        u32 rewardGroup = 1;
-                        if (GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE)
-                            rewardGroup = (activePartyBits & (1u << monId)) ? 0 : 2;
+                        bool32 isActive = (activePartyBits & (1u << monId)) != 0;
+                        bool32 holdsShare = heldExpShareAllowed && GetMonHoldEffect(&gPlayerParty[monId]) == HOLD_EFFECT_EXP_SHARE;
+                        u32 rewardGroup = isActive ? (holdsShare ? 0 : 1) : (holdsShare ? 2 : 3);
                         if (rewardGroup == group)
                             gBattleStruct->expGettersOrder[orderId++] = monId;
                     }
@@ -5450,15 +5450,17 @@ static void Cmd_getexp(void)
 
             if (teamExpShare)
             {
-                // Snapshot both rewards for this defeated Pokemon. Lucky Eggs
-                // add percentage points of the FULL, unsplit experience reward.
+                // Store the full, unsplit base EXP and snapshot the item rates.
+                // Apply these percentages only after calculating each mon's own EXP.
                 u32 bonus = 20 * luckyEggCount;
-                // A held Exp. Share halves the usual team reward, including bonuses.
-                // Divide by 200 to preserve the exact 27.5% base share.
-                u32 teamDivisor = hasHeldExpShare ? 200 : 100;
+                u32 teamPercent = 50;
+                u32 holderPercent = 100;
 
-                *exp = max(1u, calculatedExp * (100 + bonus) / 100);
-                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (50 + bonus) / teamDivisor);
+                *exp = max(1u, calculatedExp);
+                gBattleStruct->heldExpShareRate = (holderPercent + bonus) * 100;
+                gBattleStruct->teamExpShareRate = (teamPercent + bonus) * 100;
+                if (hasHeldExpShare)
+                    gBattleStruct->teamExpShareRate /= 2;
             }
             else if (B_SPLIT_EXP < GEN_6)
             {
@@ -5500,7 +5502,7 @@ static void Cmd_getexp(void)
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
             bool32 soloTeamExpShare = !gSaveBlock2Ptr->optionsExpShareOff && !HasMultipleExpSharePartyMembers();
             holdEffect = GetMonHoldEffect(&gPlayerParty[*expMonId]);
-            // A solo Pokemon uses the regular team reward with an individual message.
+            // A solo Pokémon receives the regular team rate, not the held item rate.
             if (soloTeamExpShare && holdEffect == HOLD_EFFECT_EXP_SHARE)
                 holdEffect = HOLD_EFFECT_NONE;
 
@@ -5536,11 +5538,9 @@ static void Cmd_getexp(void)
                 {
                     if (!gSaveBlock2Ptr->optionsExpShareOff)
                     {
-                        u32 reward = holdEffect == HOLD_EFFECT_EXP_SHARE
-                                   ? gBattleStruct->expValue
-                                   : gBattleStruct->expShareExpValue;
-
-                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, reward);
+                        // Every eligible Pokémon starts with the full battle EXP.
+                        // Personal level scaling and modifiers are applied below.
+                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, gBattleStruct->expValue);
                     }
                     else
                     {
@@ -5557,6 +5557,15 @@ static void Cmd_getexp(void)
                     }
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
+
+                    if (!gSaveBlock2Ptr->optionsExpShareOff && gBattleStruct->battlerExpReward > 0)
+                    {
+                        u32 rate = holdEffect == HOLD_EFFECT_EXP_SHARE
+                                 ? gBattleStruct->heldExpShareRate
+                                 : gBattleStruct->teamExpShareRate;
+
+                        gBattleStruct->battlerExpReward = max(1u, (u32)((u64)gBattleStruct->battlerExpReward * rate / 10000));
+                    }
 
                     if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
                     {
@@ -5605,25 +5614,13 @@ static void Cmd_getexp(void)
 
                     if (!gSaveBlock2Ptr->optionsExpShareOff)
                     {
-                        if (gBattleStruct->battlerExpReward != 0)
+                        // Only active Pokémon and held Exp. Share recipients
+                        // announce their EXP. Other eligible reserves still gain it.
+                        if (gBattleStruct->battlerExpReward != 0
+                         && ((gBattleStruct->expActivePartyBits & (1u << *expMonId)) || holdEffect == HOLD_EFFECT_EXP_SHARE))
                         {
-                            if (holdEffect == HOLD_EFFECT_EXP_SHARE || soloTeamExpShare)
-                            {
-                                // Show the individual's actual reward without boosted wording.
-                                PREPARE_STRING_BUFFER(gBattleTextBuff2, STRINGID_EMPTYSTRING4);
-                                PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
-                            }
-                            else if (!gBattleStruct->teamGotExpMsgPrinted)
-                            {
-                                // Show the common per-mon reward (including team-wide bonuses),
-                                // not the first recipient's personal modifiers.
-                                u32 teamReward = gBattleStruct->expShareExpValue;
-                                if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
-                                    teamReward = (teamReward * 150) / 100;
-                                PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, teamReward);
-                                PrepareStringBattle(STRINGID_TEAMGAINEDEXPWITHVALUE, gBattleStruct->expGetterBattlerId);
-                                gBattleStruct->teamGotExpMsgPrinted = TRUE;
-                            }
+                            PREPARE_STRING_BUFFER(gBattleTextBuff2, STRINGID_EMPTYSTRING4);
+                            PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
                         }
                     }
                     else if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)

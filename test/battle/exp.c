@@ -153,141 +153,128 @@ WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not partici
 
 #endif // I_EXP_SHARE_ITEM
 
-#if B_SCALED_EXP < GEN_5 && B_EXP_CAP_TYPE == EXP_CAP_NONE
+#if B_EXP_CAP_TYPE == EXP_CAP_NONE
 
-WILD_BATTLE_TEST("Team Exp Share distributes experience and stacks Lucky Eggs")
+WILD_BATTLE_TEST("Team Exp Share applies its rates to each Pokemon's full individual EXP", u32 leadExp, u32 reserveExp)
 {
-    u32 shares = 0;
-    u32 eggs = 0;
+    u32 mode = 0;
 
-    PARAMETRIZE { shares = 0; eggs = 0; }
-    PARAMETRIZE { shares = 1; eggs = 0; }
-    PARAMETRIZE { shares = 0; eggs = 1; }
-    PARAMETRIZE { shares = 0; eggs = 2; }
-    PARAMETRIZE { shares = 1; eggs = 2; }
-    PARAMETRIZE { shares = 2; eggs = 4; }
-    PARAMETRIZE { shares = 0; eggs = 6; }
+    PARAMETRIZE { mode = 0; } // Full solo EXP, level 20
+    PARAMETRIZE { mode = 1; } // Full solo EXP, level 10
+    PARAMETRIZE { mode = 2; } // Team EXP, no held items
+    PARAMETRIZE { mode = 3; } // Reserve Exp. Share
+    PARAMETRIZE { mode = 4; } // Reserve Exp. Share and lead Lucky Egg
+    PARAMETRIZE { mode = 5; } // Solo Exp. Share has no effect
 
     GIVEN {
-        gSaveBlock2Ptr->optionsExpShareOff = FALSE;
-        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
-        {
-            u32 item = ITEM_NONE;
-            // First Exp. Share is on a benched Pokemon, second on the lead.
-            if ((shares >= 1 && slot == 1) || (shares >= 2 && slot == 0))
-                item = ITEM_EXP_SHARE;
-            else if (slot >= PARTY_SIZE - eggs)
-                item = ITEM_LUCKY_EGG;
-            PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(item); }
+        gSaveBlock2Ptr->optionsExpShareOff = mode < 2;
+        PLAYER(SPECIES_WOBBUFFET) {
+            Level(mode == 1 ? 10 : 20);
+            Item(mode == 4 ? ITEM_LUCKY_EGG : mode == 5 ? ITEM_EXP_SHARE : ITEM_NONE);
         }
-        OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
+        if (mode >= 2 && mode != 5)
+            PLAYER(SPECIES_WOBBUFFET) { Level(10); Item(mode == 3 || mode == 4 ? ITEM_EXP_SHARE : ITEM_NONE); }
+        OPPONENT(SPECIES_CATERPIE) { Level(20); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } THEN {
-        u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 10 / 7;
-        u32 startingExp = gExperienceTables[gSpeciesInfo[SPECIES_WOBBUFFET].growthRate][20];
+        u32 growthRate = gSpeciesInfo[SPECIES_WOBBUFFET].growthRate;
+        results[i].leadExp = GetMonData(&gPlayerParty[0], MON_DATA_EXP) - gExperienceTables[growthRate][mode == 1 ? 10 : 20];
+        if (mode >= 2 && mode != 5)
+            results[i].reserveExp = GetMonData(&gPlayerParty[1], MON_DATA_EXP) - gExperienceTables[growthRate][10];
+    } FINALLY {
+        if (B_SCALED_EXP >= GEN_5 && B_SCALED_EXP != GEN_6)
+            EXPECT_GT(results[1].leadExp, results[0].leadExp);
 
-        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
-        {
-            u32 item = GetMonData(&gPlayerParty[slot], MON_DATA_HELD_ITEM);
-            u32 percent = item == ITEM_EXP_SHARE ? 100 : (shares != 0 ? 20 : 55);
-            u32 expected = max(1u, baseExp * (percent + 20 * eggs) / 100);
-
-            if (IsTradedMon(&gPlayerParty[slot]))
-                expected = expected * 150 / 100;
-            EXPECT_EQ(GetMonData(&gPlayerParty[slot], MON_DATA_EXP), startingExp + expected);
-        }
+        EXPECT_EQ(results[2].leadExp, max(1u, results[0].leadExp * 50 / 100));
+        EXPECT_EQ(results[2].reserveExp, max(1u, results[1].leadExp * 50 / 100));
+        EXPECT_EQ(results[3].leadExp, max(1u, results[0].leadExp * 25 / 100));
+        EXPECT_EQ(results[3].reserveExp, results[1].leadExp);
+        EXPECT_EQ(results[4].leadExp, max(1u, results[0].leadExp * 35 / 100));
+        EXPECT_EQ(results[4].reserveExp, max(1u, results[1].leadExp * 120 / 100));
+        EXPECT_EQ(results[5].leadExp, results[2].leadExp);
     }
 }
 
-WILD_BATTLE_TEST("Team Exp Share announces active holders before the team and reserve holders after it")
+WILD_BATTLE_TEST("Team Exp Share only announces active Pokemon and Exp Share holders")
 {
-    u32 heldSlots = 0;
-    bool32 luckyEgg = FALSE;
-    bool32 switchOut = FALSE;
-
-    PARAMETRIZE { heldSlots = 0; luckyEgg = FALSE; switchOut = FALSE; }
-    PARAMETRIZE { heldSlots = 1; luckyEgg = FALSE; switchOut = FALSE; }
-    PARAMETRIZE { heldSlots = 2; luckyEgg = FALSE; switchOut = FALSE; }
-    PARAMETRIZE { heldSlots = 2; luckyEgg = TRUE;  switchOut = FALSE; }
-    PARAMETRIZE { heldSlots = 3; luckyEgg = FALSE; switchOut = FALSE; }
-    PARAMETRIZE { heldSlots = 6; luckyEgg = FALSE; switchOut = FALSE; }
-    PARAMETRIZE { heldSlots = 1; luckyEgg = FALSE; switchOut = TRUE; }
+    u32 mode = 0;
+    PARAMETRIZE { mode = 0; } // Active lead only
+    PARAMETRIZE { mode = 1; } // Active lead and reserve holder
+    PARAMETRIZE { mode = 2; } // Switched-out lead without a held item is silent
+    PARAMETRIZE { mode = 3; } // Switched-out lead with Exp. Share is announced
 
     GIVEN {
+        ASSUME(B_SCALED_EXP >= GEN_5 && B_SCALED_EXP != GEN_6);
+        ASSUME(gSpeciesInfo[SPECIES_CATERPIE].expYield == 39 || gSpeciesInfo[SPECIES_CATERPIE].expYield == 53);
         gSaveBlock2Ptr->optionsExpShareOff = FALSE;
         memset(gSaveBlock2Ptr->playerTrainerId, 0, sizeof(gSaveBlock2Ptr->playerTrainerId));
-        PLAYER(SPECIES_WOBBUFFET) { Level(20); Item((heldSlots & 1) ? ITEM_EXP_SHARE : (luckyEgg ? ITEM_LUCKY_EGG : ITEM_NONE)); }
-        PLAYER(SPECIES_WYNAUT) { Level(20); Item((heldSlots & 2) ? ITEM_EXP_SHARE : ITEM_NONE); }
-        PLAYER(SPECIES_PIKACHU) { Level(20); Item((heldSlots & 4) ? ITEM_EXP_SHARE : ITEM_NONE); }
-        OPPONENT(SPECIES_CATERPIE) { Level(7); HP(1); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(mode == 3 ? ITEM_EXP_SHARE : ITEM_NONE); }
+        PLAYER(SPECIES_PIKACHU) { Level(20); Item(mode == 1 ? ITEM_EXP_SHARE : ITEM_NONE); }
+        PLAYER(SPECIES_GEODUDE) { Level(20); }
+        OPPONENT(SPECIES_CATERPIE) { Level(20); HP(1); }
     } WHEN {
-        if (switchOut)
+        if (mode >= 2)
             TURN { SWITCH(player, 1); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         MESSAGE("The wild Caterpie fainted!");
         if (gSpeciesInfo[SPECIES_CATERPIE].expYield == 39)
         {
-            if (heldSlots == 0)
+            NOT MESSAGE("Your team gained 78 Exp. Points!");
+            NOT MESSAGE("Your team gained 39 Exp. Points!");
+            if (mode == 0)
             {
-                MESSAGE("Your team gained 21 Exp. Points!");
-                NOT MESSAGE("Your team gained 21 Exp. Points!");
+                MESSAGE("Wobbuffet gained 78 Exp. Points!");
+                NOT MESSAGE("Pikachu gained 78 Exp. Points!");
+                NOT MESSAGE("Geodude gained 78 Exp. Points!");
             }
-            else if (luckyEgg)
+            else if (mode == 1)
             {
-                NOT MESSAGE("Wynaut gained 46 Exp. Points!");
-                MESSAGE("Your team gained 15 Exp. Points!");
-                MESSAGE("Wynaut gained 46 Exp. Points!");
+                MESSAGE("Wobbuffet gained 39 Exp. Points!");
+                MESSAGE("Pikachu gained 157 Exp. Points!");
+                NOT MESSAGE("Geodude gained 39 Exp. Points!");
+            }
+            else if (mode == 2)
+            {
+                NOT MESSAGE("Wobbuffet gained 78 Exp. Points!");
+                MESSAGE("Pikachu gained 78 Exp. Points!");
+                NOT MESSAGE("Geodude gained 78 Exp. Points!");
             }
             else
             {
-                if ((heldSlots & 1) && !switchOut)
-                {
-                    NOT MESSAGE("Your team gained 7 Exp. Points!");
-                    MESSAGE("Wobbuffet gained 39 Exp. Points!");
-                }
-                if (switchOut || (heldSlots & 6))
-                {
-                    NONE_OF {
-                        if (switchOut)
-                            MESSAGE("Wobbuffet gained 39 Exp. Points!");
-                        if (heldSlots & 2)
-                            MESSAGE("Wynaut gained 39 Exp. Points!");
-                        if (heldSlots & 4)
-                            MESSAGE("Pikachu gained 39 Exp. Points!");
-                    }
-                }
-                MESSAGE("Your team gained 7 Exp. Points!");
-                if (switchOut)
-                    MESSAGE("Wobbuffet gained 39 Exp. Points!");
-                if (heldSlots & 2)
-                    MESSAGE("Wynaut gained 39 Exp. Points!");
-                if (heldSlots & 4)
-                    MESSAGE("Pikachu gained 39 Exp. Points!");
-                NOT MESSAGE("Your team gained 7 Exp. Points!");
+                MESSAGE("Pikachu gained 39 Exp. Points!");
+                MESSAGE("Wobbuffet gained 157 Exp. Points!");
+                NOT MESSAGE("Geodude gained 39 Exp. Points!");
             }
         }
         else
         {
-            if (heldSlots == 0)
-                MESSAGE("Your team gained 29 Exp. Points!");
-            else if (luckyEgg)
+            NOT MESSAGE("Your team gained 106 Exp. Points!");
+            NOT MESSAGE("Your team gained 53 Exp. Points!");
+            if (mode == 0)
             {
-                MESSAGE("Your team gained 21 Exp. Points!");
-                MESSAGE("Wynaut gained 63 Exp. Points!");
+                MESSAGE("Wobbuffet gained 106 Exp. Points!");
+                NOT MESSAGE("Pikachu gained 106 Exp. Points!");
+                NOT MESSAGE("Geodude gained 106 Exp. Points!");
+            }
+            else if (mode == 1)
+            {
+                MESSAGE("Wobbuffet gained 53 Exp. Points!");
+                MESSAGE("Pikachu gained 213 Exp. Points!");
+                NOT MESSAGE("Geodude gained 53 Exp. Points!");
+            }
+            else if (mode == 2)
+            {
+                NOT MESSAGE("Wobbuffet gained 106 Exp. Points!");
+                MESSAGE("Pikachu gained 106 Exp. Points!");
+                NOT MESSAGE("Geodude gained 106 Exp. Points!");
             }
             else
             {
-                if ((heldSlots & 1) && !switchOut)
-                    MESSAGE("Wobbuffet gained 53 Exp. Points!");
-                MESSAGE("Your team gained 10 Exp. Points!");
-                if (switchOut)
-                    MESSAGE("Wobbuffet gained 53 Exp. Points!");
-                if (heldSlots & 2)
-                    MESSAGE("Wynaut gained 53 Exp. Points!");
-                if (heldSlots & 4)
-                    MESSAGE("Pikachu gained 53 Exp. Points!");
+                MESSAGE("Pikachu gained 53 Exp. Points!");
+                MESSAGE("Wobbuffet gained 213 Exp. Points!");
+                NOT MESSAGE("Geodude gained 53 Exp. Points!");
             }
         }
     }
