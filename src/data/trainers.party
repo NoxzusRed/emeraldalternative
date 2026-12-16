@@ -365,6 +365,7 @@ Level: 16
 IVs: 31 HP / 18 Atk / 18 Def / 0 SpA / 18 SpD / 0 Spe
 EVs: 252 HP / 80 Atk
 - Bite
+- Poison Fang
 - Ice Fang
 - Sand Attack
 
@@ -2803,7 +2804,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Eevee @ Nugget
-Level: 10
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Covet
 - Quick Attack
@@ -3991,7 +3992,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 14
+Level: 16
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_HITOSHI ===
@@ -5664,10 +5665,11 @@ EVs: 252 HP / 126 Def / 126 SpD / 64 Atk
 
 Cacturne
 Level: 66
+Ability: Soul Heart
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-EVs: 180 HP / 252 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 126 SpA / 180 Def / 180 SpD
 - Leech Seed
-- Sucker Punch
+- Dark Pulse
 - Energy Ball
 - Spiky Shield
 
@@ -5913,7 +5915,7 @@ Double Battle: No
 AI: Basic Trainer
 
 Roggenrola
-Level: 12
+Level: 15
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 126 HP
 - Tackle
@@ -5922,7 +5924,7 @@ EVs: 126 HP
 - Sand Tomb
 
 Dwebble
-Level: 13
+Level: 15
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 126 HP
 - Fury Cutter
@@ -5950,7 +5952,7 @@ Double Battle: No
 AI: Basic Trainer
 
 Machop
-Level: 16
+Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 126 HP
 - Power-Up Punch
@@ -5959,7 +5961,7 @@ EVs: 126 HP
 - Bulk Up
 
 Riolu
-Level: 16
+Level: 18
 IVs: 12 HP / 18 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 126 HP / 68 Atk
 - Force Palm
@@ -5968,7 +5970,7 @@ EVs: 126 HP / 68 Atk
 - Bulldoze
 
 Meditite
-Level: 17
+Level: 19
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 126 HP / 126 SpA
 - Vacuum Wave
@@ -5977,7 +5979,7 @@ EVs: 126 HP / 126 SpA
 - Calm Mind
 
 Mienfoo @ Sitrus Berry
-Level: 20
+Level: 21
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP
 - Force Palm
@@ -6153,7 +6155,7 @@ Double Battle: No
 AI: Basic Trainer / Risky
 
 Noctowl
-Level: 42
+Level: 43
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 EVs: 252 HP / 200 SpA / 252 Def / 126 SpD / 126 Spe
 - Air Slash
@@ -6162,7 +6164,7 @@ EVs: 252 HP / 200 SpA / 252 Def / 126 SpD / 126 Spe
 - Roost
 
 Tropius
-Level: 42
+Level: 43
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 EVs: 252 HP / 126 SpA / 126 Atk
 - Sunny Day
@@ -6171,7 +6173,7 @@ EVs: 252 HP / 126 SpA / 126 Atk
 - Synthesis
 
 Pelipper
-Level: 43
+Level: 44
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 EVs: 252 HP / 126 Spe / 252 SpD
 - Water Pulse
@@ -6179,7 +6181,7 @@ EVs: 252 HP / 126 Spe / 252 SpD
 - Air Slash
 
 Drifblim
-Level: 44
+Level: 45
 IVs: 25 HP / 31 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 EVs: 252 HP / 126 SpA / 252 SpD / 252 Def / 252 Atk
 - Ominous Wind
@@ -6188,7 +6190,7 @@ EVs: 252 HP / 126 SpA / 252 SpD / 252 Def / 252 Atk
 - Explosion
 
 Skarmory
-Level: 44
+Level: 45
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 EVs: 252 HP / 252 SpD / 126 Atk
 - Sand Attack
@@ -6197,7 +6199,7 @@ EVs: 252 HP / 252 SpD / 126 Atk
 - Aerial Ace
 
 Altaria @ Sitrus Berry
-Level: 45
+Level: 46
 IVs: 31 HP / 31 Atk / 24 Def / 31 SpA / 24 SpD / 31 Spe
 EVs: 252 HP / 40 Def / 40 SpD / 252 SpA / 126 Atk
 - Earthquake
@@ -6349,7 +6351,7 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VIVILLON_MEADOW
-Level: 13
+Level: 15
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Gust
 - Draining Kiss
@@ -7213,7 +7215,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Poochyena
-Level: 8
+Level: 6
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_BILLY ===
@@ -7226,11 +7228,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Zigzagoon
-Level: 9
+Level: 8
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 Hoppip
-Level: 10
+Level: 8
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_JOSH ===
@@ -7243,7 +7245,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Roggenrola
-Level: 12
+Level: 13
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 - Tackle
@@ -7257,13 +7259,8 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Dwebble
-Level: 10
-Ability: Shell Armor
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
-
 Aron
-Level: 12
+Level: 13
 Ability: Rock Head
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -7277,7 +7274,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Mienfoo
-Level: 12
+Level: 11
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_BEN ===
@@ -7508,11 +7505,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Zigzagoon
-Level: 6
+Level: 5
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 Hoothoot
-Level: 7
+Level: 6
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_TIMMY ===
@@ -7642,15 +7639,11 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BASCULIN_WHITE_STRIPED
-Level: 7
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-SPECIES_BASCULIN_WHITE_STRIPED
-Level: 7
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-SPECIES_BASCULIN_WHITE_STRIPED
-Level: 7
+Finneon
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_CLAUDE ===
@@ -7692,15 +7685,11 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BASCULIN_WHITE_STRIPED
-Level: 13
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 SPECIES_QWILFISH_HISUI
-Level: 13
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-SPECIES_BASCULIN_WHITE_STRIPED
-Level: 13
+Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_NED ===
@@ -7713,12 +7702,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Shellder
-Level: 13
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Level: 15
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 SPECIES_BASCULIN_WHITE_STRIPED
-Level: 13
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DALE ===
 Name: DALE
@@ -9352,7 +9341,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Mienfoo
-Level: 13
+Level: 16
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Force Palm
 - Aerial Ace
@@ -9369,7 +9358,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Makuhita
-Level: 13
+Level: 16
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Force Palm
 - Thunder Punch
@@ -11583,19 +11572,26 @@ AI: Check Bad Move
 
 Wingull
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-EVs: 252 HP
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 252 HP / 80 Def / 80 SpD
+- Water Pulse
+- Wing Attack
+- Supersonic
 
 Ponyta
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP
 - Flame Charge
 - Tail Whip
 
 Snivy
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP
+- Magical Leaf
+- Wrap
+- Growth
 
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
 Name: BRENDAN
@@ -11729,17 +11725,27 @@ AI: Check Bad Move
 
 Hoppip
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP / 252 Def / 252 SpD
+- Mega Drain
+- Fairy Wind
+- Poison Powder
 
 Wingull
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-EVs: 252 HP
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 252 HP / 80 Def / 80 SpD
+- Water Pulse
+- Wing Attack
+- Supersonic
 
 Fennekin
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP / 80 Def / 80 SpD
+- Flame Charge
+- Scratch
+- Howl
 
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
 Name: BRENDAN
@@ -11862,19 +11868,26 @@ AI: Basic Trainer
 
 Ponyta
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP
 - Flame Charge
 - Tail Whip
 
 Hoppip
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP / 252 Def / 252 SpD
+- Mega Drain
+- Fairy Wind
+- Poison Powder
 
 Mudkip
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP
+- Water Pulse
+- Rock Throw
+- Rock Smash
 
 === TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
 Name: BRENDAN
@@ -11998,13 +12011,16 @@ AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
 Wingull
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-EVs: 252 HP
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 252 HP / 80 Def / 80 SpD
+- Water Pulse
+- Wing Attack
+- Supersonic
 
 Torkoal
 Level: 14
 Ability: Drought
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP
 - Ember
 - Smog
@@ -12013,7 +12029,11 @@ EVs: 252 HP
 
 Snivy
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP
+- Magical Leaf
+- Wrap
+- Growth
 
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
 Name: MAY
@@ -12152,17 +12172,27 @@ AI: Basic Trainer
 
 Hoppip
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP / 252 Def / 252 SpD
+- Mega Drain
+- Fairy Wind
+- Poison Powder
 
 Wingull
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-EVs: 252 HP
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 252 HP / 80 Def / 80 SpD
+- Water Pulse
+- Wing Attack
+- Supersonic
 
 Fennekin
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP / 80 Def / 80 SpD
+- Flame Charge
+- Scratch
+- Howl
 
 === TRAINER_MAY_ROUTE_110_TREECKO ===
 Name: MAY
@@ -12286,7 +12316,7 @@ AI: Basic Trainer
 Torkoal
 Level: 14
 Ability: Drought
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP
 - Ember
 - Smog
@@ -12295,12 +12325,19 @@ EVs: 252 HP
 
 Hoppip
 Level: 14
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 252 HP / 252 Def / 252 SpD
+- Mega Drain
+- Fairy Wind
+- Poison Powder
 
 Mudkip
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 126 HP
+- Water Pulse
+- Rock Throw
+- Rock Smash
 
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
 Name: MAY
@@ -13284,13 +13321,8 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Roggenrola
-Level: 10
-Ability: Weak Armor
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
-
 Dwebble
-Level: 11
+Level: 13
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_BRENDEN ===
@@ -13303,7 +13335,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 15
+Level: 16
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_LILITH ===
@@ -13316,7 +13348,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Mienfoo
-Level: 15
+Level: 16
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Aerial Ace
 - Force Palm
@@ -13331,8 +13363,8 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Machop
-Level: 15
+Meditite
+Level: 16
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SYLVIA ===
@@ -13855,11 +13887,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Zigzagoon
-Level: 7
+Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Hoppip
-Level: 6
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_HALEY_1 ===
@@ -13876,7 +13908,7 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Wooper
-Level: 12
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JANICE ===
@@ -13889,8 +13921,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Marill
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_VIVI ===
 Name: VIVI
@@ -14106,12 +14138,12 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Scatterbug
-Level: 6
+Wurmple
+Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Scatterbug
-Level: 7
+Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LYLE ===
@@ -14130,10 +14162,6 @@ IVs: 0 HP / 6 Atk / 0 Def / 0 SpA / 0 SpD / 6 Spe
 Spinarak
 Level: 8
 IVs: 0 HP / 6 Atk / 0 Def / 0 SpA / 0 SpD / 6 Spe
-
-Surskit
-Level: 8
-IVs: 0 HP / 0 Atk / 0 Def / 6 SpA / 0 SpD / 6 Spe
 
 === TRAINER_JOSE ===
 Name: JOSE
@@ -14432,11 +14460,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Roggenrola
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Dwebble
-Level: 10
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ERIC ===
@@ -15456,11 +15480,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Zigzagoon @ Nugget
-Level: 11
+Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Poochyena
-Level: 12
+Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SARAH ===
@@ -15474,11 +15498,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Hoppip
-Level: 12
+Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zigzagoon @ Nugget
-Level: 11
+Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_DARIAN ===
@@ -15491,7 +15515,7 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BASCULIN_WHITE_STRIPED
-Level: 9
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_HAILEY ===
@@ -16612,12 +16636,8 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Roggenrola
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Roggenrola
-Level: 10
+Dwebble
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JOHNSON ===
@@ -16629,17 +16649,9 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Hoothoot
-Level: 10
+Phanpy
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Gust
-
-Hoppip
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Absorb
-- Fairy Wind
 
 === TRAINER_MELINA ===
 Name: MELINA
@@ -19932,12 +19944,16 @@ Double Battle: No
 AI: Check Bad Move
 
 Poochyena
-Level: 17
+Level: 15
 IVs: 31 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-EVs: 126 HP
+EVs: 80 HP
+- Bite
+- Howl
+- Tackle
+- Roar
 
 Murkrow
-Level: 18
+Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Gust
 - Astonish
@@ -20798,7 +20814,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Budew @ Oran Berry
-Level: 8
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Absorb
 - Growth
@@ -20819,12 +20835,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Eevee
-Level: 13
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Covet
+- Quick Attack
+- Baby-Doll Eyes
+- Sand Attack
 
 Munna
-Level: 13
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Level: 15
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psybeam
+- Swift
+- Hypnosis
 
 === TRAINER_CAMILA ===
 Name: CAMILA
@@ -20863,11 +20886,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Meditite
-Level: 13
+Level: 16
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Makuhita
-Level: 13
+Level: 16
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_GONZALO ===
@@ -20880,11 +20903,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Dwebble
-Level: 14
+Level: 16
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Paras
-Level: 14
+Level: 16
 Ability: Technician
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 EVs: 126 HP
@@ -20901,12 +20924,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Roggenrola
-Level: 14
+Level: 16
 Ability: Weak Armor
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Aron
-Level: 14
+Level: 16
 Ability: Filter
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 

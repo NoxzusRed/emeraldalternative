@@ -5458,7 +5458,7 @@ static void Cmd_getexp(void)
                 u32 teamDivisor = hasHeldExpShare ? 200 : 100;
 
                 *exp = max(1u, calculatedExp * (100 + bonus) / 100);
-                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (55 + bonus) / teamDivisor);
+                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (50 + bonus) / teamDivisor);
             }
             else if (B_SPLIT_EXP < GEN_6)
             {
