@@ -4468,9 +4468,14 @@ void MovementType_BerryTreeGrowth(struct Sprite *sprite)
 
         // The Lilycove tileset has matching end pieces for the upper soil row.
         extern const struct Tileset gTileset_Lilycove;
+        // Route 102's two berry patches also need the unshifted late-stage sprites.
         if (metatileId == 0x14C
          || (gMapHeader.mapLayout->secondaryTileset == &gTileset_Lilycove
-          && (metatileId == 0x273 || metatileId == 0x275)))
+          && (metatileId == 0x273 || metatileId == 0x275))
+         || (objectEvent->mapGroup == MAP_GROUP(MAP_ROUTE102)
+          && objectEvent->mapNum == MAP_NUM(MAP_ROUTE102)
+          && (objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_102_ORAN
+           || objectEvent->trainerRange_berryTreeId == BERRY_TREE_ROUTE_102_PECHA)))
             sprite->y2 = 0;
         else
             sprite->y2 = -8;
