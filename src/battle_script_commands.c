@@ -5307,6 +5307,22 @@ static bool32 TryStartBattleLevelEvolution(u32 partyId)
     return TRUE;
 }
 
+static bool32 HasMultipleExpSharePartyMembers(void)
+{
+    u32 count = 0;
+    u32 partySize = (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER) ? MULTI_PARTY_SIZE : PARTY_SIZE;
+
+    // Count actual party members, including fainted Pokemon, but not eggs.
+    for (u32 i = 0; i < partySize; i++)
+    {
+        u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species != SPECIES_NONE && species != SPECIES_EGG && ++count >= 2)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
 static void Cmd_getexp(void)
 {
     CMD_ARGS(u8 battler);
@@ -5343,6 +5359,7 @@ static void Cmd_getexp(void)
             s32 viaSentIn = 0;
             s32 viaExpShare = 0;
             bool32 teamExpShare = !gSaveBlock2Ptr->optionsExpShareOff;
+            bool32 heldExpShareAllowed = teamExpShare && HasMultipleExpSharePartyMembers();
             bool32 hasHeldExpShare = FALSE;
             u32 luckyEggCount = 0;
 
@@ -5359,7 +5376,7 @@ static void Cmd_getexp(void)
                         continue;
 
                     holdEffect = GetMonHoldEffect(&gPlayerParty[i]);
-                    if (holdEffect == HOLD_EFFECT_EXP_SHARE)
+                    if (heldExpShareAllowed && holdEffect == HOLD_EFFECT_EXP_SHARE)
                         hasHeldExpShare = TRUE;
                     else if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
                         luckyEggCount++;
@@ -5389,7 +5406,7 @@ static void Cmd_getexp(void)
                     gBattleStruct->expGettersOrder[orderId++] = i;
             }
 
-            if (teamExpShare)
+            if (hasHeldExpShare)
             {
                 u32 activePartyBits = 0;
                 u32 originalCount = orderId;
@@ -5480,6 +5497,9 @@ static void Cmd_getexp(void)
         {
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
             holdEffect = GetMonHoldEffect(&gPlayerParty[*expMonId]);
+            // A solo Pokemon uses the regular team reward and team message.
+            if (!gSaveBlock2Ptr->optionsExpShareOff && holdEffect == HOLD_EFFECT_EXP_SHARE && !HasMultipleExpSharePartyMembers())
+                holdEffect = HOLD_EFFECT_NONE;
 
             if ((gSaveBlock2Ptr->optionsExpShareOff && holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
              || GetMonData(&gPlayerParty[*expMonId], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
