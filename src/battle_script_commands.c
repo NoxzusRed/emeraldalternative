@@ -5453,10 +5453,12 @@ static void Cmd_getexp(void)
                 // Snapshot both rewards for this defeated Pokemon. Lucky Eggs
                 // add percentage points of the FULL, unsplit experience reward.
                 u32 bonus = 20 * luckyEggCount;
-                u32 teamPercent = hasHeldExpShare ? 20 : 55;
+                // A held Exp. Share halves the usual team reward, including bonuses.
+                // Divide by 200 to preserve the exact 27.5% base share.
+                u32 teamDivisor = hasHeldExpShare ? 200 : 100;
 
                 *exp = max(1u, calculatedExp * (100 + bonus) / 100);
-                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (teamPercent + bonus) / 100);
+                gBattleStruct->expShareExpValue = max(1u, calculatedExp * (55 + bonus) / teamDivisor);
             }
             else if (B_SPLIT_EXP < GEN_6)
             {
@@ -5496,9 +5498,10 @@ static void Cmd_getexp(void)
         if (gBattleControllerExecFlags == 0)
         {
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
+            bool32 soloTeamExpShare = !gSaveBlock2Ptr->optionsExpShareOff && !HasMultipleExpSharePartyMembers();
             holdEffect = GetMonHoldEffect(&gPlayerParty[*expMonId]);
-            // A solo Pokemon uses the regular team reward and team message.
-            if (!gSaveBlock2Ptr->optionsExpShareOff && holdEffect == HOLD_EFFECT_EXP_SHARE && !HasMultipleExpSharePartyMembers())
+            // A solo Pokemon uses the regular team reward with an individual message.
+            if (soloTeamExpShare && holdEffect == HOLD_EFFECT_EXP_SHARE)
                 holdEffect = HOLD_EFFECT_NONE;
 
             if ((gSaveBlock2Ptr->optionsExpShareOff && holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
@@ -5604,9 +5607,9 @@ static void Cmd_getexp(void)
                     {
                         if (gBattleStruct->battlerExpReward != 0)
                         {
-                            if (holdEffect == HOLD_EFFECT_EXP_SHARE)
+                            if (holdEffect == HOLD_EFFECT_EXP_SHARE || soloTeamExpShare)
                             {
-                                // Show the holder's actual reward, without the individual boosted wording.
+                                // Show the individual's actual reward without boosted wording.
                                 PREPARE_STRING_BUFFER(gBattleTextBuff2, STRINGID_EMPTYSTRING4);
                                 PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
                             }
