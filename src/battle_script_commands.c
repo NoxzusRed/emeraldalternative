@@ -5453,8 +5453,8 @@ static void Cmd_getexp(void)
                 // Store the full, unsplit base EXP and snapshot the item rates.
                 // Apply these percentages only after calculating each mon's own EXP.
                 u32 bonus = 20 * luckyEggCount;
-                u32 teamPercent = 50;
-                u32 holderPercent = 100;
+                u32 teamPercent = 30;
+                u32 holderPercent = 2 * teamPercent;
 
                 *exp = max(1u, calculatedExp);
                 gBattleStruct->heldExpShareRate = (holderPercent + bonus) * 100;

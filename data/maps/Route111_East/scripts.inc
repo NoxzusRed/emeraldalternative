@@ -107,7 +107,7 @@ Route111_East_EventScript_Krookodile::
     faceplayer
     playmoncry SPECIES_KROOKODILE, CRY_MODE_NORMAL
     waitmoncry
-    setwildbattle SPECIES_KROOKODILE, 40
+    setwildbattle SPECIES_KROOKODILE, 50
     setflag FLAG_BATTLE_NO_RUNNING
     setflag FLAG_SYS_CTRL_OBJ_DELETE
     dowildbattle
