@@ -4448,6 +4448,7 @@ FlameChargeSwirl:
 	return
 
 gBattleAnimMove_Coil::
+	jumpifdoublebattle Coil_Doubles
 	loadspritegfx ANIM_TAG_TENDRILS
 	loopsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET, 0x6, 0x4
 	createsprite gConstrictBindingSpriteTemplate, ANIM_TARGET, 4, 0x0, 0x10, 0x0, 0x2
@@ -4463,6 +4464,16 @@ gBattleAnimMove_Coil::
 	createvisualtask AnimTask_StretchTargetUp, 0x3
 	playsewithpan SE_M_BIND, SOUND_PAN_TARGET
 	setarg 0x7 0xffff
+	waitforvisualfinish
+	end
+
+Coil_Doubles:
+	@ Avoid concurrent affine sprites and the shared constriction release flag in doubles.
+	playsewithpan SE_M_BIND, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_SwayMon, 5, 0, 6, 3328, 4, ANIM_ATTACKER
+	waitforvisualfinish
+	playsewithpan SE_M_BIND, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(27, 0, 13), 8, 2, 1
 	waitforvisualfinish
 	end
 
