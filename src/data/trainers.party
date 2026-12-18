@@ -228,20 +228,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Emolga
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
-Gorebyss
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Ampharos
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_PETALBURG_WOODS ===
 Name: GRUNT
@@ -270,15 +260,10 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Zebstrika
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 SPECIES_LILLIGANT_HISUI
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Petal Blizzard
 - Victory Dance
 - Brick Break
@@ -293,9 +278,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Swellow
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ED ===
 Name: ED
@@ -307,9 +292,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Whimsicott
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Moonblast
 - Giga Drain
 - Growth
@@ -373,19 +358,14 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Golbat
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
-- Wing Attack
+Crobat
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
 - Crunch
 - Poison Fang
 - X-Scissor
-
-Mightyena
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
 
 === TRAINER_GRUNT_WEATHER_INST_2 ===
 Name: GRUNT
@@ -396,15 +376,10 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
-
 Sharpedo
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_WEATHER_INST_3 ===
 Name: GRUNT
@@ -416,14 +391,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Mightyena
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
-
-Sharpedo
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_MUSEUM_1 ===
 Name: GRUNT
@@ -498,18 +468,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Crobat
-Level: 38
+Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Wing Attack
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
 - Crunch
 - Poison Fang
 - X-Scissor
-
-Basculegion (M)
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
 
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: GRUNT
@@ -521,14 +486,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Sharpedo
-Level: 38
+Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
-Mightyena
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: GRUNT
@@ -539,15 +499,10 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Sharpedo
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Basculegion (M)
-Level: 40
+Level: 48
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: GRUNT
@@ -558,15 +513,13 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Sharpedo
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
-
-Skrelp
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
+Skrelp @ Eviolite
+Level: 43
+Nature: Calm
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 252 SpA / 252 Def / 252 SpD
+- Sludge Bomb
+- Scald
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_5 ===
 Name: GRUNT
@@ -687,9 +640,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Medicham
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Fake Out
 - High Jump Kick
 - Zen Headbutt
@@ -703,20 +656,21 @@ Music: Aqua
 Double Battle: No
 AI: Basic Trainer
 
-Skrelp
-Level: 40
-IVs: 31 HP / 24 Atk / 31 Def / 31 SpA / 31 SpD / 24 Spe
-EVs: 252 HP / 252 SpA / 252 Def / 252 SpD
+Dragalge
+Level: 48
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Scald
 - Sludge Bomb
+- Dragon Pulse
 - Toxic
 
 Mightyena
 Modest Nature
-Level: 41
+Level: 49
 Ability: Intimidate
-IVs: 31 HP / 12 Atk / 24 Def / 31 SpA / 24 SpD / 31 Spe
-EVs: 252 HP / 126 Spe / 252 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 252 Def / 252 SpD
 - Dark Pulse
 - Shadow Ball
 - Hyper Voice
@@ -725,17 +679,17 @@ EVs: 252 HP / 126 Spe / 252 SpA
 Sharpedo
 Modest Nature
 Ability: Speed Boost
-Level: 41
-IVs: 12 HP / 12 Atk / 12 Def / 24 SpA / 12 SpD / 12 Spe
-EVs: 252 HP / 126 Spe / 126 SpA
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 180 SpA / 180 Def / 180 SpD / 80 Spe
 - Dark Pulse
 - Scald
 - Ice Beam
 
 Basculegion (F)
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 18 SpA / 12 SpD / 12 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Muddy Water
 - Shadow Ball
 - Mud Shot
@@ -852,9 +806,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Trevenant
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_DAISY ===
 Name: DAISY
@@ -928,17 +882,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Sunflora
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-SPECIES_LILLIGANT_HISUI
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Petal Blizzard
-- Victory Dance
-- Brick Break
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ROSE_2 ===
 Name: ROSE
@@ -1063,21 +1009,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Claydol
-Level: 38
+Level: 46
 IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP / 126 Def / 126 SpD / 126 SpA / 252 Atk
 - Psychic
 - Explosion
 - Sandstorm
 - Ancient Power
-
-Excadrill
-Level: 38
-IVs: 24 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 Spe
-- Dig
-- Slash
-- Metal Claw
 
 === TRAINER_FOSTER ===
 Name: FOSTER
@@ -1219,31 +1157,31 @@ Music: Interviewer
 Double Battle: Yes
 AI: Check Bad Move
 
-Magnemite
-Level: 29
+Magneton
+Level: 42
 IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP / 252 SpA / 252 Def / 252 SpD
 - Thunderbolt
 - Thunder Wave
 
-Loudred
-Level: 29
+Exploud
+Level: 42
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 126 Def / 126 SpD / 126 SpA
 - Uproar
 - Roar
 
-Klink
-Level: 29
+Klang
+Level: 42
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 126 Def / 126 SpD / 252 Atk / 252 SpA
 - Gear Grind
 - Discharge
 
 Noibat
-Level: 29
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 252 SpA
+Level: 42
+IVs: 24 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 SpA
 - Air Slash
 - Dragon Pulse
 - Hyper Voice
@@ -1259,32 +1197,34 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Magneton
-Level: 38
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Thunderbolt
 - Flash Cannon
 - Thunder Wave
 
-Loudred
-Level: 38
-IVs: 31 HP / 24 Atk / 31 Def / 31 SpA / 31 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 126 SpA
-- Uproar
-- Roar
+Exploud
+Level: 46
+Ability: Punk Rock
+IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 180 Atk / 140 SpA / 180 Def / 180 SpD
+- Hyper Voice
+- Crunch
+- Fire Fang
 
 Klang
-Level: 38
-IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 252 Atk / 252 SpA
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 252 Def / 252 SpD / 252 Spe
 - Gear Grind
 - Discharge
 
 Noibat
-Level: 38
+Level: 46
 Nature: Modest
-IVs: 31 HP / 24 Atk / 31 Def / 31 SpA / 31 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 252 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 252 SpA / 252 Def / 252 SpD / 252 Spe
 - Air Slash
 - Dragon Pulse
 - Hyper Voice
@@ -1298,8 +1238,8 @@ Music: Interviewer
 Double Battle: Yes
 AI: Check Bad Move
 
-Magneton
-Level: 44
+Magnezone
+Level: 51
 IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 Spe
 - Thunderbolt
@@ -1307,22 +1247,22 @@ EVs: 126 Spe
 - Thunder Wave
 
 Exploud
-Level: 44
+Level: 51
 IVs: 31 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 126 HP / 126 Def / 126 SpD / 126 SpA / 126 Atk
 - Hyper Voice
 - Crunch
 
-Klang
-Level: 44
+Klinklang
+Level: 51
 IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
 EVs: 126 HP / 126 Def / 126 SpD / 252 Atk / 252 SpA
 - Gear Grind
 - Shift Gear
 - Discharge
 
-Noibat
-Level: 44
+Noivern
+Level: 51
 Nature: Modest
 IVs: 31 HP / 24 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 Def / 126 SpD / 252 SpA
@@ -1340,33 +1280,33 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Magnezone
-Level: 48
+Level: 56
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Thunderbolt
 - Flash Cannon
 - Thunder Wave
 
 Exploud
-Level: 48
-IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 126 SpA / 126 Atk
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Hyper Voice
 - Crunch
 
 Klinklang
-Level: 48
-IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 SpD / 126 Atk
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Gear Grind
 - Shift Gear
 - Wild Charge
 - Giga Impact
 
 Noivern
-Level: 48
-IVs: 24 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 126 SpA / 252 Atk
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Dragon Pulse
 - Air Slash
 - Boomburst
@@ -1382,35 +1322,35 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Magnezone
-Level: 55
+Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Thunder Wave
 - Metal Sound
 - Thunderbolt
 - Flash Cannon
 
 Exploud
-Level: 55
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 126 SpA / 126 Atk
+Level: 61
+IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 180 Def / 180 SpD / 126 SpA / 126 Atk
 - Hyper Voice
 - Crunch
 - Ice Fang
 
 Klinklang
-Level: 55
+Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 126 SpD / 126 Atk
+EVs: 252 HP / 252 SpD / 252 Atk
 - Gear Grind
 - Shift Gear
 - Wild Charge
 - Giga Impact
 
 Noivern
-Level: 55
+Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 126 SpA / 252 Atk
+EVs: 252 HP / 180 Def / 180 SpD / 126 SpA / 252 Atk
 - Dragon Pulse
 - Air Slash
 - Boomburst
@@ -1748,23 +1688,14 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Vibrava @ Eviolite
-Level: 38
+Flygon
+Level: 47
 Nature: Modest
 IVs: 31 HP / 24 Atk / 24 Def / 31 SpA / 24 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 180 Def / 180 SpD / 252 Spe
+EVs: 252 HP / 200 SpA / 180 Def / 180 SpD / 252 Spe
 - Dragon Breath
 - Earth power
 - Bug Buzz
-
-Magneton
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Thunderbolt
-- Thunder Wave
-- Sonic Boom
-- Metal Sound
 
 === TRAINER_VINCENT ===
 Name: VINCENT
@@ -2168,22 +2099,13 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
 Mawile
-Level: 38
+Level: 47
 Ability: Sheer Force
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Psychic Fangs
 - Poison Fang
 - Crunch
-
-Roserade
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Mega Drain
-- Magical Leaf
-- Grass Whistle
-- Leech Seed
 
 === TRAINER_KEIRA ===
 Name: KEIRA
@@ -2239,14 +2161,14 @@ Double Battle: No
 AI: Basic Trainer
 
 Sableye
-Level: 38
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Mawile
-Level: 38
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_HOPE ===
 Name: HOPE
@@ -2490,9 +2412,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Drifblim
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_TAMMY ===
 Name: TAMMY
@@ -2503,15 +2425,10 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Dusclops
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Banette
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_VALERIE_1 ===
 Name: VALERIE
@@ -2523,7 +2440,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Sableye
-Level: 40
+Level: 47
 Ability: Magic Bounce
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP / 252 Atk / 180 SpA / 252 Def / 252 SpD
@@ -2540,16 +2457,11 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Banette
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Lampent @ Eviolite
-Level: 38
+Level: 47
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 180 SpA / 126 Def / 126 SpD
-- Flame Burst
+EVs: 252 HP / 252 SpA / 252 Def / 252 SpD
+- Flamethrower
 - Shadow Ball
 - Energy Ball
 
@@ -2888,19 +2800,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Kecleon
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Bind
-- Lick
-- Fury Swipes
-- Feint Attack
-
 Arbok
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Poison Jab
 - Screech
 - Glare
@@ -2978,19 +2881,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Kecleon
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Bind
-- Lick
-- Fury Swipes
-- Feint Attack
-
 Arbok
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Poison Jab
 - Screech
 - Glare
@@ -3005,19 +2899,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Kecleon
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Bind
-- Lick
-- Fury Swipes
-- Feint Attack
-
 Arbok
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Poison Jab
 - Screech
 - Glare
@@ -3032,19 +2917,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Kecleon
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Bind
-- Lick
-- Fury Swipes
-- Feint Attack
-
 Arbok
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Poison Jab
 - Screech
 - Glare
@@ -3059,19 +2935,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Kecleon
-Level: 48
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Bind
-- Lick
-- Fury Swipes
-- Feint Attack
-
 Arbok
-Level: 48
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Poison Jab
 - Screech
 - Glare
@@ -3256,9 +3123,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Kangaskhan
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_MT_CHIMNEY_1 ===
 Name: GRUNT
@@ -3966,31 +3833,14 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Medicham
-Level: 38
-Ability: Huge Power
+Dusclops @ Eviolite
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Thunder Punch
-
-Toxicroak
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Ice Punch
-
-Machamp @ Flame Orb
-Level: 38
-Ability: Guts
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Fire Punch
-
-Dusclops
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 252 Atk / 140 SpA / 252 Def / 252 SpD
 - Shadow Punch
+- Fire Punch
+- Thunder Punch
+- Ice Punch
 
 === TRAINER_KIRK ===
 Name: KIRK
@@ -4067,9 +3917,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Manectric
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_DALTON_1 ===
 Name: DALTON
@@ -4549,13 +4399,18 @@ Double Battle: No
 AI: Check Bad Move
 
 Parasect
-Level: 36
+Level: 42
 Ability: Technician
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 126 Def / 126 SpD
 - Bullet Seed
 - Fell Stinger
 - Spore
+
+Venomoth
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_DONALD ===
 Name: DONALD
@@ -4567,14 +4422,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Leavanny
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Scolipede
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_TAYLOR ===
 Name: TAYLOR
@@ -4586,14 +4441,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Ariados
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Beautifly
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JEFFREY_1 ===
 Name: JEFFREY
@@ -4604,29 +4459,13 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Venomoth
-Level: 37
-IVs: 18 HP / 31 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 SpA / 252 Atk
-- Air Slash
-- Psybeam
-- Poison Fang
-
-Frosmoth
-Level: 37
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 Spe
-- Aurora Beam
-- Struggle Bug
-- Air Slash
-
-Masquerain
-Level: 37
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 SpA
-- Air Slash
-- Giga Drain
-- Water Pulse
+Frosmoth @ Wide Lens
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Ice Beam
+- Bug Buzz
+- Hurricane
 - Quiver Dance
 
 === TRAINER_DEREK ===
@@ -4653,29 +4492,20 @@ Double Battle: No
 AI: Check Bad Move
 
 Venomoth
-Level: 37
-IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Psybeam
 - Poison Fang
 
 Frosmoth
-Level: 37
+Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Ice Beam
 - Bug Buzz
 - Air Slash
-- Quiver Dance
-
-Masquerain
-Level: 37
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Air Slash
-- Giga Drain
-- Water Pulse
 - Quiver Dance
 
 === TRAINER_JEFFREY_3 ===
@@ -4688,26 +4518,26 @@ Double Battle: No
 AI: Check Bad Move
 
 Venomoth
-Level: 41
-IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Psychic
 - Poison Fang
 
 Frosmoth
-Level: 41
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Ice Beam
 - Bug Buzz
 - Dazzling Gleam
 - Quiver Dance
 
 Masquerain
-Level: 41
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Giga Drain
 - Surf
@@ -4723,26 +4553,26 @@ Double Battle: No
 AI: Check Bad Move
 
 Venomoth
-Level: 45
-IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Psychic
 - Poison Fang
 
 Frosmoth
-Level: 45
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Ice Beam
 - Bug Buzz
 - Dazzling Gleam
 - Quiver Dance
 
 Masquerain
-Level: 45
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Giga Drain
 - Surf
@@ -4758,26 +4588,26 @@ Double Battle: No
 AI: Check Bad Move
 
 Venomoth
-Level: 49
-IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 252 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Psychic
 - Poison Fang
 
 Frosmoth
-Level: 49
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Ice Beam
 - Bug Buzz
 - Dazzling Gleam
 - Quiver Dance
 
 Masquerain
-Level: 49
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Air Slash
 - Giga Drain
 - Surf
@@ -4850,9 +4680,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Musharna
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Hypnosis
 - Dream Eater
 - Shadow Ball
@@ -4882,9 +4712,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Solrock
-Level: 40
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CAMERON_2 ===
 Name: CAMERON
@@ -4896,14 +4726,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Gardevoir
-Level: 44
+Level: 52
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Solrock
-Level: 44
+Level: 52
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CAMERON_3 ===
 Name: CAMERON
@@ -4915,14 +4745,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Gardevoir
-Level: 48
+Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Solrock
-Level: 48
+Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CAMERON_4 ===
 Name: CAMERON
@@ -4934,14 +4764,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Gardevoir
-Level: 52
+Level: 62
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Solrock
-Level: 52
+Level: 62
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CAMERON_5 ===
 Name: CAMERON
@@ -4953,19 +4783,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Solrock
-Level: 56
+Level: 67
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Gardevoir
-Level: 56
+Level: 67
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Lunatone
-Level: 56
+Level: 67
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JACLYN ===
 Name: JACLYN
@@ -5034,9 +4864,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Gardevoir
-Level: 38
-IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ALEXIS ===
 Name: ALEXIS
@@ -5061,15 +4891,10 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Gothorita @ Eviolite
-Level: 38
+Gothitelle @ Eviolite
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
-Lunatone
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JACKI_2 ===
 Name: JACKI
@@ -5081,14 +4906,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Gothitelle
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Lunatone
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JACKI_3 ===
 Name: JACKI
@@ -5100,14 +4920,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Gothorita
-Level: 46
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
-Lunatone
-Level: 46
+Solrock
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JACKI_4 ===
 Name: JACKI
@@ -5119,14 +4939,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Gothitelle
-Level: 50
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Lunatone
-Level: 50
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JACKI_5 ===
 Name: JACKI
@@ -5137,20 +4957,15 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Lunatone
-Level: 54
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Gothitelle
-Level: 54
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Solrock
-Level: 54
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_WALTER_1 ===
 Name: WALTER
@@ -5162,9 +4977,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Manectric
-Level: 40
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_MICAH ===
 Name: MICAH
@@ -5209,9 +5024,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Manectric
-Level: 44
+Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_WALTER_3 ===
 Name: WALTER
@@ -5223,20 +5038,20 @@ Double Battle: No
 AI: Check Bad Move
 
 Linoone
-Level: 48
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Headbutt
 - Sand Attack
 - Odor Sleuth
 - Fury Swipes
 
 Manectric
-Level: 48
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Extreme Speed
-- Spark
+- Wild Charge
 
 === TRAINER_WALTER_4 ===
 Name: WALTER
@@ -5248,20 +5063,20 @@ Double Battle: No
 AI: Check Bad Move
 
 Linoone
-Level: 52
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Headbutt
 - Sand Attack
 - Odor Sleuth
 - Fury Swipes
 
 Manectric
-Level: 52
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Extreme Speed
-- Spark
+- Wild Charge
 
 === TRAINER_WALTER_5 ===
 Name: WALTER
@@ -5273,26 +5088,26 @@ Double Battle: No
 AI: Check Bad Move
 
 Linoone
-Level: 56
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Headbutt
 - Sand Attack
 - Odor Sleuth
 - Fury Swipes
 
 Jellicent
-Level: 56
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Manectric
-Level: 56
+Level: 64
 Nature: Adamant
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Extreme Speed
-- Spark
+- Wild Charge
 
 === TRAINER_SIDNEY ===
 Name: SIDNEY
@@ -6220,18 +6035,18 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Ursaring
-Level: 38
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 252 Atk
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Baby-Doll Eyes
 - Lick
 - Fury Swipes
 - Rest
 
 Kangaskhan
-Level: 38
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 126 Def / 126 SpD / 126 Atk
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Headbutt
 - Bite
 - Power-Up Punch
@@ -6496,8 +6311,9 @@ Double Battle: No
 AI: Check Bad Move
 
 GLACEON @ Oran Berry
-Level: 40
-IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_BETHANY ===
 Name: BETHANY
@@ -7327,14 +7143,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Overqwil
-Level: 29
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Carvanha
-Level: 29
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_WADE ===
 Name: WADE
@@ -8289,9 +8100,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Pelipper
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_HUGH ===
 Name: HUGH
@@ -8302,15 +8113,10 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pelipper
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Tropius
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_PHIL ===
 Name: PHIL
@@ -8322,9 +8128,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Noctowl
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JARED ===
 Name: JARED
@@ -8405,15 +8211,10 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pelipper
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Talonflame
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ROBERT_1 ===
 Name: ROBERT
@@ -8425,14 +8226,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Honchkrow
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Noctowl
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_BENNY ===
 Name: BENNY
@@ -8462,15 +8258,10 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Murkrow
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 64 Def / 64 SpD
-
 Noctowl
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ROBERT_2 ===
 Name: ROBERT
@@ -8482,14 +8273,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Honchkrow
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Noctowl
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ROBERT_3 ===
 Name: ROBERT
@@ -8501,19 +8292,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Honchkrow
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Altaria
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Noctowl
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ROBERT_4 ===
 Name: ROBERT
@@ -8525,19 +8316,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Honchkrow
-Level: 49
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Altaria
-Level: 49
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Noctowl
-Level: 49
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ROBERT_5 ===
 Name: ROBERT
@@ -8549,24 +8340,24 @@ Double Battle: No
 AI: Check Bad Move
 
 Altaria
-Level: 54
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Honchkrow
-Level: 54
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Noctowl
-Level: 54
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Skarmory
-Level: 54
+Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ALEX ===
 Name: ALEX
@@ -8606,9 +8397,9 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Drapion
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Atk / 126 SpA
+Level: 45
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_TAKASHI ===
 Name: TAKASHI
@@ -8619,11 +8410,11 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Grovyle
-Level: 34
+Sceptile
+Level: 42
 Ability: Sharpness
-IVs: 31 HP / 24 Atk / 24 Def / 12 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 180 Def / 180 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Leaf Blade
 - Dragon Claw
 - Swords Dance
@@ -8965,16 +8756,8 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Roserade
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Giga Drain
-- Sludge Bomb
-- Toxic Spikes
-
 Heliolisk
-Level: 36
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
@@ -8988,13 +8771,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Castform
-Level: 38
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Rain Dance
 - Weather Ball
 - Thunder
-- Water Pulse
+- Hurricane
 
 === TRAINER_MADELINE_2 ===
 Name: MADELINE
@@ -9647,9 +9430,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Gallade
-Level: 40
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_IRENE ===
 Name: IRENE
@@ -9818,14 +9601,14 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_VIVILLON_MEADOW
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Beautifly @ Beauty Wing
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_AMY_AND_LIV_3 ===
 Name: AMY & LIV
@@ -10187,10 +9970,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Absol
-Level: 36
+Level: 42
 Ability: Sharpness
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Atk / 126 Def / 126 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Night Slash
 - Slash
 
@@ -10203,23 +9986,15 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Grovyle
-Level: 38
+Sceptile
+Level: 47
 Ability: Sharpness
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Leaf Blade
 - Dragon Claw
 - Psycho Cut
 - Night Slash
-
-Toxicroak
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Karate Chop
-- Poison Jab
-- Sucker Punch
 
 === TRAINER_KAYLEY ===
 Name: KAYLEY
@@ -10231,12 +10006,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Castform
-Level: 40
+Level: 47
 IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
 EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
 - Sunny Day
 - Weather Ball
-- Flamethrower
 - Solar Beam
 
 === TRAINER_AURON ===
@@ -10935,29 +10709,35 @@ Double Battle: No
 AI: Basic Trainer
 
 Rapidash
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 126 Atk
+Level: 48
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 180 Atk / 140 SpA / 180 Def / 180 SpD
 - Flame Wheel
 - Smart Strike
 - Take Down
 - High Horsepower
 
 Pelipper
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 49
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
 
-Galvantula
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Galvantula @ Wide Lens
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Serperior
-Level: 43
+Level: 50
 Ability: Contrary
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Leaf Storm
 - Dragon Pulse
 - Gastro Acid
@@ -11092,25 +10872,37 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-Galvantula
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
-
 Pelipper
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 48
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
+
+Galvantula @ Wide Lens
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Jumpluff
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Delphox
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Mystical Fire
+- Psychic
+- Shadow Ball
 
 === TRAINER_BRENDAN_LILYCOVE_TREECKO ===
 Name: BRENDAN
@@ -11229,28 +11021,37 @@ Double Battle: No
 AI: Basic Trainer
 
 Galvantula
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunderbolt
+- Bug Buzz
 
 Jumpluff
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Rapidash
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 126 Atk
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Flame Wheel
 - Smart Strike
 - Take Down
 - High Horsepower
 
 Swampert
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 252 Def / 252 SpD
+- Surf
+- Bulldoze
+- Rock Slide
+- Amnesia
 
 === TRAINER_BRENDAN_LILYCOVE_TORCHIC ===
 Name: BRENDAN
@@ -11381,29 +11182,35 @@ Double Battle: No
 AI: Basic Trainer
 
 Torkoal
-Level: 41
+Level: 48
 Ability: Drought
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 SpD / 126 Atk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Lava Plume
 - Body Slam
 - Clear Smog
 
 Pelipper
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 49
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
 
-Galvantula
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Galvantula @ Wide Lens
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Serperior
-Level: 43
+Level: 50
 Ability: Contrary
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Leaf Storm
 - Gastro Acid
 - Dragon Pulse
@@ -11539,25 +11346,37 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-Galvantula
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
-
 Pelipper
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 48
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
+
+Galvantula @ Wide Lens
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Jumpluff
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Delphox
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Mystical Fire
+- Psychic
+- Shadow Ball
 
 === TRAINER_MAY_LILYCOVE_TREECKO ===
 Name: MAY
@@ -11683,28 +11502,37 @@ Double Battle: No
 AI: Basic Trainer
 
 Galvantula
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 48
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunderbolt
+- Bug Buzz
 
 Jumpluff
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Torkoal
-Level: 42
+Level: 49
 Ability: Drought
-IVs: 24 HP / 24 Atk / 18 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 SpD / 126 Atk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Lava Plume
 - Body Slam
 - Clear Smog
 
 Swampert
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 252 Def / 252 SpD
+- Surf
+- Bulldoze
+- Rock Slide
+- Amnesia
 
 === TRAINER_MAY_LILYCOVE_TORCHIC ===
 Name: MAY
@@ -11795,9 +11623,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Scolipede
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_MITCHELL ===
 Name: MITCHELL
@@ -12234,9 +12062,13 @@ Double Battle: No
 AI: Basic Trainer
 
 Relicanth
-Level: 36
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 42
+Nature: Adamant
+Ability: Rock Head
+IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Head Smash
+- Wave Crash
 
 === TRAINER_LORENZO ===
 Name: LORENZO
@@ -12248,17 +12080,12 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-Jumpluff
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Quagsire
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Aqua Tail
-- Bulldoze
+- Earthquake
 - Slam
 - Rain Dance
 
@@ -12292,10 +12119,14 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-Jumpluff
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+Relicanth
+Level: 45
+Nature: Adamant
+Ability: Rock Head
+IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Head Smash
+- Wave Crash
 
 === TRAINER_JACKSON_3 ===
 Name: JACKSON
@@ -12307,10 +12138,14 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-Jumpluff
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+Relicanth
+Level: 50
+Nature: Adamant
+Ability: Rock Head
+IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Head Smash
+- Wave Crash
 
 === TRAINER_JACKSON_4 ===
 Name: JACKSON
@@ -12322,10 +12157,14 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-Jumpluff
-Level: 50
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+Relicanth
+Level: 55
+Nature: Adamant
+Ability: Rock Head
+IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Head Smash
+- Wave Crash
 
 === TRAINER_JACKSON_5 ===
 Name: JACKSON
@@ -12337,15 +12176,14 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-Kecleon
-Level: 55
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-
-Jumpluff
-Level: 55
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+Relicanth
+Level: 60
+Nature: Adamant
+Ability: Rock Head
+IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Head Smash
+- Wave Crash
 
 === TRAINER_CATHERINE_1 ===
 Name: CATHERINE
@@ -12358,19 +12196,19 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
 Sunflora
-Level: 36
+Level: 42
 Ability: Solar Power
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Sunny Day
 - Solar Beam
-- Flame Burst
+- Flamethrower
 
 Leafeon
-Level: 36
+Level: 42
 Ability: Chlorophyll
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Sunny Day
 - Solar Blade
 
@@ -12385,14 +12223,9 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
 Sunflora
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Linoone
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_SOPHIA ===
 Name: SOPHIA
@@ -12424,20 +12257,22 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-SPECIES_LILLIGANT_HISUI
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Roserade
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Sunflora
+Level: 45
+Ability: Solar Power
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Beam
+- Flamethrower
+- Sunny Day
 
 Leafeon
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 45
+Ability: Chlorophyll
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Blade
+- Sunny Day
 
 === TRAINER_CATHERINE_3 ===
 Name: CATHERINE
@@ -12449,20 +12284,30 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-SPECIES_LILLIGANT_HISUI
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Torkoal
+Level: 50
+Ability: Drought
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Lava Plume
+- Sunny Day
 
-Roserade
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Sunflora
+Level: 50
+Ability: Solar Power
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Beam
+- Flamethrower
+- Sunny Day
 
 Leafeon
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 50
+Ability: Chlorophyll
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Blade
+- Sunny Day
 
 === TRAINER_CATHERINE_4 ===
 Name: CATHERINE
@@ -12474,23 +12319,30 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-SPECIES_LILLIGANT_HISUI
-Level: 44
+Torkoal
+Level: 55
+Ability: Drought
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Petal Blizzard
-- Victory Dance
-- Brick Break
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Lava Plume
+- Sunny Day
 
-Roserade
-Level: 44
+Sunflora
+Level: 55
+Ability: Solar Power
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Beam
+- Flamethrower
+- Sunny Day
 
 Leafeon
-Level: 44
+Level: 55
+Ability: Chlorophyll
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Blade
+- Sunny Day
 
 === TRAINER_CATHERINE_5 ===
 Name: CATHERINE
@@ -12502,23 +12354,30 @@ Items: Full Restore
 Double Battle: No
 AI: Basic Trainer
 
-SPECIES_LILLIGANT_HISUI
-Level: 48
+Torkoal
+Level: 60
+Ability: Drought
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-- Petal Blizzard
-- Victory Dance
-- Brick Break
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Lava Plume
+- Sunny Day
 
-Roserade
-Level: 48
+Sunflora
+Level: 60
+Ability: Solar Power
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Beam
+- Flamethrower
+- Sunny Day
 
 Leafeon
-Level: 48
+Level: 60
+Ability: Chlorophyll
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Solar Blade
+- Sunny Day
 
 === TRAINER_JULIO ===
 Name: JULIO
@@ -12574,17 +12433,8 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Crobat
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Wing Attack
-- Crunch
-- Poison Fang
-- X-Scissor
-
 Wailord @ Chesto Berry
-Level: 40
+Level: 49
 Ability: Reckless
 IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP / 126 Atk / 126 SpA / 252 Def / 252 SpD
@@ -12972,19 +12822,10 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Golbat
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 180 HP / 126 Atk / 126 SpA
-- Wing Attack
-- Crunch
-- Poison Fang
-- X-Scissor
-
-Frillish
-Level: 34
-IVs: 31 HP / 18 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 SpA / 126 Def / 126 SpD
+Jellicent
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Shadow Ball
 - Scald
 
@@ -13513,17 +13354,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Dustox @ Magic Pollen
-Level: 34
+Level: 42
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 - Psybeam
 - Venoshock
 - Bug Buzz
-
-Venomoth
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
 
 === TRAINER_GREG ===
 Name: GREG
@@ -13535,14 +13371,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Crustle
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-SPECIES_VIVILLON_MEADOW
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_KENT ===
 Name: KENT
@@ -13554,9 +13385,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Heracross
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JAMES_1 ===
 Name: JAMES
@@ -13886,14 +13717,14 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Leavanny
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Scolipede
-Level: 38
+Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_LEA_AND_JED ===
 Name: LEA & JED
@@ -14088,15 +13919,10 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Overqwil
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Toxicroak
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 45
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_KEIGO ===
 Name: KEIGO
@@ -14107,15 +13933,11 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-SPECIES_ZOROARK_HISUI
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Absol
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+Ability: Sharpness
+IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 252 Def / 252 SpD
 - Swords Dance
 - Night Slash
 
@@ -14128,15 +13950,10 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Cofagrigus
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Galvantula
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_FLINT ===
 Name: FLINT
@@ -14692,20 +14509,11 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Overqwil
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Feebas
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Sharpedo
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Feebas @ Eviolite
+Level: 42
+Nature: Impish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 252 SpA / 252 Def / 252 SpD
 
 === TRAINER_DAWSON ===
 Name: DAWSON
@@ -15814,10 +15622,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxtricity
-Level: 36
+Level: 45
 Ability: Punk Rock
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Discharge
 - Acid Spray
 - Snarl
@@ -15832,9 +15640,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Coalossal
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_RACHEL ===
 Name: RACHEL
@@ -15845,10 +15653,10 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Lumineon
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Florges
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_LEONEL ===
 Name: LEONEL
@@ -15860,12 +15668,12 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Manectric
-Level: 38
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Thunder
-- Swift
+Zebstrika
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Wild Charge
+- Stomping Tantrum
 - Thunder Wave
 
 === TRAINER_CALLIE ===
@@ -15877,15 +15685,10 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Toxicroak
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Machamp
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Medicham
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CALE ===
 Name: CALE
@@ -15897,16 +15700,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Venomoth
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Ariados
-Level: 36
-IVs: 24 HP / 24 Atk / 24 Def / 18 SpA / 24 SpD / 31 Spe
-EVs: 252 HP / 126 Atk / 126 Def / 126 SpD / 126 Spe
-- Fell Stinger
-- Cross Poison
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_MYLES ===
 Name: MYLES
@@ -15917,19 +15713,10 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Quagsire
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-- Aqua Tail
-- Bulldoze
-- Slam
-- Rain Dance
-
 Tropius
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_PAT ===
 Name: PAT
@@ -15941,14 +15728,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Manectric
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Azumarill
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CRISTIN_1 ===
 Name: CRISTIN
@@ -15960,20 +15742,12 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Loudred
-Level: 38
-Ability: Punk Rock
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 252 SpA / 252 Def / 252 SpD
-- Uproar
-- Crunch
-
-Girafarig
-Level: 38
+Farigiraf
+Level: 46
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 180 Atk / 180 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Stomp
-- Psychic
+- Twin Beam
 - Shadow Ball
 
 === TRAINER_ROXANNE_2 ===
@@ -18457,13 +18231,10 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Loudred
-Level: 35
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
-
-Girafarig
-Level: 35
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Farigiraf
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CRISTIN_3 ===
 Name: CRISTIN
@@ -18476,16 +18247,14 @@ Double Battle: No
 AI: Basic Trainer
 
 Ursaring
-Level: 40
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
-
-Exploud
-Level: 40
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Farigiraf
-Level: 40
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CRISTIN_4 ===
 Name: CRISTIN
@@ -18498,19 +18267,14 @@ Double Battle: No
 AI: Basic Trainer
 
 Ursaluna
-Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Exploud
-Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Farigiraf
-Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_CRISTIN_5 ===
 Name: CRISTIN
@@ -18523,19 +18287,19 @@ Double Battle: No
 AI: Basic Trainer
 
 Ursaluna
-Level: 50
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Exploud
-Level: 50
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Farigiraf
-Level: 50
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_FERNANDO_2 ===
 Name: FERNANDO
@@ -18547,19 +18311,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxtricity
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Manectric
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Loudred
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_FERNANDO_3 ===
 Name: FERNANDO
@@ -18571,23 +18330,23 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxtricity
-Level: 40
+Level: 54
 Ability: Punk Rock
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Discharge
 - Sludge Bomb
 - Snarl
 
 Manectric
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Exploud
-Level: 40
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_FERNANDO_4 ===
 Name: FERNANDO
@@ -18599,23 +18358,23 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxtricity
-Level: 44
+Level: 59
 Ability: Punk Rock
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Discharge
 - Sludge Bomb
 - Snarl
 
 Manectric
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Exploud
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_FERNANDO_5 ===
 Name: FERNANDO
@@ -18627,23 +18386,23 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxtricity
-Level: 48
+Level: 64
 Ability: Punk Rock
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Overdrive
 - Sludge Bomb
 - Boomburst
 
 Manectric
-Level: 48
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Exploud
-Level: 48
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_SAWYER_2 ===
 Name: SAWYER
@@ -18710,20 +18469,15 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Emolga
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Gorebyss
-Level: 43
+Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Ampharos
-Level: 43
+Level: 49
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GABRIELLE_3 ===
 Name: GABRIELLE
@@ -18735,19 +18489,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Emolga
-Level: 48
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Gorebyss
-Level: 48
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Ampharos
-Level: 48
+Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GABRIELLE_4 ===
 Name: GABRIELLE
@@ -18759,19 +18513,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Emolga
-Level: 53
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Gorebyss
-Level: 53
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Ampharos
-Level: 53
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_GABRIELLE_5 ===
 Name: GABRIELLE
@@ -18783,19 +18537,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Emolga
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Gorebyss
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 Ampharos
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_THALIA_2 ===
 Name: THALIA
