@@ -831,6 +831,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_ULTRABURSTCOMPLETED]                  = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} regained its true power through Ultra Burst!"),
     [STRINGID_TEAMGAINEDEXP]                        = COMPOUND_STRING("The rest of your team gained Exp. Points thanks to the Exp. Share!\p"),
     [STRINGID_TEAMGAINEDEXPWITHVALUE]               = COMPOUND_STRING("Your team gained {B_BUFF3} Exp. Points!\p"),
+    [STRINGID_CRITRATIOROSE]                        = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s critical-hit ratio rose!"),
     [STRINGID_CURRENTMOVECANTSELECT]                = COMPOUND_STRING("{B_BUFF1} cannot be used!\p"),
     [STRINGID_TARGETISBEINGSALTCURED]               = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} is being salt cured!"),
     [STRINGID_TARGETISHURTBYSALTCURE]               = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} is hurt by {B_BUFF1}!"),

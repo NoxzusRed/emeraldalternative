@@ -2077,6 +2077,16 @@ static inline u32 GetHoldEffectCritChanceIncrease(u32 battler, enum ItemHoldEffe
     return critStageIncrease;
 }
 
+// Move-independent critical-hit boosts share the usual stage limit.
+bool32 CanRaiseBonusCritStage(u32 battler)
+{
+    u32 maxStage = GetGenConfig(GEN_CONFIG_CRIT_CHANCE) >= GEN_6 ? 3 : ARRAY_COUNT(sCriticalHitOdds) - 1;
+    u32 stage = gBattleStruct->bonusCritStages[battler]
+              + 2 * ((gBattleMons[battler].status2 & STATUS2_FOCUS_ENERGY) != 0)
+              + 1 * ((gBattleMons[battler].status2 & STATUS2_DRAGON_CHEER) != 0);
+    return stage < maxStage;
+}
+
 s32 CalcCritChanceStage(u32 battlerAtk, u32 battlerDef, u32 move, bool32 recordAbility, u32 abilityAtk, u32 abilityDef, enum ItemHoldEffect holdEffectAtk)
 {
     s32 critChance = 0;
@@ -2099,7 +2109,7 @@ s32 CalcCritChanceStage(u32 battlerAtk, u32 battlerDef, u32 move, bool32 recordA
                     + GetHoldEffectCritChanceIncrease(battlerAtk, holdEffectAtk)
                     + 2 * (B_AFFECTION_MECHANICS == TRUE && GetBattlerAffectionHearts(battlerAtk) == AFFECTION_FIVE_HEARTS)
                     + (abilityAtk == ABILITY_SUPER_LUCK)
-                    + gBattleStruct->bonusCritStages[gBattlerAttacker];
+                    + gBattleStruct->bonusCritStages[battlerAtk];
 
         if (critChance >= ARRAY_COUNT(sCriticalHitOdds))
             critChance = ARRAY_COUNT(sCriticalHitOdds) - 1;
@@ -19646,6 +19656,21 @@ void BS_JumpIfLastUsedItemHoldEffect(void)
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TryRaiseBonusCritStage(void)
+{
+    NATIVE_ARGS(u8 raise, const u8 *failInstr);
+
+    if (!CanRaiseBonusCritStage(gBattlerAttacker))
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+
+    if (cmd->raise)
+        gBattleStruct->bonusCritStages[gBattlerAttacker]++;
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_JumpIfNoWhiteOut(void)

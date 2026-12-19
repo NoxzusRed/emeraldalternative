@@ -21144,9 +21144,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Omen"),
         .description = COMPOUND_STRING(
-            "Foresees a dark omen,\n"
-            "raising Attack and Speed."),
-        .effect = EFFECT_DRAGON_DANCE,
+            "A dark omen boosts Speed\n"
+            "and critical-hit rate."),
+        .effect = EFFECT_SPEED_CRIT_UP,
         .power = 0,
         .type = TYPE_DARK,
         .accuracy = 0,

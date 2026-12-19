@@ -3338,7 +3338,7 @@ void SwitchInClearSetData(u32 battler)
     gAiLogicData->ejectButtonSwitch = FALSE;
     gAiLogicData->ejectPackSwitch = FALSE;
 
-    // Reset G-Max Chi Strike boosts.
+    // Reset additional critical-hit stages.
     gBattleStruct->bonusCritStages[battler] = 0;
 
     // Clear selected party ID so Revival Blessing doesn't get confused.

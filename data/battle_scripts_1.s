@@ -5225,6 +5225,29 @@ BattleScript_DragonDanceTrySpeed::
 BattleScript_DragonDanceEnd::
 	goto BattleScript_MoveEnd
 
+BattleScript_EffectSpeedCritUp::
+	attackcanceler
+	attackstring
+	ppreduce
+	jumpifstat BS_ATTACKER, CMP_LESS_THAN, STAT_SPEED, MAX_STAT_STAGE, BattleScript_SpeedCritUpDoMoveAnim
+	tryraisebonuscritstage FALSE, BattleScript_CantRaiseMultipleStats
+BattleScript_SpeedCritUpDoMoveAnim:
+	attackanimation
+	waitanimation
+	jumpifstat BS_ATTACKER, CMP_EQUAL, STAT_SPEED, MAX_STAT_STAGE, BattleScript_SpeedCritUpTryCrit
+	setbyte sSTAT_ANIM_PLAYED, FALSE
+	playstatchangeanimation BS_ATTACKER, BIT_SPEED, 0
+	setstatchanger STAT_SPEED, 1, FALSE
+	statbuffchange MOVE_EFFECT_AFFECTS_USER | STAT_CHANGE_ALLOW_PTR, BattleScript_SpeedCritUpTryCrit
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_INCREASE, BattleScript_SpeedCritUpTryCrit
+	printfromtable gStatUpStringIds
+	waitmessage B_WAIT_TIME_SHORTEST
+BattleScript_SpeedCritUpTryCrit:
+	tryraisebonuscritstage TRUE, BattleScript_MoveEnd
+	printstring STRINGID_CRITRATIOROSE
+	waitmessage B_WAIT_TIME_SHORTEST
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectCamouflage::
 	attackcanceler
 	attackstring

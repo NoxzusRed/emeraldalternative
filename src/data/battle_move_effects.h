@@ -2213,6 +2213,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_SPEED_CRIT_UP] =
+    {
+        .battleScript = BattleScript_EffectSpeedCritUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_SMACK_DOWN] =
     {
         .battleScript = BattleScript_EffectHit,

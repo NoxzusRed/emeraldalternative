@@ -2559,6 +2559,12 @@
 	waitmessage 1
 	.endm
 
+	.macro tryraisebonuscritstage raise:req, failInstr:req
+	callnative BS_TryRaiseBonusCritStage
+	.byte \raise
+	.4byte \failInstr
+	.endm
+
 	.macro jumpifnowhiteout jumpInstr:req
 	callnative BS_JumpIfNoWhiteOut
 	.4byte \jumpInstr
