@@ -105,14 +105,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Mightyena
-Level: 42
+Level: 55
+Ability: Strong Jaw
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
-Sharpedo
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
+- Crunch
+- Ice Fang
+- Poison Fang
+- Psychic Fangs
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_2 ===
 Name: GRUNT
@@ -124,9 +124,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Basculegion (M)
-Level: 38
+Level: 55
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Wave Crash
 - Phantom Force
 - Crunch
@@ -141,18 +141,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Crobat
-Level: 38
+Level: 55
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Wing Attack
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
+- Acrobatics
 - Crunch
 - Poison Fang
 - X-Scissor
-
-Mightyena
-Level: 38
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_4 ===
 Name: GRUNT
@@ -163,15 +158,10 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Sharpedo
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Jellicent (M)
-Level: 42
+Level: 55
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_1 ===
 Name: GRUNT
@@ -531,20 +521,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Basculegion (F)
-Level: 42
+Level: 55
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Scald
 - Shadow Ball
-
-Crobat
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Wing Attack
-- Crunch
-- Poison Fang
-- X-Scissor
+- Ice Beam
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_6 ===
 Name: GRUNT
@@ -556,10 +538,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Wailord @ Chesto Berry
-Level: 44
+Level: 55
 Ability: Reckless
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Wave Crash
 - Double Edge
 - Rest
@@ -574,14 +556,9 @@ Double Battle: No
 AI: Basic Trainer
 
 Hariyama
-Level: 33
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Machoke
-Level: 33
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_MATT ===
 Name: MATT
@@ -589,42 +566,43 @@ Class: Aqua Admin
 Pic: Aqua Admin M
 Gender: Male
 Music: Aqua
-Items: Hyper Potion / Hyper Potion
+Items: Max Potion / Max Potion
 Double Battle: No
 AI: Basic Trainer
 
 Mightyena
-Level: 49
+Level: 57
 Ability: Strong Jaw
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 180 Def / 180 SpD / 126 Spe
 - Crunch
 - Ice Fang
 - Thunder Fang
+- Poison Fang
 
 Cloyster
-Level: 50
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Aurora Beam
+Level: 58
+Nature: Sassy
+IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 31 SpD / 24 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 252 SpD
+- Ice Beam
 - Razor Shell
 - Iron Defense
 - Toxic Spikes
 
 Sharpedo
-Level: 50
+Level: 58
 Ability: Speed Boost
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 31 Spe
+EVs: 252 HP / 160 Atk / 180 Def / 180 SpD / 126 Spe
 - Crunch
 - Waterfall
-- Aqua Jet
 - Ice Fang
 
 Crobat
-Level: 52
-IVs: 24 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
-EVs: 252 HP / 180 SpA / 80 Def / 80 SpD / 126 Spe
+Level: 60
+IVs: 31 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 31 Spe
+EVs: 252 HP / 160 SpA / 180 Def / 200 SpD / 126 Spe
 - Sludge Bomb
 - Air Slash
 - Giga Drain
@@ -653,6 +631,7 @@ Class: Aqua Admin
 Pic: Aqua Admin F
 Gender: Female
 Music: Aqua
+Items: Max Potion / Max Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -700,6 +679,7 @@ Class: Aqua Admin
 Pic: Aqua Admin F
 Gender: Female
 Music: Aqua
+Items: Max Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -730,6 +710,62 @@ EVs: 252 HP / 252 SpA / 252 Spe / 180 Def / 180 SpD
 - Dark Pulse
 - Shadow Ball
 - Hyper Voice
+
+=== TRAINER_ARCHIE_MT_PYRE ===
+Name: ARCHIE
+Class: Aqua Leader
+Pic: Aqua Leader Archie
+Gender: Male
+Music: Aqua
+Items: Max Potion / Max Potion
+Double Battle: No
+AI: Basic Trainer
+
+Mightyena
+Level: 54
+Ability: Strong Jaw
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Crunch
+- Thunder Fang
+- Fire Fang
+- Roar
+
+Crobat
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Cross Poison
+- X-Scissor
+- Aerial Ace
+
+Sharpedo
+Level: 55
+Nature: Adamant
+Ability: Speed Boost
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD / 126 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+
+Basculegion (M)
+Level: 56
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Wave Crash
+- Psychic Fangs
+- Phantom Force
+- Ice Fang
+
+Dragalge
+Level: 57
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Dragon Pulse
+- Sludge Bomb
+- Hydro Pump
+- Smokescreen
 
 === TRAINER_ARCHIE ===
 Name: ARCHIE
@@ -3869,9 +3905,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Honchkrow
-Level: 42
+Level: 55
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Night Slash
 - Acrobatics
 
@@ -3885,10 +3921,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Sharpedo
-Level: 44
+Level: 55
 Ability: Strong Jaw
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Crunch
 - Waterfall
 - Ice Fang
@@ -4891,7 +4927,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Gothitelle @ Eviolite
+Gothitelle
 Level: 47
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
@@ -5124,7 +5160,7 @@ Mightyena
 Adamant Nature
 Level: 65
 Ability: Strong Jaw
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 180 Def / 180 SpD
 - Psychic Fangs
 - Fire Fang
@@ -5133,7 +5169,7 @@ EVs: 252 HP / 180 Def / 180 SpD
 
 Honchkrow
 Level: 66
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 Def / 126 SpD / 64 Atk
 - Night Slash
 - Double Team
@@ -5143,7 +5179,7 @@ EVs: 252 HP / 126 Def / 126 SpD / 64 Atk
 Cacturne
 Level: 66
 Ability: Soul Heart
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 SpA / 180 Def / 180 SpD
 - Leech Seed
 - Dark Pulse
@@ -5153,7 +5189,7 @@ EVs: 252 HP / 126 SpA / 180 Def / 180 SpD
 Sharpedo
 Level: 66
 Ability: Speed Boost
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 252 SpD / 126 Spe
 - Liquidation
 - Waterfall
@@ -5163,21 +5199,22 @@ EVs: 252 HP / 252 Def / 252 SpD / 126 Spe
 Houndoom
 Level: 66
 Nature: Bold
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 252 SpD / 126 SpA
 - Flamethrower
 - Dark Pulse
 - Nasty Plot
 
-Absol @ Sitrus Berry
+Absol @ Scope Lens
 Level: 68
-Ability: Sharpness
+Nature: Impish
+Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 145 Def / 145 SpD / 126 Spe
-- Aerial Ace
+EVs: 252 HP / 252 Def / 252 SpD / 126 Spe
 - Night Slash
-- Swords Dance
-- Play Rough
+- Psycho Cut
+- Sacred Sword
+- Omen
 
 === TRAINER_PHOEBE ===
 Name: PHOEBE
@@ -5192,7 +5229,7 @@ Mugshot: Green
 
 Trevenant
 Level: 65
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 Atk / 252 Def / 252 SpD
 - Shadow Claw
 - Horn Leech
@@ -5202,7 +5239,7 @@ EVs: 252 HP / 126 Atk / 252 Def / 252 SpD
 Banette
 Level: 66
 Nature: Careful
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 Atk / 252 Def / 252 SpD
 - Shadow Claw
 - Sucker Punch
@@ -5213,7 +5250,7 @@ SPECIES_TYPHLOSION_HISUI
 Level: 66
 Nature: Timid
 Ability: Blaze
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 180 SpA / 180 Def / 180 SpD
 - Infernal Parade
 - Flamethrower
@@ -5222,7 +5259,7 @@ EVs: 252 HP / 180 SpA / 180 Def / 180 SpD
 
 SPECIES_ZOROARK_HISUI
 Level: 66
-IVs: 30 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 140 Def / 140 SpD / 126 Spe
 - Shadow Ball
 - Flamethrower
@@ -5263,7 +5300,7 @@ Mugshot: Pink
 Avalugg
 Careful Nature
 Level: 66
-IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpD / 252 HP
 - Icicle Crash
 - Heavy Slam
@@ -5273,7 +5310,7 @@ EVs: 252 SpD / 252 HP
 Glalie
 Level: 67
 Ability: Refrigerate
-IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 126 Atk / 252 Spe / 252 HP
 - Giga Impact
 - Crunch
@@ -5281,7 +5318,7 @@ EVs: 126 Atk / 252 Spe / 252 HP
 
 Glaceon (F)
 Level: 67
-IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpD / 126 Def
 - Attract
 - Ice Beam
@@ -5290,7 +5327,7 @@ EVs: 252 HP / 252 SpD / 126 Def
 
 Froslass
 Level: 67
-IVs: 30 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 252 Spe
 - Shadow Ball
 - Ice Beam
@@ -5328,7 +5365,7 @@ Mugshot: Blue
 
 Noivern @ Wide Lens
 Level: 68
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 SpA / 252 Spe
 - Hurricane
 - Dragon Pulse
@@ -5337,7 +5374,7 @@ EVs: 252 HP / 126 SpA / 252 Spe
 
 Altaria
 Level: 69
-IVs: 30 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 180 Atk / 126 SpA / 180 Def / 180 SpD
 - Dragon Pulse
 - Moonblast
@@ -5347,7 +5384,7 @@ EVs: 252 HP / 180 Atk / 126 SpA / 180 Def / 180 SpD
 Garchomp
 Level: 69
 Ability: Rough Skin
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 126 SpD / 126 Def / 80 Atk / 80 Spe
 - Earthquake
 - Dragon Claw
@@ -5356,7 +5393,7 @@ EVs: 252 HP / 126 SpD / 126 Def / 80 Atk / 80 Spe
 
 Dragalge
 Level: 69
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 126 SpD
 - Sludge Bomb
 - Dragon Pulse
@@ -5632,53 +5669,56 @@ Double Battle: No
 AI: Basic Trainer / Risky
 
 Noctowl
-Level: 43
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-EVs: 252 HP / 200 SpA / 252 Def / 126 SpD / 126 Spe
+Level: 52
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 200 SpA / 180 Def / 180 SpD
 - Air Slash
 - Moonblast
 - Extrasensory
 - Roost
 
 Tropius
-Level: 43
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-EVs: 252 HP / 126 SpA / 126 Atk
+Level: 52
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 - Sunny Day
 - Aerial Ace
 - Solar Beam
 - Synthesis
 
 Pelipper
-Level: 44
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-EVs: 252 HP / 126 Spe / 252 SpD
-- Water Pulse
+Level: 53
+Nature: Modest
+Ability: Drizzle
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 SpA / 180 Def / 180 SpD
+- Hurricane
+- Surf
+- Roost
 - Protect
-- Air Slash
 
 Drifblim
-Level: 45
-IVs: 25 HP / 31 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-EVs: 252 HP / 126 SpA / 252 SpD / 252 Def / 252 Atk
+Level: 54
+IVs: 30 HP / 31 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 SpA / 252 SpD / 252 Def / 252 Atk
 - Ominous Wind
 - Air Cutter
 - Thunder Wave
 - Explosion
 
 Skarmory
-Level: 45
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-EVs: 252 HP / 252 SpD / 126 Atk
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 252 Def / 252 SpD
 - Sand Attack
 - Spikes
 - Steel Wing
 - Aerial Ace
 
 Altaria @ Sitrus Berry
-Level: 46
-IVs: 31 HP / 31 Atk / 24 Def / 31 SpA / 24 SpD / 31 Spe
-EVs: 252 HP / 40 Def / 40 SpD / 252 SpA / 126 Atk
+Level: 55
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 252 HP / 75 Def / 75 SpD / 252 SpA / 126 Atk
 - Earthquake
 - Dragon Breath
 - Dragon Dance
@@ -8142,19 +8182,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Talonflame
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Skarmory
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Tropius
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_HUMBERTO ===
 Name: HUMBERTO
@@ -8166,8 +8196,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Skarmory
-Level: 36
+Level: 51
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_PRESLEY ===
 Name: PRESLEY
@@ -8193,14 +8224,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Honchkrow
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Pelipper
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_COLIN ===
 Name: COLIN
@@ -10152,6 +10178,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
+Items: Max Potion
 Double Battle: No
 AI: Check Bad Move
 
@@ -10753,32 +10780,42 @@ Double Battle: No
 AI: Basic Trainer
 
 Tropius
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 53
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 180 SpA / 126 Spe
+- Magical Leaf
+- Outrage
+- Air Slash
 
 Rapidash
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
-- Flare Blitz
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 180 Atk / 140 SpA / 180 Def / 180 SpD
+- Flame Wheel
 - Smart Strike
+- Take Down
 - High Horsepower
 
-Galvantula
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
-
 Pelipper
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 126 Atk / 126 SpA
+Level: 54
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
+
+Galvantula @ Wide Lens
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Serperior
-Level: 48
+Level: 56
 Ability: Contrary
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA
 - Leaf Storm
 - Dragon Pulse
@@ -10899,7 +10936,7 @@ EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
 Delphox
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+EVs: 252 HP / 140 SpA / 180 Def / 180 SpD
 - Mystical Fire
 - Psychic
 - Shadow Ball
@@ -10915,29 +10952,44 @@ Double Battle: No
 AI: Basic Trainer
 
 Tropius
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
-
-Galvantula
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 53
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 180 SpA / 126 Spe
+- Magical Leaf
+- Outrage
+- Air Slash
 
 Pelipper
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 126 Atk / 126 SpA
+Level: 54
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
+
+Galvantula @ Wide Lens
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Jumpluff
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Delphox
-Level: 48
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 180 SpA / 200 Def / 200 SpD
+- Mystical Fire
+- Psychic
+- Shadow Ball
 
 === TRAINER_BRENDAN_ROUTE_103_TORCHIC ===
 Name: BRENDAN
@@ -11064,32 +11116,45 @@ Double Battle: No
 AI: Basic Trainer
 
 Tropius
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 53
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 180 SpA / 126 Spe
+- Magical Leaf
+- Outrage
+- Air Slash
 
 Jumpluff
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
-Galvantula
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Galvantula @ Wide Lens
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 180 SpA / 180 Def / 180 SpD
+- Thunderbolt
+- Bug Buzz
 
 Rapidash
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
-- Flare Blitz
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 180 Atk / 140 SpA / 180 Def / 180 SpD
+- Flame Wheel
 - Smart Strike
+- Take Down
 - High Horsepower
 
 Swampert
-Level: 48
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 252 Def / 252 SpD
+- Surf
+- Bulldoze
+- Rock Slide
+- Amnesia
 
 === TRAINER_MAY_ROUTE_103_MUDKIP ===
 Name: MAY
@@ -11226,37 +11291,46 @@ Double Battle: No
 AI: Basic Trainer
 
 Tropius
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 53
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 180 SpA / 126 Spe
+- Magical Leaf
+- Outrage
+- Air Slash
 
 Torkoal
-Level: 46
+Level: 56
 Ability: Drought
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 SpD / 126 Atk / 80 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD / 252 Atk / 180 SpA
 - Lava Plume
 - Body Slam
 - Clear Smog
 
-Galvantula
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
-
 Pelipper
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 126 Atk / 126 SpA
+Level: 54
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
+
+Galvantula @ Wide Lens
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Serperior
-Level: 48
+Level: 56
 Ability: Contrary
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA
 - Leaf Storm
-- Gastro Acid
 - Dragon Pulse
+- Gastro Acid
 
 === TRAINER_MAY_ROUTE_103_TREECKO ===
 Name: MAY
@@ -11373,7 +11447,7 @@ EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
 Delphox
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+EVs: 252 HP / 140 SpA / 180 Def / 180 SpD
 - Mystical Fire
 - Psychic
 - Shadow Ball
@@ -11389,29 +11463,44 @@ Double Battle: No
 AI: Basic Trainer
 
 Tropius
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 53
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 180 SpA / 126 Spe
+- Magical Leaf
+- Outrage
+- Air Slash
 
 Pelipper
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 126 Atk / 126 SpA
+Level: 54
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Hydro Pump
+- Hurricane
+- Roost
 
-Galvantula
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Galvantula @ Wide Lens
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
+- Thunder
+- Bug Buzz
 
 Jumpluff
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Delphox
-Level: 48
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 180 SpA / 200 Def / 200 SpD
+- Mystical Fire
+- Psychic
+- Shadow Ball
 
 === TRAINER_MAY_ROUTE_103_TORCHIC ===
 Name: MAY
@@ -11545,33 +11634,45 @@ Double Battle: No
 AI: Basic Trainer
 
 Tropius
-Level: 45
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 53
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 252 SpD / 252 Atk / 180 SpA / 126 Spe
+- Magical Leaf
+- Outrage
+- Air Slash
 
 Jumpluff
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD / 126 Atk / 126 SpA / 126 Spe
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 140 SpA / 180 Def / 180 SpD
+- Acrobatics
+- Giga Drain
+- Dazzling Gleam
 
 Torkoal
-Level: 46
+Level: 56
 Ability: Drought
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 SpD / 126 Atk / 80 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD / 252 Atk / 180 SpA
 - Lava Plume
 - Body Slam
 - Clear Smog
 
 Galvantula
-Level: 46
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 180 SpA / 180 Def / 180 SpD
+- Thunderbolt
+- Bug Buzz
 
-Swampert
-Level: 48
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+Swampert @ Hard Stone
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 140 Atk / 180 SpA / 252 Def / 252 SpD
+- Surf
+- Earthquake
+- Rock Slide
+- Amnesia
 
 === TRAINER_ISAAC_1 ===
 Name: ISAAC
@@ -11876,9 +11977,9 @@ Absol
 Level: 58
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Swords Dance
+- Omen
 - Night Slash
-- Slash
+- Sacred Sword
 - Psycho Cut
 
 === TRAINER_GARRISON ===
@@ -12835,7 +12936,7 @@ Class: Magma Admin
 Pic: Magma Admin F
 Gender: Female
 Music: Magma
-Items: Super Potion / Super Potion
+Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -12870,7 +12971,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Items: Super Potion / Super Potion
+Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -12933,53 +13034,55 @@ Class: Magma Leader
 Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
-Items: Hyper Potion / Hyper Potion
+Items: Max Potion / Max Potion
 Double Battle: No
 AI: Basic Trainer
 
 Mightyena
-Level: 48
+Level: 58
 Ability: Strong Jaw
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 31 Spe
+EVs: 252 HP / 160 Atk / 180 Def / 180 SpD / 80 Spe
 - Crunch
 - Fire Fang
 - Poison Fang
 - Thunder Fang
 
 SPECIES_TYPHLOSION_HISUI
-Level: 49
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 64 SpA / 180 Atk
+EVs: 252 HP / 252 Atk / 126 SpA / 180 Def / 180 SpD
 - Infernal Parade
 - Shadow Ball
 - Dig
 
 Crobat
-Level: 49
+Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Spe / 252 Atk
+EVs: 252 HP / 160 Atk / 180 Def / 180 SpD
 - Cross Poison
 - X-Scissor
 - Aerial Ace
 
 Houndoom
-Level: 49
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Spe
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 31 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 80 SpA / 126 Def / 126 SpD / 126 Spe
 - Flamethrower
 - Dark Pulse
 
-Coalossal
-Level: 50
+Coalossal @ White Herb
+Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 252 Def / 252 SpD
+EVs: 252 HP / 80 Atk / 180 SpA / 252 Def / 252 SpD
+- Rock Slide
+- Overheat
 
 
-Camerupt
-Level: 51
+Camerupt @ White Herb
+Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+EVs: 252 HP / 126 Atk / 126 SpA / 180 Def / 180 SpD
 - Earthquake
 - Overheat
 
@@ -12989,7 +13092,7 @@ Class: Magma Leader
 Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
-Items: Super Potion / Super Potion
+Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -13935,11 +14038,13 @@ AI: Check Bad Move / Try To Faint
 
 Absol
 Level: 46
+Nature: Impish
 Ability: Sharpness
 IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
 EVs: 252 HP / 140 Atk / 252 Def / 252 SpD
 - Swords Dance
 - Night Slash
+- Slash
 
 === TRAINER_RILEY ===
 Name: RILEY
@@ -13965,12 +14070,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Noctowl
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-Honchkrow
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_ASHLEY ===
 Name: ASHLEY
@@ -13981,20 +14083,10 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Altaria
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
 Emolga
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
-
-Drifblim
-Level: 36
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-EVs: 126 HP / 64 Atk / 64 SpA / 64 Def / 64 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 180 Def / 180 SpD
 
 === TRAINER_JONAH ===
 Name: JONAH
@@ -14849,17 +14941,10 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Honchkrow
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Acrobatics
-- Night Slash
-
 Torkoal
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
 Name: GRUNT
@@ -14870,15 +14955,10 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Claydol
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
 Name: GRUNT
@@ -14890,14 +14970,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Camerupt
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
-Coalossal
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
 Name: GRUNT
@@ -14908,16 +14983,11 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Claydol
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Crobat
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Wing Attack
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
+- Acrobatics
 - Crunch
 - Poison Fang
 - X-Scissor
@@ -14931,15 +15001,15 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Claydol
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
-Camerupt
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Mightyena
+Level: 51
+Ability: Strong Jaw
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
+- Crunch
+- Fire Fang
+- Psychic Fangs
+- Poison Fang
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
 Name: GRUNT
@@ -14950,11 +15020,10 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena
-Level: 40
-Ability: Strong Jaw
-IVs: 31 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 180 Def / 180 SpD
+Honchkrow
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
 Name: GRUNT
@@ -14966,10 +15035,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Crobat
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Aerial Ace
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
+- Acrobatics
 - Crunch
 - Poison Fang
 - X-Scissor
@@ -14984,9 +15053,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Houndoom
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 180 Def / 180 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 - Flamethrower
 - Dark Pulse
 
@@ -14999,17 +15068,10 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Honchkrow
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-- Acrobatics
-- Night Slash
-
 Coalossal
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_10 ===
 Name: GRUNT
@@ -15021,10 +15083,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Mightyena
-Level: 42
+Level: 51
 Ability: Strong Jaw
-IVs: 31 HP / 31 Atk / 31 Def / 24 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 - Crunch
 - Psychic Fangs
 - Fire Fang
@@ -15039,15 +15101,10 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Claydol
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Torkoal
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_12 ===
 Name: GRUNT
@@ -15059,9 +15116,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Houndoom
-Level: 42
-IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 180 Def / 180 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
 Name: GRUNT
@@ -15073,9 +15130,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Crobat
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 64 Atk / 64 SpA
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 - Aerial Ace
 - Crunch
 - Poison Fang
@@ -15090,15 +15147,12 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
-
 Typhlosion
-Level: 40
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
+- Lava Plume
+- Earth Power
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
 Name: GRUNT
@@ -15109,12 +15163,12 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 
-Typhlosion
-Level: 40
-IVs: 24 HP / 31 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 180 Atk / 126 SpA / 126 Def / 126 SpD
+Camerupt
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 - Lava Plume
-- Dig
+- Earthquake
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
 Name: GRUNT
@@ -15126,9 +15180,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Claydol
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Atk / 126 SpA / 126 Def / 126 SpD
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 200 Def / 200 SpD
 
 === TRAINER_COURTNEY_MAGMA_HIDEOUT ===
 Name: COURTNEY
@@ -15136,32 +15190,32 @@ Class: Magma Admin
 Pic: Magma Admin F
 Gender: Female
 Music: Magma
-Items: Hyper Potion / Hyper Potion
+Items: Max Potion / Max Potion
 Double Battle: No
 AI: Basic Trainer
 
 Houndoom
-Level: 48
+Level: 57
 Ability: Solar Power
-IVs: 31 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 Spe / 180 Def / 180 SpD
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Flamethrower
 - Dark Pulse
 - Shadow Ball
 - Sunny Day
 
 Typhlosion
-Level: 49
-IVs: 24 HP / 24 Atk / 31 Def / 24 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 64 Spe
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Lava Plume
 - Earthquake
 - Sunny Day
 
 Coalossal @ Passho Berry
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD / 64 Atk / 64 SpA
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Rock Slide
 - Heat Wave
 - Smokescreen
@@ -15173,39 +15227,39 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Items: Hyper Potion / Hyper Potion
+Items: Max Potion / Max Potion
 Double Battle: No
 AI: Check Bad Move
 
 Houndoom
-Level: 47
+Level: 56
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Def / 126 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Flamethrower
 - Dark Pulse
 
 Mightyena
-Level: 48
+Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 126 Spe
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Crunch
 - Fire Fang
 - Thunder Fang
 - Roar
 
 Crobat
-Level: 48
+Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 64 Atk
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Cross Poison
 - X-Scissor
 - Aerial Ace
 - Confuse Ray
 
 Camerupt
-Level: 49
+Level: 58
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 252 HP / 64 Def / 64 SpD
+EVs: 252 HP / 160 Atk / 160 SpA / 180 Def / 180 SpD
 - Earthquake
 - Rock Slide
 - Lava Plume
@@ -15234,6 +15288,7 @@ Class: Magma Leader
 Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
+Items: Max Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -17687,20 +17742,15 @@ Music: Cool
 Double Battle: No
 AI: Basic Trainer
 
-Tropius
-Level: 36
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-
-Skarmory
-Level: 36
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
-
-Honchkrow
-Level: 36
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-EVs: 126 HP / 100 Atk / 100 SpA / 100 Def / 100 SpD
+Pelipper
+Level: 51
+Nature: Modest
+Ability: Drizzle
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 252 HP / 140 Atk / 140 SpA / 252 Def / 252 SpD
+- Surf
+- Hurricane
+- Roost
 
 === TRAINER_STEVEN ===
 Name: WALLACE
