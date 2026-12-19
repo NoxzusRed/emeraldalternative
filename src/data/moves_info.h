@@ -21139,6 +21139,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MalignantChain,
     },
 
+    // Custom moves
+    [MOVE_OMEN] =
+    {
+        .name = COMPOUND_STRING("Omen"),
+        .description = COMPOUND_STRING(
+            "Foresees a dark omen,\n"
+            "raising Attack and Speed."),
+        .effect = EFFECT_DRAGON_DANCE,
+        .power = 0,
+        .type = TYPE_DARK,
+        .accuracy = 0,
+        .pp = 20,
+        .target = MOVE_TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .battleAnimScript = gBattleAnimMove_Omen,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

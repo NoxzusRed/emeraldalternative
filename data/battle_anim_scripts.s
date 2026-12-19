@@ -18025,6 +18025,24 @@ gBattleAnimMove_DragonCheer::
 	delay 10
 	end
 
+gBattleAnimMove_Omen::
+	fadetobg BG_DARK
+	waitbgfadein
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	setalpha 8, 8
+	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_ATTACKER
+	waitplaysewithpan SE_M_SUPERSONIC, SOUND_PAN_ATTACKER, 8
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 4, 0, 15, 1
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 15, ANIM_ATTACKER, 1
+	waitforvisualfinish
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 4, 0, 24, 1
+	waitforvisualfinish
+	blendoff
+	delay 1
+	restorebg
+	waitbgfadein
+	end
+
 gBattleAnimMove_MalignantChain::
 	loadspritegfx ANIM_TAG_PURPLE_CHAIN
 	loadspritegfx ANIM_TAG_POISON_BUBBLE
