@@ -2212,6 +2212,21 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u32 species, bool32 
     return graphicsInfo;
 }
 
+// During horizontal fog fades the full-screen weather routine handles the palette.
+// Outside those fades, allowFog=FALSE applies the time tint without fog lightening.
+static void UpdateFollowerPaletteWithWeather(u32 paletteNum)
+{
+    if (paletteNum >= 16)
+        return;
+
+    if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL
+     && (gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_IN
+      || gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_OUT))
+        return;
+
+    UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+}
+
 // Find, or load, the palette for the specified pokemon info
 static u32 LoadDynamicFollowerPalette(u32 species, bool32 shiny, bool32 female)
 {
@@ -2277,8 +2292,7 @@ static u32 LoadDynamicFollowerPalette(u32 species, bool32 shiny, bool32 female)
         paletteNum = IndexOfSpritePaletteTag(species); // Tag is always present
     }
 
-    if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
-        UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    UpdateFollowerPaletteWithWeather(paletteNum);
     return paletteNum;
 }
 
@@ -2340,8 +2354,7 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     else if (i != 0xFF)
     {
         UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
-        if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
-            UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, FALSE);
+        UpdateFollowerPaletteWithWeather(sprite->oam.paletteNum);
     }
 }
 
